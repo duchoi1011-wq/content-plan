@@ -51,8 +51,8 @@ header>.brand{padding-right:min(46vw,190px)}
 <body>
 <span id="rtdot" aria-hidden="true"></span>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script>window.BRAINY_VERSION = "66a33bf892"; window.BRAINY_APP = {key: "content", name: "콘텐츠 기획", icon: "ct-icon-192.png", sub: "키워드와 트렌드로 주제를 고르고 대본 초안까지", colls: ["ct.data", "ct.set", "cmd", "bchat"]};</script>
-<script src="shim.js?v=66a33bf892"></script>
+<script>window.BRAINY_VERSION = "039cba9be1"; window.BRAINY_APP = {key: "content", name: "콘텐츠 기획", icon: "ct-icon-192.png", sub: "키워드와 트렌드로 주제를 고르고 대본 초안까지", colls: ["ct.data", "ct.set", "cmd", "bchat"]};</script>
+<script src="shim.js?v=039cba9be1"></script>
 <script>document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-brainy=out]"); if (b && confirm("로그아웃할까요?")) window.BRAINY.signOut(); });</script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="apple-mobile-web-app-title" content="콘텐츠 기획">
@@ -3299,6 +3299,7 @@ render();
     "#bc-fab{position:fixed;z-index:40;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(var(--bc-lift,0px) + 16px + env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;gap:8px;height:52px;padding:0 18px 0 14px;border:0;border-radius:26px;background:var(--bc-acc);color:var(--bc-acc-ink);font-size:15px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.2);cursor:pointer;transition:transform .15s}" +
     "@media (min-width:1000px){html.bc-push body{margin-right:432px!important}html.bc-push #bc{top:16px;bottom:calc(var(--bc-lift,0px) + 16px);height:auto}}" +   /* 넓은 화면: 앱을 왼쪽으로 비켜 세우고 창은 오른쪽 옆 칸(위아래 꽉)으로 */
     "#bc-fab:hover{transform:translateY(-2px)}#bc-fab[hidden]{display:none}" +
+    "body::after{content:'';display:block;height:72px}" +   /* 맨 아래까지 내리면 마지막 줄이 떠 있는 「Brainy」 단추(높이 52 + 띄움 16) 위로 올라오게 (2026-12-03 동욱 「응 고쳐」 — 마케팅 현황·강의 실습 맨 아래 줄이 가려짐) */
     "#bc-fab .bc-star{font-size:19px;line-height:1}" +
     "#bc-fab .bc-dot{position:absolute;top:6px;right:8px;width:10px;height:10px;border-radius:50%;background:#ff5a4f;border:2px solid var(--bc-acc)}" +
     "#bc{position:fixed;z-index:41;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(var(--bc-lift,0px) + 16px + env(safe-area-inset-bottom,0px));width:400px;height:min(640px,calc(100vh - var(--bc-lift,0px) - 96px));height:min(640px,calc(100dvh - var(--bc-lift,0px) - 96px));display:grid;grid-template-rows:auto 1fr auto auto;background:var(--bc-bg);color:var(--bc-fg);border:1px solid var(--bc-line);border-radius:20px;box-shadow:0 18px 50px rgba(0,0,0,.28);overflow:hidden;font-size:15px;line-height:1.6;transform-origin:bottom right;animation:bc-in .18s ease-out}" +
@@ -3521,7 +3522,7 @@ render();
   text.addEventListener("focus", function () { setTimeout(lift, 60); setTimeout(lift, 350); });
   text.addEventListener("blur", function () { setTimeout(lift, 60); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !box.hidden) close(); });
-  function ready() { var was = false; try { was = localStorage.getItem(KEY + ".open") === "1"; } catch (e) {} lift(); if (was) open(); else fab.hidden = false; }
+  function ready() { var was = false; try { was = localStorage.getItem(KEY + ".open") === "1"; } catch (e) {} lift(); if (was && !window.matchMedia("(max-width:640px)").matches) open(); else fab.hidden = false; }   // 폰 화면에선 창이 앱을 덮으니 지난번에 열어 뒀어도 접힌 채로 시작 (2026-12-03 마케팅 현황 사용성 피드백 · 동욱 「다 진행해」)
   if (LOCAL) ready();
   else if (window.claude && claude.use) {
     claude.use("sample").then(function (s) { sample = s; if (s) ready(); }, function () {});   // 로그인돼 Brainy를 부를 수 있을 때만
