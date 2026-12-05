@@ -51,8 +51,8 @@ header>.brand{padding-right:min(46vw,190px)}
 <body>
 <span id="rtdot" aria-hidden="true"></span>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script>window.BRAINY_VERSION = "12cae3bd8a"; window.BRAINY_APP = {key: "content", name: "콘텐츠 기획", icon: "ct-icon-192.png", sub: "키워드와 트렌드로 주제를 고르고 대본 초안까지", colls: ["ct.data", "ct.set", "cmd", "bchat"]};</script>
-<script src="shim.js?v=12cae3bd8a"></script>
+<script>window.BRAINY_VERSION = "077ea33b71"; window.BRAINY_APP = {key: "content", name: "콘텐츠 기획", icon: "ct-icon-192.png", sub: "키워드와 트렌드로 주제를 고르고 대본 초안까지", colls: ["ct.data", "ct.set", "cmd", "bchat"]};</script>
+<script src="shim.js?v=077ea33b71"></script>
 <script>document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-brainy=out]"); if (b && confirm("로그아웃할까요?")) window.BRAINY.signOut(); });</script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="apple-mobile-web-app-title" content="콘텐츠 기획">
@@ -141,7 +141,7 @@ html.setm-open,html.setm-open body{overflow:hidden}
 .tr-thumb.sm{width:72px;flex:none}.tr-tag{align-self:flex-start;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--accent) 14%,var(--surface));color:var(--ink)}
 .tr-combo{display:flex;flex-direction:column;gap:4px;margin:8px 0;padding:8px;border-radius:12px;background:var(--surface-2)}.tr-pair{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .tr-half{display:flex;align-items:center;gap:8px;flex:1 1 220px;min-height:44px;text-align:left;padding:6px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font:inherit;color:var(--ink);cursor:pointer}.tr-half span{display:flex;flex-direction:column}.tr-half small{color:var(--muted);font-size:12px}
-.tr-plus{font-weight:700;color:var(--muted)}.tr-note{font-size:13px;margin:10px 0 0}
+.tr-card small.tr-flow{color:var(--ink);font-weight:600}.tr-plus{font-weight:700;color:var(--muted)}.tr-note{font-size:13px;margin:10px 0 0}
 #tpm .setm-bg{position:fixed;inset:0;z-index:50;background:rgba(20,22,28,.38)}
 #tpm .tpm{position:fixed;z-index:51;left:50%;top:50%;transform:translate(-50%,-50%);width:min(860px,calc(100vw - 48px));max-height:calc(100dvh - 48px);display:grid;grid-template-rows:auto minmax(0,1fr);background:var(--bg);border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.3);overflow:hidden}
 #tpm .tpm-h{display:flex;align-items:center;gap:10px;padding:12px 18px;border-bottom:1px solid var(--line)}#tpm .tpm-h b{font-size:17px}#tpm .setm-x{margin-left:auto;width:44px;height:44px;border:0;background:none;font-size:20px;cursor:pointer;color:var(--ink);flex:none}
@@ -2585,7 +2585,8 @@ function tplRecHtml(x){
   if(!r || !r.picks || !r.picks.length) return "";
   var cards = r.picks.map(function(p){ var o = tplOpt(p.id); if(!o) return "";
     return "<button class=\"tr-card\" data-act=\"tplopen\" data-id=\"" + esc(o.id) + "\" title=\"" + esc(w.detail || "") + "\">" + tplThumb(o) +
-      "<span class=\"tr-tag\">" + esc(o.has || "") + "</span><b>" + esc(o.name) + "</b><small>" + esc((p.why || []).join(" · ")) + "</small><span class=\"tr-more\">" + esc(w.detail || "") + " →</span></button>" }).join("");
+      "<span class=\"tr-tag\">" + esc(o.has || "") + "</span><b>" + esc(o.name) + "</b>" +
+      (!(o.frames || []).length && o.script && o.script.flow ? "<small class=\"tr-flow\">" + esc(o.script.flow + (o.script.tone ? " · " + o.script.tone : "")) + "</small>" : "") + "<small>" + esc((p.why || []).join(" · ")) + "</small><span class=\"tr-more\">" + esc(w.detail || "") + " →</span></button>" }).join("");
   var combos = (r.combos || []).map(function(c){ var a = tplOpt(c.script), b = tplOpt(c.story); if(!a || !b) return "";
     function half(o, label){ return "<button class=\"tr-half\" data-act=\"tplopen\" data-id=\"" + esc(o.id) + "\">" + tplThumb(o, " sm") + "<span><small>" + esc(label) + "</small><b>" + esc(o.name) + "</b></span></button>" }
     return "<div class=\"tr-combo\"><div class=\"tr-pair\">" + half(a, w.comboScript || "") + "<span class=\"tr-plus\">+</span>" + half(b, w.comboStory || "") + "</div><small class=\"muted\">" + esc(c.why || "") + "</small></div>" }).join("");
