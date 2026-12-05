@@ -51,8 +51,8 @@ header>.brand{padding-right:min(46vw,190px)}
 <body>
 <span id="rtdot" aria-hidden="true"></span>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script>window.BRAINY_VERSION = "e93b1ca20a"; window.BRAINY_APP = {key: "content", name: "콘텐츠 기획", icon: "ct-icon-192.png", sub: "키워드와 트렌드로 주제를 고르고 대본 초안까지", colls: ["ct.data", "ct.set", "cmd", "bchat"]};</script>
-<script src="shim.js?v=e93b1ca20a"></script>
+<script>window.BRAINY_VERSION = "12cae3bd8a"; window.BRAINY_APP = {key: "content", name: "콘텐츠 기획", icon: "ct-icon-192.png", sub: "키워드와 트렌드로 주제를 고르고 대본 초안까지", colls: ["ct.data", "ct.set", "cmd", "bchat"]};</script>
+<script src="shim.js?v=12cae3bd8a"></script>
 <script>document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-brainy=out]"); if (b && confirm("로그아웃할까요?")) window.BRAINY.signOut(); });</script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="apple-mobile-web-app-title" content="콘텐츠 기획">
@@ -2577,7 +2577,7 @@ function tplW(){ return (tplDoc() || {}).words || {} }
 function tplOpt(id){ return ((tplDoc() || {}).options || []).filter(function(o){ return o.id === id })[0] || null }
 function tplThumb(o, cls){
   var f = (o.frames || [])[0];
-  return f ? "<img class=\"tr-thumb" + (cls || "") + "\" src=\"" + esc(f) + "\" alt=\"\" loading=\"lazy\">" : "<span class=\"tr-thumb none" + (cls || "") + "\">" + esc(o.has || "") + "</span>";
+  return f ? "<img class=\"tr-thumb" + (cls || "") + "\" src=\"" + esc(f) + "\" alt=\"\" loading=\"lazy\">" : "<span class=\"tr-thumb none" + (cls || "") + "\" aria-hidden=\"true\">" + (o.story ? "🎬" : "✍️") + "</span>";
 }
 function tplRecHtml(x){
   var d = tplDoc(); if(!d) return "";
