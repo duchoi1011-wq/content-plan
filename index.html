@@ -51,8 +51,8 @@ header>.brand{padding-right:min(46vw,190px)}
 <body>
 <span id="rtdot" aria-hidden="true"></span>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script>window.BRAINY_VERSION = "02390dd40e"; window.BRAINY_APP = {key: "content", name: "콘텐츠 기획", icon: "ct-icon-192.png", sub: "키워드와 트렌드로 주제를 고르고 대본 초안까지", colls: ["ct.data", "ct.set", "cmd", "bchat"]};</script>
-<script src="shim.js?v=02390dd40e"></script>
+<script>window.BRAINY_VERSION = "e93b1ca20a"; window.BRAINY_APP = {key: "content", name: "콘텐츠 기획", icon: "ct-icon-192.png", sub: "키워드와 트렌드로 주제를 고르고 대본 초안까지", colls: ["ct.data", "ct.set", "cmd", "bchat"]};</script>
+<script src="shim.js?v=e93b1ca20a"></script>
 <script>document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-brainy=out]"); if (b && confirm("로그아웃할까요?")) window.BRAINY.signOut(); });</script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="apple-mobile-web-app-title" content="콘텐츠 기획">
@@ -132,6 +132,25 @@ details.help{margin:2px 0 6px}details.help>summary{font-size:13px;font-weight:60
 #setm .si{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;flex:none;padding:8px 12px;border:0;border-radius:10px;background:none;font:inherit;font-size:15px;color:var(--ink);text-align:left;cursor:pointer}#setm .si:hover{background:var(--surface-2)}#setm .si.on{background:var(--surface-2);font-weight:700}#setm .sic{width:22px;text-align:center}
 #setm .setm-c{overflow:auto;padding:18px 22px 40px}#setm .setm-c h2{margin:0 0 4px;font-size:20px}
 html.setm-open,html.setm-open body{overflow:hidden}
+/* 🎯 이 대본에 맞는 템플릿 (content-tplrec.js) */
+.tr-box{margin-top:10px;border:1px solid var(--line);border-radius:14px;padding:4px 14px 12px;background:var(--surface)}.tr-box>summary{padding:10px 0;font-weight:700}
+.tr-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.tr-card{display:flex;flex-direction:column;gap:4px;text-align:left;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font:inherit;color:var(--ink);cursor:pointer}.tr-card:hover{border-color:var(--accent)}
+.tr-card small{color:var(--muted);font-size:13px;line-height:1.45}.tr-more{margin-top:auto;font-size:13px;font-weight:600;color:var(--accent)}
+.tr-thumb{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:var(--surface-2)}.tr-thumb.none{display:grid;place-items:center;font-size:13px;color:var(--muted)}
+.tr-thumb.sm{width:72px;flex:none}.tr-tag{align-self:flex-start;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--accent) 14%,var(--surface));color:var(--ink)}
+.tr-combo{display:flex;flex-direction:column;gap:4px;margin:8px 0;padding:8px;border-radius:12px;background:var(--surface-2)}.tr-pair{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tr-half{display:flex;align-items:center;gap:8px;flex:1 1 220px;min-height:44px;text-align:left;padding:6px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font:inherit;color:var(--ink);cursor:pointer}.tr-half span{display:flex;flex-direction:column}.tr-half small{color:var(--muted);font-size:12px}
+.tr-plus{font-weight:700;color:var(--muted)}.tr-note{font-size:13px;margin:10px 0 0}
+#tpm .setm-bg{position:fixed;inset:0;z-index:50;background:rgba(20,22,28,.38)}
+#tpm .tpm{position:fixed;z-index:51;left:50%;top:50%;transform:translate(-50%,-50%);width:min(860px,calc(100vw - 48px));max-height:calc(100dvh - 48px);display:grid;grid-template-rows:auto minmax(0,1fr);background:var(--bg);border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.3);overflow:hidden}
+#tpm .tpm-h{display:flex;align-items:center;gap:10px;padding:12px 18px;border-bottom:1px solid var(--line)}#tpm .tpm-h b{font-size:17px}#tpm .setm-x{margin-left:auto;width:44px;height:44px;border:0;background:none;font-size:20px;cursor:pointer;color:var(--ink);flex:none}
+#tpm .tpm-c{overflow:auto;padding:14px 20px 32px;font-size:15px;line-height:1.6}#tpm h4{margin:16px 0 4px}#tpm ul{margin:0;padding-left:20px}
+.tr-frames{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.tr-frames img{width:100%;border-radius:8px}
+.tr-rules{white-space:pre-wrap;font-size:14px;background:var(--surface-2);padding:10px;border-radius:10px}
+.tr-scenes{display:flex;flex-direction:column;gap:8px}.tr-scene{display:grid;grid-template-columns:140px minmax(0,1fr);gap:10px;align-items:start}.tr-scene img{width:100%;border-radius:8px}.tr-scene>div{display:flex;flex-direction:column}.tr-scene small{font-size:13px;color:var(--muted)}
+.tr-noimg{display:grid;place-items:center;aspect-ratio:16/9;border-radius:8px;background:var(--surface-2);color:var(--muted)}
+@media (max-width:760px){#tpm .tpm{left:0;top:0;transform:none;width:100vw;max-height:none;height:100dvh;border-radius:0}.tr-scene{grid-template-columns:96px minmax(0,1fr)}.tr-row{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:760px){#setm .setm{left:0;top:0;transform:none;width:100vw;height:100vh;height:100dvh;border-radius:0}#setm .setm-b{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}#setm .setm-nav{border-right:0;border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px 12px;align-items:center}#setm .setm-nav input,#setm .sg{display:none}#setm .si{width:auto;flex:none;white-space:nowrap;border:1px solid var(--line);border-radius:999px;min-height:44px;padding:6px 14px}#setm .setm-nav::after{content:"";flex:none;width:8px}#setm .setm-c{padding:14px 16px 40px}}
 .nbq{display:block;margin:0 0 12px}.nbq>span{display:block;margin:0 0 4px;font-weight:600;font-size:14px}
 @media (max-width:560px){.cmt-it{flex-wrap:wrap}.cmt-it .it-m{flex:1 1 calc(100% - 40px)}.cmt-it>.btn,.cmt-it>.mk{margin-top:6px}}   /* 폰: 댓글 줄 단추는 글 아래로 — 글이 좁은 칸에 눌리지 않게 (2026-11-28 써 보기) */
@@ -1376,6 +1395,7 @@ function viewScript(){
       (x.shoot ? "<details><summary>촬영 요약</summary><div style=\"margin-top:6px\">" + scriptFmt(x.shoot) + "</div></details>" : "") +
       (x.script ? "<details open><summary>대본 뼈대</summary><div id=\"sc-" + i + "\" style=\"margin-top:6px\">" + scriptFmt(x.script) + "</div></details>" : "") +
       sourceHtml(x.rec) +
+      tplRecHtml(x) +   // 🎯 이 대본에 맞는 템플릿 (content-tplrec.js)
       "<details class=\"prbar\"" + (prDraft("script:" + x.rec) ? " open" : "") + "><summary>✍️ 이 대본 고치기 · 첨삭</summary>" + promptBoxHtml("script:" + x.rec, "무엇을 고칠까요?", "예: 도입 3초를 시청자에게 던지는 질문으로 바꾸고, 두 번째 소주제를 실제 사례로 바꿔 줘", "scriptedit") + "</details>" +
       (x.todo ? "<details><summary>아직 정해야 할 것</summary><div style=\"margin-top:6px\">" + scriptFmt(x.todo) + "</div></details>" : "") +
       "<div class=\"acts\">" + (conf[sid(x)] ? "<span class=\"tag ok\">✅ 컨펌 " + esc(String(conf[sid(x)].at || "").slice(5, 10).replace("-", "/")) + " — 촬영실에 떠요</span><button class=\"btn sm\" data-act=\"unconfirm\" data-key=\"" + esc(sid(x)) + "\">컨펌 취소</button>"
@@ -2547,6 +2567,64 @@ function summaryFmt(text){
   return (rows.length ? "<div class=\"sf-sum\">" + rows.join("") + "</div>" : "") + (rest.length ? scriptFmt(rest.join("\n")) : "");
 }
 
+/* ── 🎯 이 대본에 맞는 템플릿 — 대본 탭 대본 카드마다 (2026-12-05 동욱 「영상을 만들때 . 기획앱이나 촬영앱에 필요한 대본 연출 페이지 추천이 떳으면 좋겠어.
+   내가 넣어놓은 탬플릿안에서 말이야. 대신 말로만 하긴 그러니 어떤 탬플릿인지 그림이나 참고자료가 떠있고. 자세히 보기로 어떤 방식으로 확인할수 있게 …
+   지금있는 탬플릿을 이렇게 조합하자 추천도」 → 「둘 다 한 번에」).
+   고르는 곳은 편집 믹서 tools/tpl_recommend.py 한 곳(촬영실과 같은 계산). 맥 동기화 tpl_media.py 가 결과 + 줄인 장면 그림 링크 + 화면 말(믹서 data/shoot.json recommend)을
+   ct.data/tpl {options, recs:{"브랜드/추천 번호": {picks, combos}}, words} 로 올린다. 여기는 보여 주기만 — 가져오기는 촬영실에서. 자세히 보기 창은 ui.tplOpen(템플릿 id). */
+function tplDoc(){ return RAW["tpl"] || null }
+function tplW(){ return (tplDoc() || {}).words || {} }
+function tplOpt(id){ return ((tplDoc() || {}).options || []).filter(function(o){ return o.id === id })[0] || null }
+function tplThumb(o, cls){
+  var f = (o.frames || [])[0];
+  return f ? "<img class=\"tr-thumb" + (cls || "") + "\" src=\"" + esc(f) + "\" alt=\"\" loading=\"lazy\">" : "<span class=\"tr-thumb none" + (cls || "") + "\">" + esc(o.has || "") + "</span>";
+}
+function tplRecHtml(x){
+  var d = tplDoc(); if(!d) return "";
+  var r = (d.recs || {})[cur + "/" + (x.rec || x.title)], w = tplW();
+  if(!r || !r.picks || !r.picks.length) return "";
+  var cards = r.picks.map(function(p){ var o = tplOpt(p.id); if(!o) return "";
+    return "<button class=\"tr-card\" data-act=\"tplopen\" data-id=\"" + esc(o.id) + "\" title=\"" + esc(w.detail || "") + "\">" + tplThumb(o) +
+      "<span class=\"tr-tag\">" + esc(o.has || "") + "</span><b>" + esc(o.name) + "</b><small>" + esc((p.why || []).join(" · ")) + "</small><span class=\"tr-more\">" + esc(w.detail || "") + " →</span></button>" }).join("");
+  var combos = (r.combos || []).map(function(c){ var a = tplOpt(c.script), b = tplOpt(c.story); if(!a || !b) return "";
+    function half(o, label){ return "<button class=\"tr-half\" data-act=\"tplopen\" data-id=\"" + esc(o.id) + "\">" + tplThumb(o, " sm") + "<span><small>" + esc(label) + "</small><b>" + esc(o.name) + "</b></span></button>" }
+    return "<div class=\"tr-combo\"><div class=\"tr-pair\">" + half(a, w.comboScript || "") + "<span class=\"tr-plus\">+</span>" + half(b, w.comboStory || "") + "</div><small class=\"muted\">" + esc(c.why || "") + "</small></div>" }).join("");
+  return "<details class=\"tr-box\" open><summary>" + esc(w.planTitle || "") + "</summary><p class=\"lead\">" + esc(w.planHelp || "") + "</p><div class=\"tr-row\">" + cards + "</div>" +
+    (combos ? "<h4>" + esc(w.combo || "") + "</h4>" + combos : "") + "<p class=\"lead tr-note\">" + esc(w.planTake || "") + "</p></details>";
+}
+function tplDlgHtml(){
+  var o = ui.tplOpen && tplOpt(ui.tplOpen); if(!o) return "";
+  var w = tplW(), st = o.story, sc = o.script;
+  function list(title, arr){ return arr && arr.length ? "<h4>" + esc(title || "") + "</h4><ul>" + arr.map(function(x){ return "<li>" + esc(x) + "</li>" }).join("") + "</ul>" : "" }
+  var adapt = Object.keys(o.adapt || {});
+  return "<div class=\"setm-bg\" data-act=\"tplclose\"></div><div class=\"tpm\" role=\"dialog\" aria-modal=\"true\" aria-label=\"" + esc(o.name) + "\">" +
+    "<div class=\"tpm-h\"><b>" + esc(o.name) + "</b><span class=\"tr-tag\">" + esc(o.has || "") + "</span><button class=\"setm-x\" data-act=\"tplclose\" aria-label=\"" + esc(w.close || "") + "\">✕</button></div><div class=\"tpm-c\" id=\"tpm-c\">" +
+    (o.frames && o.frames.length ? "<div class=\"tr-frames\">" + o.frames.map(function(f){ return "<img src=\"" + esc(f) + "\" alt=\"\" loading=\"lazy\">" }).join("") + "</div>" : "") +
+    (o.media ? "<p class=\"muted\">" + esc(o.media) + "</p>" : "") + (o.intro ? "<p>" + esc(o.intro) + "</p>" : "") +
+    (o.url ? "<p><a href=\"" + esc(o.url) + "\" target=\"_blank\" rel=\"noopener\">" + esc(w.dLink || "") + " ↗</a></p>" : "") +
+    list(w.dFollow, o.follow) + list(w.dAvoid, o.avoid) +
+    (adapt.length ? "<h4>" + esc(w.dAdapt || "") + "</h4><ul>" + adapt.map(function(k){ return "<li><b>" + esc(k) + ":</b> " + esc(o.adapt[k]) + "</li>" }).join("") + "</ul>" : "") +
+    list(w.dKeep, o.keep) +
+    (sc ? "<h4>" + esc(w.dScript || "") + "</h4><p class=\"muted\">" + esc([sc.flow, sc.hook, sc.tone].filter(Boolean).join(" · ")) + "</p>" + (sc.rules ? "<p class=\"tr-rules\">" + esc(sc.rules) + "</p>" : "") : "") +
+    (st && st.beats && st.beats.length ? "<h4>" + esc(String(w.dScenes || "").replace("{n}", st.beats.length)) + "</h4>" + (st.directing ? "<p class=\"muted\">" + esc(st.directing) + "</p>" : "") +
+      "<div class=\"tr-scenes\">" + st.beats.map(function(b, i){ var cols = Object.keys(b.cols || {}).slice(0, 3).map(function(k){ return b.cols[k] }).join(" · ");
+        return "<div class=\"tr-scene\">" + (b.frame ? "<img src=\"" + esc(b.frame) + "\" alt=\"\" loading=\"lazy\">" : "<span class=\"tr-noimg\">" + (i + 1) + "</span>") +
+          "<div><small>" + (i + 1) + " · " + esc(b.roleName || b.role || "") + (b.sec ? " · " + esc(b.sec) + "초" : "") + "</small><b>" + esc(b.purpose || "") + "</b>" + (cols ? "<small class=\"muted\">" + esc(cols) + "</small>" : "") + "</div></div>" }).join("") + "</div>" : "") +
+    "<p class=\"lead tr-note\">" + esc(w.planTake || "") + "</p></div></div>";
+}
+function tplRender(){
+  var el = document.getElementById("tpm"); if(!el){ el = document.createElement("div"); el.id = "tpm"; document.body.appendChild(el) }
+  var keep = (document.getElementById("tpm-c") || {}).scrollTop || 0, same = el.dataset.id === (ui.tplOpen || "");
+  el.innerHTML = tplDlgHtml(); el.dataset.id = ui.tplOpen || "";
+  var c = document.getElementById("tpm-c"); if(c && same) c.scrollTop = keep;   // 맥 자료가 와서 다시 그려도 보던 자리 그대로
+  document.documentElement.classList.toggle("setm-open", !!(ui.set || (ui.tplOpen && tplOpt(ui.tplOpen))));
+}
+function tplAct(name, el){
+  if(name === "tplopen"){ ui.tplOpen = el.dataset.id; tplRender(); return true }
+  if(name === "tplclose"){ ui.tplOpen = null; tplRender(); return true }
+  return false;
+}
+
 /* ── ✍️ 내 말로 끼어들기 — 어느 탭에서든 내 지시로 워크플로우 중간에 들어가 콘텐츠를 만든다 ──
    2026-11-18 동욱: "키워드·콘텐츠에 없더라도 중간에 내 프롬프트로 어느 부분에서든 그 기반으로 워크플로우에 끼어들어 콘텐츠를 제작할 수 있게, 거의 모든 탭별로".
    탭마다 맨 위에 칸 하나(promptBarHtml) + 구축 문서 · 대본마다 칸(promptBoxHtml).
@@ -2923,6 +3001,7 @@ function render(){
   var sm = document.getElementById("setm"); if(!sm){ sm = document.createElement("div"); sm.id = "setm"; document.body.appendChild(sm) }
   var keepTop = (document.getElementById("setm-c") || {}).scrollTop || 0; sm.innerHTML = settingsHtml(); var smc = document.getElementById("setm-c"); if(smc) smc.scrollTop = keepTop;   // ⚙ 설정 창 — 다시 그려도 보던 자리 그대로
   document.documentElement.classList.toggle("setm-open", !!ui.set);
+  tplRender();   // 🎯 템플릿 자세히 보기 창 (content-tplrec.js)
   if(key){ var back = document.querySelector(key); if(back){ back.focus({ preventScroll: true }); try{ if(selA != null && back.setSelectionRange) back.setSelectionRange(selA, selB) }catch(e){} } }   // 다시 그려도 쓰던 슬라이더·입력칸에 초점을 돌려준다 (키보드로 이어서 움직이게)
 }
 
@@ -2993,7 +3072,7 @@ document.addEventListener("keyup", function(e){
   if(e.key !== "Enter" || !enterWait || enterWait !== e.target) return;
   var t = enterWait; enterWait = null; enterAct(t);
 });
-document.addEventListener("keydown", function(e){ if(e.key === "Escape" && ui.set){ setClose() } });   // ⚙ 설정 창 — Esc 로 닫기
+document.addEventListener("keydown", function(e){ if(e.key === "Escape" && ui.tplOpen){ tplAct("tplclose"); return } if(e.key === "Escape" && ui.set){ setClose() } });   // ⚙ 설정 창 — Esc 로 닫기
 document.addEventListener("change", function(e){
   if(e.target.dataset.nbq != null){ nbChange(e.target); return }   // 칸을 떠나면 저장
   if(e.target.id === "nb-doc"){ var dv = e.target.value.slice(0, 60000); setTimeout(function(){ nbSave({ doc: dv }); ui.nbDocDraft = null; render() }, 0); return }
@@ -3008,6 +3087,7 @@ document.addEventListener("change", function(e){
 });
 function act(name, el){
   if(claudeAct(name, el)) return;   // ⚙ Claude 모드 (content-claude.js)
+  if(tplAct(name, el)) return;   // 🎯 이 대본에 맞는 템플릿 — 자세히 보기 (content-tplrec.js)
   if(designAct(name, el)) return;   // 설계 · 템플릿 (content-design.js)
   if(nbAct(name)) return;
   if(likedAct(name, el)) return;   // 💬 공감 댓글 → 대본 (content-likes.js)   // ＋ 새 브랜드 질문지 (content-newbrand.js)
