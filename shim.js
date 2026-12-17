@@ -7,7 +7,7 @@
   var SB_KEY = "sb_publishable_uuyp3LdaEeKr002cSVrfhw_hWy1Q8i3"; // 공개용 키
   // 같은 주소 아래 앱 셋(Brainy 홈 · 맥 단축키 · 체화 단어장)이 이 받침을 같이 쓴다. 앱마다 자기 컬렉션만 읽는다.
   var APP = window.BRAINY_APP || { key: "home", name: "Brainy 홈", icon: "icon.svg" };
-  var OTHER = ["ai", "ai_out", "sc.data", "sc.marks", "additions", "requests", "vo.data", "vo.ids", "progress", "ctx", "mac", "ct.data", "ct.set", "cr.data", "cr.memo", "cr.study", "cr.tog", "ad.data", "bchat", "vo.cap", "mk.data", "mk.req"]; // 홈이 안 읽는 것 (vo.cap = 단어장 암기 사진 원본 — 크다) (mac = 맥 동기화 신호, 새로고침 버튼이 따로 본다)
+  var OTHER = ["ai", "ai_out", "sc.data", "sc.marks", "additions", "requests", "vo.data", "vo.ids", "progress", "ctx", "mac", "ct.data", "ct.set", "cr.data", "cr.memo", "cr.study", "cr.tog", "ad.data", "bchat", "vo.cap", "mk.data", "mk.req", "px.edit"]; // 홈이 안 읽는 것 (vo.cap = 단어장 암기 사진 원본 — 크다) (mac = 맥 동기화 신호, 새로고침 버튼이 따로 본다)
   function mine(coll) { return APP.colls ? APP.colls.indexOf(coll) >= 0 : OTHER.indexOf(coll) < 0; }
   // 여러 앱이 같이 쓰는 컬렉션(cmd 등)에서 이 앱 것만 받는다 — APP.only = { cmd: { from: "vocab" } } (2026-11-28 단어장이 다른 앱 cmd 113줄까지 받던 일)
   var ONLY = APP.only || {};
@@ -190,7 +190,7 @@
     if (want) spec.filter = "coll=in.(" + want.join(",") + ")";   // 넣기·고치기만 걸러진다
     function onChange(p) {
       var path = (p.new && p.new.path) || (p.old && p.old.path); if (!path) return;
-      if (path === MAC_PATH || path.indexOf("cmd/") === 0) bsEvent(path, p);
+      if (path === MAC_PATH || path === SAVER_PATH || path.indexOf("cmd/") === 0) bsEvent(path, p);
       if (path.indexOf("ai_out/") === 0) { if (p.new && p.new.data) aiOut(path.slice(7), p.new.data); else aiPoll(path.slice(7)); return; }
       if (!mine(collOf(path))) return;            // 다른 앱 것·내가 보낸 질문 — 이 화면 데이터가 아니다
       if (p.new && p.new.data && !keep(collOf(path), p.new.data)) return;   // 같이 쓰는 컬렉션의 다른 앱 문서
@@ -286,6 +286,7 @@
     if (o.status === "오류") { aiFail(id, "unavailable", o.error || "맥에서 답하지 못했어요", (w.text ? w.text + "\n\n" : "") + "⚠ " + (o.error || "맥에서 답하지 못했어요")); return; }
     if (o.status === "취소") { aiFail(id, "cancelled", "멈췄어요"); return; }
     if (o.status !== "끝") return;
+    if (w.opts.onMeta && (o.used || o.secs != null)) { try { w.opts.onMeta({ used: o.used || "", secs: o.secs }); } catch (e) {} }
     delete aiWait[id]; w.timers.forEach(function (t) { clearTimeout(t); clearInterval(t); }); aiStop(w);
     sb.from("docs").delete().eq("path", "ai_out/" + id).then(function () {}, function () {});
     // 앱 도구 실행 (체크·기록·식단·태스크 로그 …) — 페이지가 준 도구를 그대로 부른다
@@ -332,6 +333,11 @@
         req.modelProfile = choice.profile;
         if (opts.agent) { req.agent = String(opts.agent); if (opts.agentName) req.agentName = String(opts.agentName); }   // 받는 사람 — 맥이 ~/agents/<폴더> 에서 답한다 (전체 현황 · 2026-11-28)
         req.engine = choice.engine; req.appKey = APP.key;   // 엔진 claude · gpt · gemini — 맥 ai_runner 가 고른다 (맥으로만 갈 때만 뜻이 있다)
+        /* opts.pin = { engine, model, effort } — 이 요청 하나만 모델·강도를 직접 고른다(큰바위 훈련기 상황극 · 2026-12-14). 앱 · 전체 AI 설정은 그대로.
+           맥(ai_provider.gpt_pin)이 허용 목록에 없는 값은 무시하고 평소 설정으로 답한다. 실제로 답한 모델은 opts.onMeta({ used, secs }) 로 돌려준다 */
+        var pin = opts.pin;
+        if (pin && pin.engine === "gpt" && pin.model) { req.engine = "gpt"; req.pinModel = String(pin.model); req.pinEffort = String(pin.effort || ""); }
+        else if (pin && pin.engine === "claude" && pin.model) { req.engine = "claude"; req.model = String(pin.model); }
         if (opts.long) { req.long = true; opts.nolimit = true; }   // 긴 일(같이 하기 칸)도 한도 없음 — 2026-12-09 동욱 「대화하는데 시간 제한이나 뭐 이런 것들이 없고 데스크톱과 동일하게」 (전엔 90분)
         if (opts.nolimit) req.nolimit = true;   // 한도 없음 — 맥이 끝날 때까지 돌리고, 화면도 시간으로 끊지 않는다. 멈추기는 동욱이 ■ 로 (대화창 · 2026-12-08 동욱 「한도 없이 진행하기로 해」)
         if (opts.onId) { try { opts.onId(id); } catch (e) {} }   // 화면을 닫았다 열어도 sample.watch(id) 로 다시 붙게
@@ -435,10 +441,24 @@
      「마지막 동기화」= 맥 동기화가 마지막으로 돈 시각 (mac/main.seenAt, 맥이 30초마다 적음). 90초 넘게 없으면 맥 꺼짐.
      scope 는 지금 "밀린 것" — 나중에 "전체"(중간 결산 전체)로 넓힐 자리. 맥에서만 되는 일이 안 되면 따로 표시하지 않는다. */
   var MAC_PATH = "mac/main", MAC_FRESH = 90 * 1000, BS_SCOPE = "밀린 것";
-  var bs = { mac: null, cmd: null, busy: false, err: "", el: null, txt: null, tip: null, tipT: 0, read: false };
+  /* 데이터 절약(핫스팟) 스위치 — mac/datasaver {on}. 맥(볼트 datasaver.py)이 1분 안에 읽고, 따른 값을 mac/main.saver 로 돌려준다.
+     켜고 끄는 단추는 Brainy 홈(BRAINY.saver.set) · 다른 앱은 동기화 알약에 「📶 절약」만 보인다 (2026-12-14 동욱 「핫스팟 … 데이터가 너무 터지지 않게 … 브레이니에서 버튼」) */
+  var SAVER_PATH = "mac/datasaver", saverFns = [];
+  var bs = { mac: null, cmd: null, saver: null, saverRead: false, busy: false, err: "", el: null, txt: null, tip: null, tipT: 0, read: false };
+  function saverOn() { return !!(bs.saver && bs.saver.on); }
+  function saverState() { return { on: saverOn(), read: !!bs.saverRead, mac: macOn(), applied: !!(bs.mac && macOn() && !!bs.mac.saver === saverOn()), err: bs.mac && macOn() && bs.mac.saverErr || "", at: bs.saver && bs.saver.at || "" }; }
+  function saverTell() { var st = saverState(); saverFns.forEach(function (f) { try { f(st); } catch (e) { console.error("데이터 절약 표시 오류", e); } }); }
+  function saverSet(on) {
+    if (!sb || !uid) return Promise.reject(new Error("로그인 전이에요"));
+    if (!bs.saverRead) return Promise.reject(new Error("아직 지금 값을 못 읽었어요 — 잠시 뒤 다시"));   // 앱 규칙 19 — 못 읽은 채로 덮지 않는다
+    var data = { on: !!on, at: new Date().toISOString(), from: APP.key };
+    return sb.from("docs").upsert({ path: SAVER_PATH, coll: "mac", id: "datasaver", data: data }).then(function (r) {
+      if (r.error) throw r.error; bs.saver = data; bsPaint(); saverTell(); return saverState();
+    });
+  }
   function p2(n) { return (n < 10 ? "0" : "") + n; }
   function hm(iso) { var d = new Date(iso || ""); return isNaN(d) ? "" : p2(d.getHours()) + ":" + p2(d.getMinutes()); }
-  function macOn() { return !!(bs.mac && Date.now() - Date.parse(bs.mac.seenAt || 0) < MAC_FRESH); }
+  function macOn() { return !!(bs.mac && Date.now() - Date.parse(bs.mac.seenAt || 0) < Math.max(MAC_FRESH, 3000 * (+bs.mac.every || 0))); }   // 데이터 절약 중엔 맥 신호가 약 1분마다 — every(초)의 3배까지 기다린다 (2026-12-14)
   function bsOpen(c) { return !!c && /보내는 중|처리 중|맥 대기/.test(c.status || ""); }
   function bsRecent(c, ms) { return !!c && !bsOpen(c) && Date.now() - Date.parse(c.doneAt || c.createdAt || 0) < ms; }
   function bsMount() {
@@ -463,7 +483,7 @@
   }
   function bsPaint() {
     bsMount(); if (!bs.el) return;
-    var c = bs.cmd, on = macOn(), last = bs.mac && bs.mac.seenAt ? hm(bs.mac.seenAt) : "", t, busy = false;
+    var c = bs.cmd, on = macOn(), last = bs.mac && bs.mac.seenAt ? hm(bs.mac.seenAt) : "", t, busy = false, sv = saverOn();
     if (bs.busy) { t = "읽는 중…"; busy = true; }
     else if (state.cached && !state.live) { if (state.offline) t = "지난 화면 · 연결 안 됨"; else { t = "지난 화면 · 맞추는 중…"; busy = true; } }   // 사본을 먼저 보여 준 동안 — 지금 보는 게 최신이 아님을 알린다 (2026-12-04)
     else if (bsOpen(c) && on) {
@@ -475,10 +495,10 @@
     else if (bsRecent(c, 10 * 60 * 1000) && c.status === "멈춤") t = "반영 멈춤";
     else if (bs.err) t = bs.err;
     else t = last ? "동기화 " + last + (on ? "" : " · 맥 꺼짐") : bs.read ? "맥 신호 없음" : "동기화";
-    bs.txt.textContent = t;
+    bs.txt.textContent = (sv ? "📶 절약 · " : "") + t;
     bs.el.classList.toggle("busy", busy);
     bs.el.classList.toggle("macoff", !!bs.read && !on);
-    var full = "새로고침 — 다시 읽고 밀린 것 반영 · 마지막 동기화 " + (last || "모름") + " · 맥 " + (on ? "켜짐" : "꺼짐");
+    var full = "새로고침 — 다시 읽고 밀린 것 반영 · 마지막 동기화 " + (last || "모름") + " · 맥 " + (on ? "켜짐" : "꺼짐") + (sv ? " · 데이터 절약 켬(맥이 천천히 맞춤)" : "");
     bs.el.setAttribute("aria-label", full); bs.el.title = full;
   }
   function bsCmd(row) { return row ? Object.assign({ id: row.id }, row.data) : null; }
@@ -486,16 +506,19 @@
     if (!sb || !uid) return Promise.resolve();
     return Promise.all([
       sb.from("docs").select("data").eq("path", MAC_PATH).maybeSingle(),
-      sb.from("docs").select("id,data").eq("coll", "cmd").eq("data->>from", "refresh").order("updated_at", { ascending: false }).limit(1)
+      sb.from("docs").select("id,data").eq("coll", "cmd").eq("data->>from", "refresh").order("updated_at", { ascending: false }).limit(1),
+      sb.from("docs").select("data").eq("path", SAVER_PATH).maybeSingle()
     ]).then(function (r) {
       if (!r[0].error) bs.mac = r[0].data ? r[0].data.data : null;
       if (!r[1].error) bs.cmd = bsCmd(r[1].data && r[1].data[0]);
-      bs.read = true; bsPaint();
+      if (!r[2].error) { bs.saver = r[2].data ? r[2].data.data : null; bs.saverRead = true; }
+      bs.read = true; bsPaint(); saverTell();
     }, function () {});
   }
   function bsEvent(path, p) {
     var d = p.new && p.new.data;
-    if (path === MAC_PATH) { if (d) { bs.mac = d; bsPaint(); } else if (p.eventType !== "DELETE") bsRead(); return; }
+    if (path === SAVER_PATH) { if (!d && p.eventType !== "DELETE") { bsRead(); return; } bs.saver = d || null; bsPaint(); saverTell(); return; }
+    if (path === MAC_PATH) { if (d) { bs.mac = d; bsPaint(); saverTell(); } else if (p.eventType !== "DELETE") bsRead(); return; }
     if (!d) { if (bs.cmd && path === "cmd/" + bs.cmd.id && p.eventType !== "DELETE") bsRead(); return; }
     if (d.from !== "refresh") return;
     var id = path.slice(4);
@@ -527,13 +550,13 @@
     });
   }
   // 맥 신호가 끊긴 걸 시간으로도 알아챈다 — 낡았으면 「맥 꺼짐」이라 하기 전에 한 번 더 직접 읽는다 (실시간 알림을 놓쳐도 틀리지 않게, 2026-11-12)
-  setInterval(function () { if (bs.el && !bs.el.hidden) { if (bs.read && !macOn()) bsRead(); else bsPaint(); } }, 30000);
+  setInterval(function () { if (bs.el && !bs.el.hidden) { if ((bs.read && !macOn()) || !bs.saverRead) bsRead(); else { bsPaint(); saverTell(); } } }, 30000);   // 절약 스위치를 못 읽었으면 30초마다 다시 (2026-12-14 Codex 검수 3)
 
   /* ---------- 시작 ---------- */
   var uid;
   function start(ses) {
     var id = ses ? ses.user.id : null;
-    if (id === uid) return; uid = id;
+    if (id === uid) return; uid = id; bs.saver = null; bs.saverRead = false;   // 다른 계정의 절약 값을 쓰지 않게
     if (!ses) {
       state.live = false; docs = {}; cacheDrop();
       if (chan) { sb.removeChannel(chan); chan = null; }
@@ -598,5 +621,6 @@
   };
   window.BRAINY = { signOut: function () { return sb.auth.signOut(); },
     fetch: function (path) { return sb.from("docs").select("data").eq("path", path).maybeSingle().then(function (r) { if (r.error) throw r.error; return r.data ? r.data.data : null; }); },   // 앱이 늘 받지 않는 문서 하나만 (콘텐츠 기획 🕘 돌린 기록 본문)
-    oldApp: OLD_APP, reload: loadAll, delta: loadDelta, refresh: bsPress };
+    oldApp: OLD_APP, reload: loadAll, delta: loadDelta, refresh: bsPress,
+    saver: { state: saverState, set: saverSet, onChange: function (f) { saverFns.push(f); f(saverState()); } } };
 })();
