@@ -118,8 +118,8 @@ header>.brand{padding-right:min(46vw,190px)}
 <body>
 <span id="rtdot" aria-hidden="true"></span>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script>window.BRAINY_VERSION = "9bddd4bd30"; window.BRAINY_APP = {key: "content", name: "콘텐츠 기획", icon: "ct-icon-192.png", sub: "키워드와 트렌드로 주제를 고르고 대본 초안까지", colls: ["ct.data", "ct.set", "cmd", "bchat", "px.edit"], only: {"px.edit": {app: "content"}}};</script>
-<script src="shim.js?v=9bddd4bd30"></script>
+<script>window.BRAINY_VERSION = "8b0ec9174b"; window.BRAINY_APP = {key: "content", name: "콘텐츠 기획", icon: "ct-icon-192.png", sub: "키워드와 트렌드로 주제를 고르고 대본 초안까지", colls: ["ct.data", "ct.set", "cmd", "bchat", "px.edit"], only: {"px.edit": {app: "content"}}};</script>
+<script src="shim.js?v=8b0ec9174b"></script>
 <script>/* AI 선택: 전체 기본값과 앱별 선택을 같은 서버 문서로 공유한다. */
 (function () {
   "use strict";
@@ -883,7 +883,10 @@ input[type=range]{width:100%;height:30px;accent-color:var(--ink);margin:8px 0 0}
 .ref-t{display:flex;gap:8px;align-items:flex-start;justify-content:space-between}.ref-t .mk{width:34px;height:34px;flex:none}.mk.fav[aria-pressed=true]{background:#F5B700;border-color:#F5B700;color:#fff}
 .x0{background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0 0 0 4px}
 /* 「다음 단계」 줄 — 모든 칸 화면 아래에 붙는다 (content-sum.js nextHtml, 2026-12-10) */
-.card.scjump{outline:2px solid var(--accent);outline-offset:2px}   /* 관제 「대본 읽기」로 온 대본 카드 — 잠깐 테두리 */
+.card.scjump,.it.scjump{outline:2px solid var(--accent);outline-offset:2px}   /* 관제 「대본 읽기」로 온 대본 카드 — 잠깐 테두리 */
+.rmx-d{margin-top:8px}.rmx-d>summary{min-height:44px;display:flex;align-items:center}.rmx-c.off .it-h b{opacity:.55}   /* 참고 페이지 두 레퍼런스 (content-refmix.js) */
+.rmx-shoot{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.rmx-c:has(>.it-m>.rmx-d[open]) .rmx-shoot{display:none}.rmx-full{margin:6px 0}
+@media (max-width:700px),(pointer:coarse){[data-act=scgo]{min-height:44px}}
 .nbar{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:20;margin:18px 0 0;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:16px;background:color-mix(in srgb,var(--accent) 9%,var(--surface));border:1.5px solid var(--accent);box-shadow:0 8px 24px rgba(0,0,0,.12)}
 .nbar.run{border-style:dashed}.nbar-t{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline;min-width:0;flex:1 1 280px}.nbar-n{font-size:12px;font-weight:700;color:var(--accent)}.nbar-t b{font-size:15px}.nbar-d{flex-basis:100%;font-size:13px;color:var(--muted)}
 .nbar-a{display:flex;flex-wrap:wrap;gap:8px}.nbar-a .btn{min-height:44px}
@@ -981,7 +984,7 @@ input[type=range]{width:100%;height:30px;accent-color:var(--ink);margin:8px 0 0}
 .orig table{border-collapse:collapse;min-width:1100px;font-size:13px;line-height:1.5}
 .orig th{position:sticky;top:0;background:var(--ink);color:#fff;font-weight:600;padding:8px 10px;text-align:left;white-space:nowrap}
 .orig td{border-top:1px solid var(--line);padding:10px;vertical-align:top;max-width:220px}
-.auto-card .card-h h3{font-size:18px}#kwrec .auto-card{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.auto-steps{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-wrap:wrap;gap:6px 14px}.auto-steps li{font-size:14px}.auto-steps .s-대기{opacity:.5}.auto-steps .s-실패 b{color:var(--warn,#c0392b)}
+.auto-card .card-h h3{font-size:18px}#kwrec .auto-card{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.auto-steps{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-wrap:wrap;gap:6px 14px}.auto-steps li{font-size:14px}.auto-steps .s-대기{opacity:.5}.auto-steps .s-실패 b{color:var(--warn,#c0392b)}.auto-steps .s-보류 b{color:var(--warn,#b35c00)}
 /* 기준 키워드 · 영상 주제 · 지우기/되돌리기 (content-basekw.js) */
 .base-bar{border:1.5px solid var(--accent)}.chip.base-kw{display:inline-flex;align-items:center;gap:2px;cursor:default}.chip.base-kw .x0{color:inherit;opacity:.7;padding:0 0 0 6px;min-width:24px;min-height:24px}.chip.base-kw .x0:hover{opacity:1}
 details.gone{margin-top:12px}details.gone .it{padding:8px 0}
@@ -2408,7 +2411,11 @@ function ideasHtml(){
 /* 🔎 이 대본이 나온 길 — 대본.json 항목의 why 칸을 접어서 보여 주는 부품 (2026-12-23 동욱 「키워드와 콘텐츠 그리고 대본까지 어떤 논리로 … 펼치기 접기」).
    콘텐츠 기획 앱 대본 카드(content-plan.js viewScript)와 콘텐츠 관제 「📝 대본」 줄(cw.html scrRow)이 이 한 파일을 같이 쓴다 — 두 앱이 같은 모양으로 보인다.
    모양 · 검사의 정본은 볼트 .claude/scripts/script_why.py (v 1). 여기는 보여 주기만 — 글은 전부 이스케이프, 링크는 http(s)만 새 창(rel noopener).
-   기본은 접힘. 펼친 상태는 다시 그려도 그대로(이 파일의 OPEN — details[data-why] 의 toggle 을 따로 듣는다). */
+   기본은 접힘. 펼친 상태는 다시 그려도 그대로(이 파일의 OPEN — details[data-why] 의 toggle 을 따로 듣는다).
+   2026-12-23 더함 — 키워드에서 대본까지 한 줄 흐름(why.flow)과 두 레퍼런스를 합친 적용(why.pages) (동욱 「내 촬영방식 레퍼런스페이지 + 주제에 맞는 레퍼런스페이지를 합쳐서 고려해서 대본과 연출을 만드는거야」):
+     flow {axis, seeds[], keyword, reason, comments[{url, text, signal}], material, concept} — 축단어 → 씨앗 후보 → 고른 키워드 → 그 키워드 영상의 실제 댓글 → 소재 → 콘셉트
+     pages {base[] 내 촬영방식(콘셉트마다 같은 것) · topic[] 이 주제 자료 — {title, url, source, writing, direction, shoot}, mix[{scene, writing, direction, shoot}] 합친 장면}
+   둘 다 없으면 예전 그대로. 기획 앱 참고 페이지(content-refmix.js)도 pagesOf · pageRow 를 같이 쓴다. */
 (function(){
   var KIND = { made: ["만들 때 본 것", "m"], prior: ["앞 단계 조사", "p"], later: ["나중에 찾음·해석", "l"], none: ["자료 없음", "n"] };
   var USE = { pick: "고름", alt: "대안", skip: "안 씀" };
@@ -2442,6 +2449,53 @@ function ideasHtml(){
     }).join("") + "</ul>";
   }
   function sec(n, t, body){ return body ? "<div class=\"swsec\"><h5>" + n + " " + t + "</h5>" + body + "</div>" : "" }
+  /* ── 키워드에서 대본까지 · 두 레퍼런스 (flow · pages) ── 값은 모두 글자 — 아니면 빈 글로 */
+  function str(v){ return typeof v === "string" ? v.trim() : typeof v === "number" ? String(v) : "" }
+  function strs(a){ return Array.isArray(a) ? a.map(str).filter(Boolean) : [] }
+  function page(p){ return { title: str(p.title), url: safe(p.url), source: str(p.source), writing: str(p.writing), direction: str(p.direction), shoot: str(p.shoot) } }
+  function pagesOf(w){
+    var p = w && typeof w === "object" && w.pages && typeof w.pages === "object" ? w.pages : {};
+    var ok = function(x){ return x.title || x.url };
+    return { base: list(p.base).map(page).filter(ok), topic: list(p.topic).map(page).filter(ok),
+      mix: list(p.mix).map(function(m){ return { scene: str(m.scene), writing: str(m.writing), direction: str(m.direction), shoot: str(m.shoot) } }).filter(function(m){ return m.scene || m.writing || m.direction || m.shoot }) };
+  }
+  function flowOf(w){
+    var f = w && typeof w === "object" && w.flow && typeof w.flow === "object" ? w.flow : null; if(!f) return null;
+    var o = { axis: str(f.axis), seeds: strs(f.seeds), keyword: str(f.keyword), reason: str(f.reason), material: str(f.material), concept: str(f.concept),
+      comments: list(f.comments).map(function(c){ return { url: safe(c.url), text: str(c.text), signal: str(c.signal) } }).filter(function(c){ return c.text }) };
+    return (o.axis || o.seeds.length || o.keyword || o.comments.length || o.material || o.concept) ? o : null;
+  }
+  function uses(x){   /* 대본 · 연출 · 촬영 — 있는 것만 */
+    var r = [["대본", x.writing], ["연출", x.direction], ["촬영", x.shoot]].filter(function(a){ return a[1] });
+    return r.length ? "<dl class=\"swuse\">" + r.map(function(a){ return "<dt>" + a[0] + "</dt><dd>" + e(a[1]) + "</dd>" }).join("") + "</dl>" : "";
+  }
+  function pageRow(p, extra){ return "<li>" + link(p.title || p.url, p.url) + (p.source ? " <span class=\"sws\">· " + e(p.source) + "</span>" : "") + (extra || "") + uses(p) + "</li>" }
+  function sub(k, label, n, body){   /* 안쪽 접기 — 펼친 상태도 다시 그려도 그대로 (OPEN 같이 씀) */
+    return body ? "<details class=\"swin\" data-why=\"" + e(k) + "\"" + (OPEN[k] ? " open" : "") + "><summary>" + label + (n != null ? " <span class=\"sws\">" + n + "</span>" : "") + "</summary>" + body + "</details>" : "";
+  }
+  function flowHtml(f, k){
+    if(!f) return "";
+    var seeds = f.seeds.map(function(x){ return "<span class=\"swseed" + (x === f.keyword ? " on" : "") + "\">" + e(x) + "</span>" }).join(" ");
+    var cm = f.comments.length ? "<ul class=\"swl swcm\">" + f.comments.map(function(c){
+      return "<li>" + (c.signal ? "<span class=\"swu\">" + e(c.signal) + "</span> " : "") + "“" + e(c.text) + "”" + (c.url ? " " + link("원문", c.url) : "") + "</li>" }).join("") + "</ul>" : "";
+    var st = [
+      ["축단어", f.axis ? "<b>" + e(f.axis) + "</b>" : ""],
+      ["씨앗 후보", seeds],
+      ["고른 키워드", f.keyword ? "<b>" + e(f.keyword) + "</b>" + (f.reason ? "<br><span class=\"sws\">" + e(f.reason) + "</span>" : "") : ""],
+      ["영상 · 실제 댓글", cm ? sub(k + "#cm", "반응 근거 댓글", f.comments.length + "개", cm) : ""],
+      ["소재", f.material ? e(f.material) : ""],
+      ["촬영 콘셉트", f.concept ? "🧭 " + e(f.concept) : ""]
+    ].filter(function(a){ return a[1] });
+    return st.length ? "<ol class=\"swflow\">" + st.map(function(a){ return "<li><span class=\"swst\">" + a[0] + "</span><div>" + a[1] + "</div></li>" }).join("") + "</ol>" : "";
+  }
+  function pagesHtml(pg, k){
+    if(!pg.base.length && !pg.topic.length && !pg.mix.length) return "";
+    var mix = pg.mix.length ? "<ul class=\"swl swmix\">" + pg.mix.map(function(m){ return "<li>" + (m.scene ? "<b>" + e(m.scene) + "</b>" : "") + uses(m) + "</li>" }).join("") + "</ul>"
+      : "<p class=\"sws\">합친 장면 기록 없음 — 아래 두 레퍼런스만 있어요.</p>";
+    return "<p class=\"sws\">내 촬영방식 " + pg.base.length + " + 이 주제 " + pg.topic.length + " → 합친 장면 " + pg.mix.length + "</p>" + mix +
+      sub(k + "#base", "🎬 내 촬영방식 레퍼런스", pg.base.length, pg.base.length ? "<ul class=\"swl\">" + pg.base.map(function(p){ return pageRow(p) }).join("") + "</ul>" : "") +
+      sub(k + "#topic", "📌 이 주제 레퍼런스", pg.topic.length, pg.topic.length ? "<ul class=\"swl\">" + pg.topic.map(function(p){ return pageRow(p) }).join("") + "</ul>" : "");
+  }
   function css(){
     if(document.getElementById("swhy-css")) return;
     var s = document.createElement("style"); s.id = "swhy-css";
@@ -2459,6 +2513,13 @@ function ideasHtml(){
       ".swk-m{color:#1f7a4d}.swk-p{color:#2a62b8}.swk-l{color:#b35c00}.swk-n{color:#777}" +
       ".swu{border-style:dashed}.swu-pick{font-weight:700}" +
       ".sws{opacity:.7;font-size:.92em}.swto{color:var(--accent,#2a62b8)}" +
+      ".swflow{margin:0;padding:0;list-style:none;counter-reset:swf}.swflow>li{counter-increment:swf;display:grid;grid-template-columns:auto 1fr;gap:2px 8px;padding:5px 0;border-bottom:1px dashed var(--line,#e3e3e3)}.swflow>li:last-child{border-bottom:0}" +
+      ".swst{font-size:.82em;opacity:.75;white-space:nowrap;padding-top:1px}.swst:before{content:counter(swf) '. '}.swflow>li>div{min-width:0}" +
+      ".swseed{display:inline-block;margin:1px 0;padding:0 6px;border-radius:6px;background:var(--surface-2,rgba(127,127,127,.1));font-size:.9em}.swseed.on{font-weight:700;outline:1px solid currentColor}" +
+      ".swin{margin:6px 0 2px}.swin>summary{min-height:44px;display:flex;align-items:center;gap:6px;cursor:pointer;list-style:none;font-weight:600}.swin>summary::-webkit-details-marker{display:none}.swin>summary::after{content:none}" +
+      ".swin>summary:before{content:'▸';flex:none;transition:transform .15s}.swin[open]>summary:before{transform:rotate(90deg)}" +
+      ".swuse{display:grid;grid-template-columns:auto 1fr;gap:1px 8px;margin:3px 0 0}.swuse dt{font-size:.82em;opacity:.7;white-space:nowrap}.swuse dd{margin:0;min-width:0}" +
+      ".swmix>li{margin:6px 0}" +
       "@media (max-width:760px),(pointer:coarse){.swl a{display:inline-flex;align-items:center;min-height:44px}}" +
       "@media (prefers-color-scheme:dark){.swk-m{color:#6fd3a0}.swk-p{color:#8ab4ff}.swk-l{color:#ffb366}.swk-n{color:#aaa}}";
     document.head.appendChild(s);
@@ -2469,27 +2530,32 @@ function ideasHtml(){
     var k = "swhy:" + key, op = OPEN[k] ? " open" : "", head = "<summary><b>🔎 이 대본이 나온 길</b><span class=\"swsum\">";
     if(state === "load") return "<details class=\"swhy\" data-why=\"" + e(k) + "\"" + op + ">" + head + "불러오는 중…</span></summary><div class=\"swb\"><p class=\"sws\">기획 앱 대본 자료를 불러오고 있어요.</p></div></details>";
     if(state === "err") return "<details class=\"swhy\" data-why=\"" + e(k) + "\"" + op + ">" + head + "못 불러왔어요</span></summary><div class=\"swb\"><p class=\"sws\">기획 앱 대본 자료를 못 읽었어요. 연결을 확인하거나 「대본 읽기」로 기획 앱에서 보세요.</p></div></details>";
-    if(!w || typeof w !== "object" || w.v !== 1) return "<details class=\"swhy\" data-why=\"" + e(k) + "\"" + op + ">" + head + "아직 기록 없음</span></summary><div class=\"swb\"><p class=\"sws\">이 대본에는 키워드 · 참고 콘텐츠 · 고른 이유 기록이 아직 없어요. 새로 만드는 대본은 만들 때 같이 적혀요.</p></div></details>";
+    var fl = flowOf(w), pg = pagesOf(w), hasPg = pg.base.length || pg.topic.length || pg.mix.length, v1 = !!w && typeof w === "object" && w.v === 1;
+    if(!v1 && !fl && !hasPg) return "<details class=\"swhy\" data-why=\"" + e(k) + "\"" + op + ">" + head + "아직 기록 없음</span></summary><div class=\"swb\"><p class=\"sws\">이 대본에는 키워드 · 참고 콘텐츠 · 고른 이유 기록이 아직 없어요. 새로 만드는 대본은 만들 때 같이 적혀요.</p></div></details>";
     var mode = w.mode === "live" ? "만들 때 적은 기록" : "나중에 자료와 대조해 채운 기록";
+    var noFlow = function(a){ return fl ? list(a).filter(function(x){ return x.fx !== "flow" }) : a };   /* 서버가 flow 를 keyword · pick 에도 한 줄씩(fx:"flow") 넣어 둔다 — 🧭 흐름을 그리면 그 줄은 빼서 두 번 안 보이게 */
+    var auto = [fl && fl.keyword ? "키워드 「" + fl.keyword + "」" : "", fl && fl.comments.length ? "실제 댓글 " + fl.comments.length + "개" : "", hasPg ? "내 촬영방식 " + pg.base.length + " + 주제 " + pg.topic.length + " → 장면 " + pg.mix.length : ""].filter(Boolean).join(" · ");
     var b = "<div class=\"swb\">" +
-      "<p class=\"swmode\">" + mode + (day(w.at) ? " · " + day(w.at) : "") + (w.by ? " · " + e(w.by) : "") + "</p>" +
-      "<div class=\"swleg\" aria-label=\"말 앞 표시\">" + chip("made") + chip("prior") + chip("later") + chip("none") + "</div>" +
+      (v1 ? "<p class=\"swmode\">" + mode + (day(w.at) ? " · " + day(w.at) : "") + (w.by ? " · " + e(w.by) : "") + "</p>" : "") +
+      sec("🧭", "키워드에서 대본까지", flowHtml(fl, k)) +
+      sec("🎬", "두 레퍼런스를 합친 대본 · 연출", pagesHtml(pg, k)) +
+      (v1 ? "<div class=\"swleg\" aria-label=\"말 앞 표시\">" + chip("made") + chip("prior") + chip("later") + chip("none") + "</div>" : "") +
       sec("①", "브랜드 · 촬영 콘셉트 · 보는 사람", facts(w.brand)) +
-      sec("②", "키워드와 고른 이유", facts(w.keyword)) +
+      sec("②", "키워드와 고른 이유", facts(noFlow(w.keyword))) +
       sec("③", "찾아본 실제 콘텐츠 · 반응", refs(w.refs)) +
-      sec("", "무엇을 왜 골랐나", facts(w.pick)) +
-      sec("④", "참고에서 가져온 것 → 우리 대본 어디", borrow(w.borrow)) +
+      sec("", "무엇을 왜 골랐나", facts(noFlow(w.pick))) +
+      (v1 ? sec("④", "참고에서 가져온 것 → 우리 대본 어디", borrow(w.borrow)) : "") +
       sec("⑤", "다른 아이디어", facts(w.ideas)) +
       sec("", "아직 확인 안 된 것", facts(w.open)) +
       sec("", "대본이 바뀐 뒤 남긴 말", facts(list(w.log).map(function(x){ return { t: (day(x.at) ? day(x.at) + " " : "") + (x.t || ""), k: x.k || "made" } }))) +
       "</div>";
-    return "<details class=\"swhy\" data-why=\"" + e(k) + "\"" + op + ">" + head + e(w.sum || "") + "</span></summary>" + b + "</details>";
+    return "<details class=\"swhy\" data-why=\"" + e(k) + "\"" + op + ">" + head + e(w.sum || auto) + "</span></summary>" + b + "</details>";
   }
   document.addEventListener("toggle", function(ev){
     var d = ev.target; if(!d || !d.matches || !d.matches("details[data-why]")) return;
     if(d.open) OPEN[d.getAttribute("data-why")] = 1; else delete OPEN[d.getAttribute("data-why")];
   }, true);
-  window.SCRIPT_WHY = { html: html, safe: safe };
+  window.SCRIPT_WHY = { html: html, safe: safe, esc: e, link: link, pagesOf: pagesOf, flowOf: flowOf, pageRow: pageRow, uses: uses, css: css, open: function(k){ return !!OPEN[k] } };
 })();
 
 /* ── 추천 탭 (content-recommend 결과) · 대본 탭 (content-production 결과) ── */
@@ -2654,7 +2720,10 @@ function weeklyHtml(sc){
 }
 /* 관제 「대본 읽기 ↗」 — ?b=<브랜드>&sc=<열쇠>#script 로 열면 그 대본 카드로 한 번 내려간다 (2026-12-22 Codex 검수: 늘 대본 칸 맨 위로만 열림).
    열쇠는 viewScript sid()(rec, 없으면 제목) = 관제 scripts.key. 자료가 아직 안 왔으면 다음 그리기에서 · 찾든 못 찾든 한 번만 하고 주소에서 sc 를 뺀다. sc 없는 옛 주소는 그대로 */
-var SC_JUMP = (function(){ try{ return new URLSearchParams(location.search).get("sc") || "" }catch(e){ return "" } })(), SC_HOLD = null;
+var SC_JUMP = (function(){ try{ return new URLSearchParams(location.search).get("sc") || "" }catch(e){ return "" } })(), SC_TAB = "script", SC_HOLD = null;
+function scKey(x){ return x.rec || x.title }   // 대본 열쇠 — 추천 번호(없으면 제목) = 컨펌 · 지우기 · 관제 scripts.key
+/* 참고 페이지 「📝 이 대본 보기」 ↔ 대본 카드 「📌 참고 페이지에서 보기」 — 그 칸으로 옮겨 같은 열쇠(data-sk)의 자리로 한 번 내려간다 (2026-12-23) */
+function scGo(key, to){ if(!key || (to !== "script" && to !== "refpage")) return; SC_JUMP = key; SC_TAB = to; SC_HOLD = null; ui.set = null; tab = to; save("ct.tab", tab); window.scrollTo(0, 0); render() }
 function scAlign(){   /* 덮는 머리말(폰은 내리면 접힘 · phone-fit) 바로 아래 12px 에 그 카드 머리를 */
   if(!SC_HOLD) return;
   var el = null; document.querySelectorAll("#view [data-sk]").forEach(function(x){ if(!el && x.getAttribute("data-sk") === SC_HOLD.key) el = x });
@@ -2664,14 +2733,14 @@ function scAlign(){   /* 덮는 머리말(폰은 내리면 접힘 · phone-fit) 
 }
 function scJump(){
   if(SC_HOLD){ scAlign(); return }   // 맞추는 동안 다시 그려도 그 카드에
-  if(!SC_JUMP || tab !== "script") return;
+  if(!SC_JUMP || tab !== SC_TAB) return;
   var want = ""; try{ want = new URLSearchParams(location.search).get("b") || "" }catch(e){}
   if(want && want !== cur) return;   // 그 브랜드로 바뀌기 전
   var sc = part("script"); if(!sc || !sc.items) return;   // 대본 자료가 아직 안 옴
   var key = SC_JUMP, el = null; SC_JUMP = "";
   document.querySelectorAll("#view [data-sk]").forEach(function(x){ if(!el && x.getAttribute("data-sk") === key) el = x });
   try{ var u = new URL(location.href); u.searchParams.delete("sc"); history.replaceState(history.state, "", u.pathname + u.search + u.hash) }catch(e){}
-  if(!el){ toast("그 대본을 이 브랜드 대본 칸에서 못 찾았어요 — 지웠거나 제목이 바뀌었을 수 있어요."); return }
+  if(!el){ toast(SC_TAB === "refpage" ? "이 대본의 주제 레퍼런스를 참고 페이지에서 못 찾았어요 — 아직 안 적혔을 수 있어요." : "그 대본을 이 브랜드 대본 칸에서 못 찾았어요 — 지웠거나 제목이 바뀌었을 수 있어요."); return }
   var old = window.BRAINY_OWN_RESTORE; window.BRAINY_OWN_RESTORE = true; try{ if(window.ANAV) ANAV.restore() }finally{ window.BRAINY_OWN_RESTORE = old }   // 공통 자리 되돌리기(app-nav)를 멈춘다
   el.classList.add("scjump"); setTimeout(function(){ document.querySelectorAll("#view .scjump").forEach(function(x){ x.classList.remove("scjump") }) }, 2600);
   /* 위 칸(다른 자료 · 알림 줄)이 늦게 와 카드가 밀리므로 4초 동안 다시 맞춘다 — 손으로 스크롤 · 누르면 바로 멈춤 (2026-12-22 실제 화면: 맞춘 뒤 320px 밀림) */
@@ -2686,7 +2755,7 @@ function viewScript(){
   h += weeklyHtml(sc);
   if(!sc || !sc.items || !sc.items.length) return h + "<p class=\"empty\">아직 대본 초안이 없어요. 콘텐츠 탭 「추천」 칸에서 ＋로 고른 뒤 「대본 초안 만들기」를 누르세요.</p>";
   h += "<p class=\"lead\">여기까지가 촬영 바로 앞 단계예요. 찍을 대본에 「✅ 컨펌」을 누르면 편집 믹서 촬영실에 떠요(컨펌한 것만 보여요). 콘텐츠 관제 앱에서 눌러도 같은 컨펌이에요.</p>";
-  function sid(x){ return x.rec || x.title }   // 지우기 열쇠 — 추천 번호(없으면 제목)
+  var sid = scKey;   // 지우기 열쇠 — 추천 번호(없으면 제목)
   var conf = (SETS[cur] || {}).confirm || {};   // ✅ 컨펌한 대본 {열쇠: {at, title}} — 편집 믹서 촬영실은 이것만 보여 준다 (맥 동기화가 설정.json 으로 내려 줌)
   var live = sc.items.filter(function(x){ return !isGone("script", sid(x)) });
   if(!live.length) h += "<p class=\"empty\">대본을 모두 지웠어요. 아래 「지운 것」에서 되돌릴 수 있어요.</p>";
@@ -2705,7 +2774,8 @@ function viewScript(){
       (x.todo ? "<details><summary>아직 정해야 할 것</summary><div style=\"margin-top:6px\">" + scriptFmt(x.todo) + "</div></details>" : "") +
       "<div class=\"acts\">" + (conf[sid(x)] ? "<span class=\"tag ok\">✅ 컨펌 " + esc(String(conf[sid(x)].at || "").slice(5, 10).replace("-", "/")) + " — 촬영실에 떠요</span><button class=\"btn sm\" data-act=\"unconfirm\" data-key=\"" + esc(sid(x)) + "\">컨펌 취소</button>"
         : "<button class=\"btn sm primary\" data-act=\"confirm\" data-key=\"" + esc(sid(x)) + "\" data-label=\"" + esc(x.title) + "\" title=\"이 대본으로 찍어요 — 편집 믹서 촬영실에 뜹니다\">✅ 컨펌 — 촬영실로</button>") +
-      (x.script ? "<button class=\"btn sm\" data-copy=\"sc-" + i + "\">대본 복사</button>" : "") + delBtn("script", sid(x), x.title, "btn sm") + (x.card ? "<span class=\"lead\" style=\"margin:0\">카드 · " + esc(String(x.card).split("/").pop().replace(/\.md$/, "")) + "</span>" : "") + "</div></section>";
+      (x.script ? "<button class=\"btn sm\" data-copy=\"sc-" + i + "\">대본 복사</button>" : "") +
+      (window.SCRIPT_WHY && (function(pg){ return pg.topic.length || pg.mix.length })(SCRIPT_WHY.pagesOf(x.why)) ? "<button class=\"btn sm\" data-act=\"scgo\" data-to=\"refpage\" data-key=\"" + esc(sid(x)) + "\" title=\"이 대본에 쓴 주제 레퍼런스와 내 촬영방식을 합친 장면\">📌 참고 페이지에서 보기</button>" : "") + delBtn("script", sid(x), x.title, "btn sm") + (x.card ? "<span class=\"lead\" style=\"margin:0\">카드 · " + esc(String(x.card).split("/").pop().replace(/\.md$/, "")) + "</span>" : "") + "</div></section>";
   });
   var goneSc = goneListHtml("script", sc.items, sid, function(x){ return x.title });   // 🗑 로 지운 대본 — 되돌리기
   if(goneSc) h += "<section class=\"card\">" + goneSc + "</section>";
@@ -3164,7 +3234,105 @@ function viewRefPage(){
   });
   var picks = pickedIds(S()).filter(function(id){ return !scriptOf(id) });   // 다음 단계 — 넣은 참고 페이지로 대본
   h += "<section class=\"card\">" + nextBar("이 참고 페이지로 대본 쓰기", [picks.length ? ["고른 추천 " + picks.length + "개 대본 초안", "data-act=\"script\"", !!openCmd("script")] : ["추천에서 찍을 것 고르기", "data-go=\"rec\""], ["대본 보기", "data-go=\"script\""]]) + "</section>";
-  return h + brandRefsHtml(b);
+  return refMixHtml(b) + h + brandRefsHtml(b);   // 맨 위 🎬 내 촬영방식 · 📌 주제별 레퍼런스 (content-refmix.js)
+}
+
+/* ── 대본 탭 「참고 페이지」 맨 위 — 두 레퍼런스 (2026-12-23 동욱 「촬영컨셉에대한 레퍼런스는 기존에 근간의 레퍼런스로 만들어서 내 촬영방식 레퍼런스페이지
+   + 주제 에 맞는 레퍼런스페이지를 합쳐서 고려해서 대본과 연출을 만드는거야」 · 「굳이 대본 뿐만이 아니라 그주제에 참고한 연출과 촬영방식도 찾아서 넣는거야」).
+   🎬 내 촬영방식 — 콘셉트마다 한 벌. 브랜드 🧭 컨셉(concepts[].shoot · refs)을 먼저 쓰고, 대본마다 적힌 why.pages.base 는 같은 것을 한 번만(몇 편에서 썼는지만 센다).
+   📌 주제별 — 대본마다 why.pages.topic(원본 링크 · 대본 · 연출 · 촬영법)과 두 쪽을 합친 장면 why.pages.mix, 「이 대본 보기」로 그 대본 카드로.
+   자료 모양 · 정리는 script-why.js(pagesOf · flowOf · pageRow) 한 곳 — 관제 앱 「🔎 이 대본이 나온 길」과 같은 글. 이 파일은 보여 주기만 (쓰는 것 없음). */
+function rmxNorm(s){ return String(s || "").toLowerCase().replace(/\s+/g, " ").trim() }
+function rmxKey(p){   /* 같은 페이지 — 주소(유튜브 짧은 주소 · www · 끝 / 무시) 아니면 제목 */
+  var u = String(p.url || "").replace(/^https?:\/\/(www\.|m\.)?/i, "").replace(/\/+$/, "");
+  var yt = /^youtu\.be\/([\w-]{6,})/.exec(u) || /^youtube\.com\/(?:watch\?v=|shorts\/)([\w-]{6,})/.exec(u);
+  return yt ? "yt:" + yt[1] : u ? "u:" + u.toLowerCase() : "t:" + rmxNorm(p.title);
+}
+function rmxDet(k, label, body){   /* 접기 — 펼친 채로 다시 그려도 그대로 (script-why.js 의 OPEN 을 같이 씀 · 브랜드마다 따로) */
+  k = "rmx:" + cur + "|" + k;
+  return "<details class=\"rmx-d\" data-why=\"" + esc(k) + "\"" + (SCRIPT_WHY.open(k) ? " open" : "") + "><summary>" + esc(label) + "</summary>" + body + "</details>";
+}
+function rmxScripts(){   /* 지우지 않은 대본 + 그 대본의 콘셉트 이름 · 두 레퍼런스 */
+  var sc = part("script");
+  return ((sc && sc.items) || []).filter(function(x){ return x && !isGone("script", scKey(x)) }).map(function(x){
+    var fl = SCRIPT_WHY.flowOf(x.why), pg = SCRIPT_WHY.pagesOf(x.why);
+    return { x: x, key: scKey(x), concept: String(x.concept || (fl && fl.concept) || "").trim(), flow: fl, pg: pg };
+  });
+}
+/* 대본의 콘셉트 → 브랜드 콘셉트 (이름이 같거나 한쪽이 다른 쪽으로 시작) · 못 찾으면 그 이름으로 따로 묶음 */
+function rmxGroups(b, rows){
+  var all = conceptsOf(b), gs = all.map(function(c, i){ return { name: conceptName(c, i), c: c, on: c.on !== false && conceptHas(c), rows: [] } });
+  rows.forEach(function(r){
+    if(!r.concept && !r.pg.base.length) return;
+    var n = rmxNorm(r.concept), g = n && gs.filter(function(g0){ return g0.c && rmxNorm(g0.name) === n })[0] || n && gs.filter(function(g0){ var m = rmxNorm(g0.name); return g0.c && m && (n.indexOf(m) === 0 || m.indexOf(n) === 0) })[0];
+    if(!g){ var lab = r.concept || "콘셉트 없이 쓴 대본"; g = gs.filter(function(g0){ return !g0.c && g0.name === lab })[0]; if(!g){ g = { name: lab, c: null, on: true, rows: [] }; gs.push(g) } }
+    g.rows.push(r);
+  });
+  return gs;
+}
+/* 한 콘셉트의 촬영방식 레퍼런스 — 브랜드 콘셉트 refs 먼저, 대본 base 는 같은 것 한 번(편 수 · 쓴 법 합침) */
+function rmxBase(g){
+  var out = [], byKey = {}, byName = {};
+  ((g.c && g.c.refs) || []).forEach(function(r){
+    var o = { title: String(r.name || "").trim(), url: SCRIPT_WHY.safe(r.url), what: String(r.what || "").trim(), mine: true, n: 0, uses: [] };
+    if(!o.title) return; out.push(o); byName[rmxNorm(o.title)] = o; byKey[rmxKey(o)] = o;
+  });
+  g.rows.forEach(function(r){
+    var seen = {};
+    r.pg.base.forEach(function(p){
+      var k = rmxKey(p), o = byKey[k] || byName[rmxNorm(p.title)];
+      if(!o){ o = { title: p.title, url: p.url, source: p.source, n: 0, uses: [] }; out.push(o); byKey[k] = o }
+      if(!o.url && p.url) o.url = p.url; if(!o.source && p.source) o.source = p.source;
+      if(!seen[k]){ seen[k] = 1; o.n++ }
+      ["writing", "direction", "shoot"].forEach(function(f){ if(p[f] && !o[f]) o[f] = p[f] });   // 같은 페이지는 처음 적힌 쓴 법 하나만 (콘셉트 공통이라 편마다 같다)
+    });
+  });
+  return out;
+}
+function rmxBaseHtml(b, rows){
+  var gs = rmxGroups(b, rows).filter(function(g){ return g.c || g.rows.length });
+  var h = "<section class=\"card\" id=\"rmx-base\"><div class=\"card-h\"><h3>🎬 내 촬영방식 레퍼런스</h3><span class=\"n\">콘셉트 " + gs.filter(function(g){ return g.c }).length + "</span></div>" +
+    "<p class=\"lead\">콘셉트마다 한 번 만들어 두고 매 대본에 같이 써요. 브랜드 탭 🧭 컨셉의 촬영 방식 · 레퍼런스가 바탕이고, 대본을 쓰며 더 본 곳은 여기 한 번만 쌓여요(몇 편에 썼는지만 늘어요).</p>";
+  if(!gs.some(function(g){ return g.c })) h += "<p class=\"lead\">아직 촬영 콘셉트가 없어요 — 이 브랜드 대본은 임시안이에요. 브랜드 탭 「🧭 컨셉」에서 촬영 방식과 닮은 채널을 정하면 여기가 바탕이 돼요.</p>" +
+    "<div class=\"acts\"><button class=\"btn sm\" data-go=\"brand\">🧭 컨셉 정하러 가기</button></div>";
+  if(!gs.length) return h + "</section>";
+  h += "<div class=\"list\">" + gs.map(function(g){
+    var refs = rmxBase(g), shoot = g.c && String(g.c.shoot || "").trim(), extra = refs.filter(function(r){ return !r.mine }).length;
+    var tag = !g.c ? "<span class=\"tag\">" + (/임시안/.test(g.name) ? "임시안 · 콘셉트 미정" : "브랜드 콘셉트에 없음") + "</span>" : g.on ? "<span class=\"tag ok\">켜짐</span>" : "<span class=\"tag\">꺼짐</span>";
+    var li = refs.map(function(r){
+      return SCRIPT_WHY.pageRow(r, (r.mine ? " <span class=\"tag\">브랜드 콘셉트</span>" : "") + (r.n ? " <span class=\"num muted\">대본 " + r.n + "편에서 씀</span>" : "") + (r.what ? "<br><span class=\"it-d\">" + esc(r.what) + "</span>" : ""));
+    }).join("");
+    return "<div class=\"it rmx-c" + (g.on ? "" : " off") + "\"><div class=\"it-m\"><div class=\"it-h\"><b>🧭 " + esc(g.name) + "</b> " + tag + (g.rows.length ? " <span class=\"num muted\">대본 " + g.rows.length + "편</span>" : "") + "</div>" +
+      (shoot ? "<div class=\"it-d rmx-shoot\"><b>촬영 방식</b> " + esc(shoot) + "</div>" : g.c ? "<div class=\"it-d\">촬영 방식이 비어 있어요 — 브랜드 탭 🧭 컨셉에서 적어요.</div>" : "") +
+      (refs.length || shoot ? rmxDet("base|" + g.name, (shoot ? "촬영 방식 전체 · " : "") + "레퍼런스 " + refs.length + "곳" + (extra ? " · 대본에서 더 본 곳 " + extra : ""),
+        (shoot ? "<p class=\"it-d rmx-full\">" + esc(shoot) + "</p>" : "") + (refs.length ? "<ul class=\"swl\">" + li + "</ul>" : "<p class=\"it-d\">닮은 채널 · 영상이 아직 없어요.</p>")) : "<div class=\"it-d\">닮은 채널 · 영상이 아직 없어요.</div>") + "</div></div>";
+  }).join("") + "</div></section>";
+  return h;
+}
+function rmxTopicHtml(rows){
+  var has = rows.filter(function(r){ return r.pg.topic.length || r.pg.mix.length }), none = rows.filter(function(r){ return !(r.pg.topic.length || r.pg.mix.length) });
+  var h = "<section class=\"card\" id=\"rmx-topic\"><div class=\"card-h\"><h3>📌 주제별 레퍼런스</h3><span class=\"n\">대본 " + has.length + " / " + rows.length + "</span></div>" +
+    "<p class=\"lead\">대본마다 그 주제에 참고한 원본(영상 · 글)과, 거기서 가져온 대본 · 연출 · 촬영법이에요. 위 내 촬영방식과 합친 장면이 그 대본 뼈대로 가요.</p>";
+  if(!has.length) h += "<p class=\"lead\"><b>아직 주제 레퍼런스가 적힌 대본이 없어요.</b> 다음 대본부터 만들 때 같이 적혀요. 지금 대본의 근거는 대본 카드 「🔎 이 대본이 나온 길」에 있어요.</p>";
+  else h += "<div class=\"list\">" + has.map(function(r){
+    var x = r.x, f = r.flow, pg = r.pg, hold = SC_HOLD && SC_HOLD.key === r.key && Date.now() < SC_HOLD.until - 1400;
+    var mix = pg.mix.length ? rmxDet("mix|" + r.key, "합친 장면 " + pg.mix.length + " — 내 촬영방식 + 이 주제", "<ul class=\"swl swmix\">" + pg.mix.map(function(m){
+      return "<li>" + (m.scene ? "<b>" + esc(m.scene) + "</b>" : "") + SCRIPT_WHY.uses(m) + "</li>" }).join("") + "</ul>") : "";
+    return "<div class=\"it rmx-t" + (hold ? " scjump" : "") + "\" data-sk=\"" + esc(r.key) + "\"><div class=\"it-m\"><div class=\"it-h\"><b>" + esc(x.title || r.key) + "</b>" +
+      (r.concept ? " <span class=\"tag i\">🧭 " + esc(r.concept) + "</span>" : "") + (f && f.keyword ? " <span class=\"tag\">🔑 " + esc(f.keyword) + "</span>" : "") + "</div>" +
+      (f && f.material ? "<div class=\"it-d\">소재 · " + esc(f.material) + "</div>" : "") +
+      (pg.topic.length ? "<ul class=\"swl\">" + pg.topic.map(function(p){ return SCRIPT_WHY.pageRow(p) }).join("") + "</ul>" : "<div class=\"it-d\">이 주제 원본 링크는 없어요 — 합친 장면만 있어요.</div>") + mix +
+      "<div class=\"acts\"><button class=\"btn sm primary\" data-act=\"scgo\" data-to=\"script\" data-key=\"" + esc(r.key) + "\">📝 이 대본 보기</button>" +
+      (pg.base.length ? "<span class=\"lead\" style=\"margin:0\">내 촬영방식 " + pg.base.length + "곳과 합침</span>" : "") + "</div></div></div>";
+  }).join("") + "</div>";
+  if(none.length && has.length) h += rmxDet("none", "주제 레퍼런스가 아직 없는 대본 " + none.length + "편", "<ul class=\"swl\">" + none.map(function(r){ return "<li>" + esc(r.x.title || r.key) + "</li>" }).join("") + "</ul>");
+  return h + "</section>";
+}
+function refMixHtml(b){
+  if(!window.SCRIPT_WHY) return "";
+  SCRIPT_WHY.css();
+  var rows = rmxScripts();
+  return rmxBaseHtml(b, rows) + rmxTopicHtml(rows);
 }
 
 /* ── 한눈에 탭 — 기준단어 → 씨앗단어 후보 → 씨앗단어(★)·주제 → 레퍼런스 채널·조사 시트 → 대본 을 한 화면에 ──
@@ -4077,7 +4245,7 @@ function autoStart(upto){
   if(upto === "search") toast("Claude가 기준단어마다 씨앗단어를 골라 ★하고 콘텐츠를 찾아요 — 몇 분 걸려요");
 }
 function autoStepsHtml(st){
-  var ic = { "끝": "✓", "하는 중": "⏳", "실패": "⚠", "대기": "·" };
+  var ic = { "끝": "✓", "하는 중": "⏳", "실패": "⚠", "보류": "⏸", "대기": "·" };   // 보류 = 근거(실제 댓글 · 비교 영상)가 모자라 지어내지 않고 멈춤 — 이유는 note (볼트 content_app.py auto_step)
   return "<ol class=\"auto-steps\">" + (st.stages || []).map(function(x){
     return "<li class=\"s-" + txt(x.status) + "\"><b>" + (ic[x.status] || "·") + " " + esc(x.name) + "</b>" + (x.note ? " <span class=\"it-d\">" + txt(x.note) + "</span>" : "") + "</li>" }).join("") + "</ol>";
 }
@@ -4094,6 +4262,9 @@ function autoPilotHtml(where){
     "<div class=\"acts\"><button class=\"btn primary\" data-act=\"autostart\"" + (a.running ? " disabled" : "") + ">" + (a.waiting ? "맥이 시작하는 중…" : a.running ? "맥이 진행하는 중…" : "🚀 시작") + "</button></div>";
   if(st && (st.stages || []).length && (a.running || Date.now() - Date.parse(st.doneAt || st.startedAt) < 3 * 86400000)){
     h += autoStepsHtml(st);
+    var stop = (st.status === "보류" || st.status === "멈춤") && (st.stages || []).filter(function(x){ return x.status === "보류" || x.status === "실패" })[0];   /* 왜 멈췄나 — 이유를 접지 않고 한 줄로 (2026-12-23) */
+    if(stop) h += "<div class=\"note\" style=\"margin-top:8px\"><b>" + (stop.status === "보류" ? "⏸ 보류 — " : "⚠ 멈춤 — ") + esc(stop.name || "") + "</b><br>" + (stop.note ? txt(stop.note) : "이유가 안 적혔어요 — 맥 기록을 확인해 주세요.") +
+      "<br><span class=\"it-d\">" + (stop.status === "보류" ? "지어내지 않고 멈췄어요. 다른 씨앗 · 키워드로 🚀 다시 시작할 수 있어요." : "🚀 다시 시작할 수 있어요.") + "</span></div>";
     if(st.report) h += "<div class=\"note\" style=\"margin-top:8px;white-space:pre-wrap\"><b>보고</b>\n" + esc(st.report) + "</div>" +
       "<div class=\"acts\">" + (st.upto === "search" ? "<button class=\"btn sm\" data-go=\"ref|refView=search\">찾은 콘텐츠 보기</button>" : "<button class=\"btn sm\" data-tab=\"rec\">추천 보기</button>") + ((st.upto === "build" || st.upto === "script") ? "<button class=\"btn sm\" data-tab=\"build\">구축 보기</button>" : "") + (st.upto === "script" ? "<button class=\"btn sm\" data-tab=\"script\">대본 보기</button>" : "") + "</div>";
   }
@@ -4858,6 +5029,7 @@ function act(name, el){
     if(name === "confirm") cf[el.dataset.key] = { at: new Date().toISOString(), title: el.dataset.label || "" };
     else { if(!confirm("컨펌을 취소할까요? 촬영실 목록에서 빠져요 (찍은 것은 그대로 남아요).")) return; delete cf[el.dataset.key] }
     setS({ confirm: cf }); toast(name === "confirm" ? "컨펌했어요 — 촬영실에 떠요" : "컨펌을 취소했어요"); return }
+  if(name === "scgo"){ scGo(el.dataset.key, el.dataset.to); return }   // 참고 페이지 ↔ 대본 카드 (content-plan.js)
   if(baseAct(name, el)) return;   // 기준 키워드 · 영상 주제 · 지우기/되돌리기 · 찾는 나라 (content-basekw.js)
   var s = S();
   if(name === "buildpdf"){ window.print(); return }   // 구축 문서 PDF — 인쇄 창에서 「PDF로 저장」 (인쇄할 땐 가운데 문서만 남는다)
