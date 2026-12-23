@@ -119,8 +119,8 @@ header>.brand{padding-right:min(46vw,190px)}
 <body>
 <span id="rtdot" aria-hidden="true"></span>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script>window.BRAINY_VERSION = "8e6a1d055b"; window.BRAINY_APP = {key: "content", name: "콘텐츠 기획", icon: "ct-icon-192.png", sub: "키워드와 트렌드로 주제를 고르고 대본 초안까지", colls: ["ct.data", "ct.set", "cmd", "bchat", "px.edit"], only: {"px.edit": {app: "content"}}};</script>
-<script src="shim.js?v=8e6a1d055b"></script>
+<script>window.BRAINY_VERSION = "f60191f623"; window.BRAINY_APP = {key: "content", name: "콘텐츠 기획", icon: "ct-icon-192.png", sub: "키워드와 트렌드로 주제를 고르고 대본 초안까지", colls: ["ct.data", "ct.set", "cmd", "bchat", "px.edit"], only: {"px.edit": {app: "content"}}};</script>
+<script src="shim.js?v=f60191f623"></script>
 <script>/* AI 선택: 전체 기본값과 앱별 선택을 같은 서버 문서로 공유한다. */
 (function () {
   "use strict";
@@ -870,6 +870,12 @@ p{margin:0}a{color:inherit}
 #brands button.off{border-style:dashed}#brands button.off i{opacity:.35}#brands button em{font-style:normal;font-size:12px;font-weight:600;color:var(--muted)}
 .buse .it{align-items:center}.buse .btn{flex:none}
 @media (max-width:700px),(pointer:coarse){.buse .btn,.boff .btn{min-height:44px}}
+/* 🧭 조사 과정 기록 (content-trace.js) — 스위치 · 칸마다 대본별 접힌 줄 · 대본 카드에서 거꾸로 */
+.trc-sw .card-h .btn{flex:none;min-width:64px}.trc-sw .card-h .btn[aria-checked=true]::before{content:"● "}.trc-more{margin-top:6px}
+.trc .list{margin-top:6px}.trc-r .it-m{min-width:0;flex:1}.trc-d>summary{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline;cursor:pointer}.trc-d>summary>b{flex:1 1 0;min-width:0}.trc-d>summary::after{order:1}.trc-d .wsum{flex-basis:100%;order:2}
+.trc-l{display:flex;gap:8px;margin:4px 0;font-size:13.5px;line-height:1.5}.trc-k{flex:0 0 72px;color:var(--muted);font-weight:650}.trc-i{margin:6px 0;font-size:13.5px;line-height:1.5;overflow-wrap:anywhere}
+.trc-f{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:space-between;margin-top:6px}.trc-back{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
+@media (max-width:700px),(pointer:coarse){.trc-sw .btn,.trc-f .btn,.trc-back .btn,.trc-d>summary{min-height:44px}}
 .sw{display:inline-block;width:18px;height:18px;border-radius:6px;vertical-align:-4px;margin-right:4px;border:1px solid var(--line)}
 .bars{display:flex;gap:6px;align-items:flex-end;height:74px;margin-top:8px}.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;font-size:12px;color:var(--muted)}.bars i{display:block;width:100%;border-radius:6px 6px 2px 2px;background:var(--accent);min-height:2px}
 input[type=date]{font:inherit;font-size:13px;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:5px 8px}
@@ -1680,7 +1686,7 @@ function fromUrl(){
 }
 window.addEventListener("popstate", fromUrl);
 window.addEventListener("hashchange", fromUrl);
-var PARTS = { conceptfix: ".conceptfix", cmts: ".cmts", kwrec: ".kwrec", wordrec: ".wordrec", auto: ".auto", wordcand: ".wordcand", analysis: ".analysis", ideas: ".ideas", search: ".search", chancand: ".chancand", kw: ".kw", trend: ".trend", ref: ".ref", live: ".live", chan: ".chan", rec: ".rec", build: ".build", script: ".script", source: ".source", log: ".log", hist: ".hist", cmtx: ".cmtx" };
+var PARTS = { conceptfix: ".conceptfix", cmts: ".cmts", kwrec: ".kwrec", wordrec: ".wordrec", auto: ".auto", wordcand: ".wordcand", analysis: ".analysis", ideas: ".ideas", search: ".search", chancand: ".chancand", kw: ".kw", trend: ".trend", ref: ".ref", live: ".live", chan: ".chan", rec: ".rec", build: ".build", script: ".script", source: ".source", log: ".log", hist: ".hist", cmtx: ".cmtx", trace: ".trace" };
 
 function load(k, d){ try{ var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v }catch(e){ return d } }
 function save(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)) }catch(e){} }
@@ -1708,20 +1714,24 @@ function skipOff(){
 }
 var USE_BUSY = {};
 function setBrandOff(id, off, isUndo){
+  setBrandFlag(id, "inactive", !!off, function(v, name){ return name + (v ? " 비활성 — 기본 브랜드 · 🚀 자동 진행 · 월요일 초안 · 관제 알림에서 빠져요. 자료는 그대로예요" : " 다시 활성 — 원래대로 돌아왔어요") }, isUndo);
+}
+/* 브랜드 스위치 한 칸 저장 — 비활성(inactive) · 조사 과정 기록(trace, content-trace.js) 이 같이 쓴다. msg(값, 브랜드 이름) = 알림 글 */
+function setBrandFlag(id, field, val, msg, isUndo){
   if(!DB || USE_BUSY[id]) return;
   var R = window.BRAINY;
   if(!R || !R.read || !R.put){ toast("지금은 저장할 수 없어요 — 앱을 새로 열어 주세요 (바뀐 것 없음)"); return }
   var name = (RAW[id] || {}).name || id, tries = 0;
   USE_BUSY[id] = 1; render();
   (function go(){
-    R.read("ct.set/" + id).then(function(r){   /* 서버 값 위에 inactive 한 칸만 — 컨펌 · 다른 설정은 서버에 있는 그대로 (앱 규칙 19 · 26) */
-      var next = Object.assign({}, r.data || {}, { inactive: !!off, updatedAt: new Date().toISOString() });
+    R.read("ct.set/" + id).then(function(r){   /* 서버 값 위에 그 칸 하나만 — 컨펌 · 다른 설정은 서버에 있는 그대로 (앱 규칙 19 · 26) */
+      var next = Object.assign({}, r.data || {}, { updatedAt: new Date().toISOString() }); next[field] = val;
       return R.put("ct.set/" + id, next, r.at).then(function(){ return next });
     }).then(function(next){
       delete USE_BUSY[id]; SETS[id] = next;
       if((SAVING[id] || {}).busy) saveSet(id);   /* 앞서 보내던 저장이 옛 사본이면 끝난 뒤 이 값으로 한 번 더 */
       render();
-      toast(name + (off ? " 비활성 — 기본 브랜드 · 🚀 자동 진행 · 월요일 초안 · 관제 알림에서 빠져요. 자료는 그대로예요" : " 다시 활성 — 원래대로 돌아왔어요"), isUndo ? null : { label: "되돌리기", run: function(){ setBrandOff(id, !off, true) } });
+      toast(msg(val, name), isUndo ? null : { label: "되돌리기", run: function(){ setBrandFlag(id, field, !val, msg, true) } });
     }, function(e){
       if(e && e.code === "conflict" && ++tries < 3) return go();   /* 그 사이 다른 곳이 바꿨으면 다시 읽어 얹는다 */
       delete USE_BUSY[id]; render();
@@ -2883,6 +2893,7 @@ function viewScript(){
       (x.concept ? "<p class=\"lead\" style=\"margin:0 0 4px\"><span class=\"tag i\">🧭 " + esc(x.concept) + "</span></p>" : "") +   /* 월요일 초안은 어느 촬영 콘셉트로 썼는지 */
       (x.meta ? "<p class=\"lead\">" + md(x.meta) + "</p>" : "") +
       (window.SCRIPT_WHY ? SCRIPT_WHY.html(x.why, cur + "|" + sid(x)) : "") +   /* 🔎 이 대본이 나온 길 — 키워드 · 참고 콘텐츠 · 고른 이유 · 가져온 점 (script-why.js · 관제 앱과 같은 부품) */
+      traceBackHtml(sid(x)) +   /* 🧭 조사 기록이 있는 대본 — 키워드 · 콘텐츠 · 댓글 · 추천 칸으로 (content-trace.js) */
       (x.summary ? "<h4>스크립트 요약</h4>" + summaryFmt(x.summary) : "") +   // 제목·밑줄·번호로 (content-scriptfmt.js)
       (x.shoot ? "<details><summary>촬영 요약</summary><div style=\"margin-top:6px\">" + scriptFmt(x.shoot) + "</div></details>" : "") +
       (x.script ? "<details open><summary>대본 뼈대</summary><div id=\"sc-" + i + "\" style=\"margin-top:6px\">" + scriptFmt(x.script) + "</div></details>" : "") +
@@ -2903,6 +2914,101 @@ function viewScript(){
 function cmtBtnHtml(){
   var r = (SETS[cur] || {}).cmtReq, d = part("cmts"), busy = !!(r && (!d || Date.parse(d.updatedAt) < Date.parse(r.at) - 5000));
   return "<button class=\"btn\" data-act=\"cmtreq\"" + (busy ? " disabled" : "") + ">" + (busy ? "맥이 댓글 받는 중…" : "레퍼런스 댓글 다시 받기 (좋아요 순 5개)") + "</button>";
+}
+
+/* 🧭 조사 과정 기록 — 브랜드 스위치 (2026-12-24 동욱 「브랜드 스위치가 있어서 기록 남기게도 하고 안 남기게도 하는 방식」).
+   스위치 정본 ct.set/<브랜드>.trace (true 켬 · false · 없음 꺼짐) — 저장은 setBrandFlag(서버 값 위에 이 칸 하나만).
+   켜진 브랜드는 맥이 자동 대본(월요일 초안 · 🚀 자동 진행)을 넣을 때 그 편 why.flow · refs 를 단계별로 나눠 볼트 `조사 기록.json`
+   → ct.data/<브랜드>.trace 에 한 줄 남긴다(볼트 script_why.py trace_add · 켜기 전 대본은 `script_why.py trace <브랜드>` 소급).
+   이 파일은 키워드 · 콘텐츠 · 댓글 · 추천 칸 맨 위에 그 줄을 보이고 「📝 대본 보기」로 대본 카드까지, 대본 카드에서는 거꾸로 네 칸으로 잇는다.
+   끄면 그 뒤 새 대본은 맥이 기록하지 않는다(화면만 숨기지 않음) · 지난 기록은 지우지 않고 그대로 보인다.
+   검색량은 기록에 실제 숫자(kw.vol.n)가 있을 때만 — 없으면 「검색량 모름」. 기록 모양: { items: [{ key, title, from, concept, made, at, how,
+   kw: { axis, seeds, keyword, reason, vol }, content: [{ title, url, ch, n, use, why }], cmts: [{ url, text, signal }], rec: { material, concept } }] } */
+var TRACE_STAGE = { kw: "키워드", ref: "콘텐츠", cmt: "댓글", rec: "추천" };
+var TRACE_USE = { pick: "고름", alt: "대안", skip: "안 씀" };
+function isTrace(id){ return !!(SETS[id] && SETS[id].trace === true) }
+function traceItems(){ var t = RAW[cur + ".trace"]; return t && Array.isArray(t.items) ? t.items.filter(function(x){ return x && x.key }) : [] }
+function traceOf(key){ return traceItems().filter(function(x){ return x.key === key })[0] || null }
+function trLink(t, u){ return /^https?:\/\//.test(String(u || "")) ? "<a href=\"" + esc(u) + "\" target=\"_blank\" rel=\"noopener\">" + txt(t || u) + "</a>" : txt(t || "") }
+function trLine(k, v){ return v ? "<div class=\"trc-l\"><span class=\"trc-k\">" + esc(k) + "</span><span>" + v + "</span></div>" : "" }
+function trVol(v){ return v && typeof v.n === "number" ? "검색량 " + fmt(v.n) + (v.at ? " · " + esc(v.at) : "") : "검색량 모름" }
+
+/* 브랜드 칸 맨 위 스위치 — 지금 값은 단추와 한 줄로, 자세한 설명은 접어 둔다 (앱 규칙 「만들 때」 7) */
+function traceSwitchHtml(){
+  if(!SETS_LIVE || !B()) return "";
+  var on = isTrace(cur), n = traceItems().length, busy = USE_BUSY[cur];
+  return "<section class=\"card trc-sw\" id=\"trace-sw\"><div class=\"card-h\"><h3>🧭 조사 과정 기록</h3>" +
+    "<button class=\"btn sm" + (on ? " primary" : "") + "\" role=\"switch\" aria-checked=\"" + on + "\" data-act=\"tracesw\" data-v=\"" + (on ? "0" : "1") + "\"" + (busy ? " disabled" : "") +
+      " aria-label=\"조사 과정 기록 " + (on ? "끄기" : "켜기") + "\">" + (busy ? "저장 중…" : on ? "켜짐" : "꺼짐") + "</button></div>" +
+    "<p class=\"it-d\">" + (on ? "자동 대본(월요일 초안 · 🚀 자동 진행)을 만들 때 키워드 · 콘텐츠 · 댓글 · 추천 조사를 그 칸에 남기고 대본으로 이어요"
+      : "자동 대본의 조사 과정을 칸마다 따로 남기지 않아요 — 대본 카드의 「이 대본이 나온 길」은 그대로예요") + " · 지금 기록 " + n + "편</p>" +
+    "<details class=\"wbox trc-more\" data-wbox=\"_trsw\"" + ((ui.wOpen || {})._trsw ? " open" : "") + "><summary><b>켜고 끄면 무엇이 바뀌나</b></summary><div class=\"wbody\"><p class=\"it-d\">" +
+      "<b>켜면</b> 맥이 자동 대본을 넣을 때마다 그 편이 거친 축 → 씨앗 후보 → 고른 키워드, 찾아본 영상, 실제 댓글 반응, 반응 소재 → 촬영 콘셉트를 기록해요. 키워드 · 콘텐츠 · 💬 댓글 · 추천 칸 맨 위에서 보고 「📝 대본 보기」로 그 대본까지 갈 수 있어요. " +
+      "<b>끄면</b> 그 뒤 새로 만드는 대본부터 맥이 기록을 남기지 않아요 — 화면만 숨기는 게 아니에요. 이미 남은 기록은 지우지 않고 칸마다 그대로 보여요. " +
+      "검색량은 키워드 조사 파일에 실제 숫자가 있을 때만 보이고, 없으면 「검색량 모름」이라고 써요.</p></div></details></section>";
+}
+function setTrace(on){
+  setBrandFlag(cur, "trace", !!on, function(v, name){ return name + (v ? " 조사 과정 기록 켬 — 다음 자동 대본부터 키워드 · 콘텐츠 · 댓글 · 추천 칸에 남아요" : " 조사 과정 기록 끔 — 이후 새 대본은 기록하지 않아요. 지난 기록은 그대로예요") });
+}
+
+/* 키워드 · 콘텐츠 · 댓글 · 추천 칸 맨 위 — 대본마다 접은 한 줄(요약) + 펼치면 그 단계 근거 + 「📝 대본 보기」.
+   꺼져 있고 기록도 없는 브랜드는 아무것도 안 그린다(예전 화면 그대로) */
+function traceHtml(stage){
+  if(!B() || !TRACE_STAGE[stage]) return "";
+  var L = traceItems(), on = isTrace(cur);
+  if(!L.length && !on) return "";
+  var head = "<div class=\"card-h\"><h3>🧭 자동 대본 조사 기록 · " + TRACE_STAGE[stage] + "</h3><span class=\"n\">" + L.length + "편 · " + (on ? "기록 켬" : "기록 꺼짐") + "</span></div>";
+  if(!L.length) return "<section class=\"card trc\">" + head + "<p class=\"it-d\">아직 기록이 없어요 — 다음 자동 대본(월요일 초안 · 🚀 자동 진행)부터 여기 남아요.</p></section>";
+  var sc = part("script"), have = {};
+  ((sc && sc.items) || []).forEach(function(x){ if(!isGone("script", scKey(x))) have[scKey(x)] = 1 });
+  return "<section class=\"card trc\">" + head +
+    "<p class=\"it-d\">" + { kw: "대본마다 어느 축에서 어떤 씨앗 후보를 보고 무슨 키워드를 골랐는지", ref: "대본마다 실제로 찾아본 영상 · 자료와 고른 이유", cmt: "대본마다 근거로 삼은 실제 댓글 반응", rec: "대본마다 반응에서 뽑은 소재와 기획한 촬영 콘셉트" }[stage] +
+      (on ? "" : " — 기록이 꺼져 있어 이후 새 대본은 여기 안 남아요. 아래는 지난 기록이에요") + "</p>" +
+    "<div class=\"list\">" + L.map(function(x){ return traceRow(x, stage, have[x.key]) }).join("") + "</div></section>";
+}
+function traceRow(x, stage, hasScript){
+  var kw = x.kw || {}, sum = "", body = "";
+  if(stage === "kw"){
+    sum = "「" + txt(kw.keyword || "키워드 없음") + "」 · " + trVol(kw.vol);
+    body = trLine("축", txt(kw.axis)) +
+      trLine("씨앗 후보", (kw.seeds || []).map(function(s){ return s === kw.keyword ? "<b>★ " + txt(s) + "</b>" : txt(s) }).join(" · ")) +
+      trLine("고른 이유", txt(kw.reason)) + trLine("검색량", trVol(kw.vol) + (kw.vol && kw.vol.src ? " · " + txt(kw.vol.src) : " — 키워드 조사 파일에 이 말의 숫자가 없어요"));
+  } else if(stage === "ref"){
+    var C = x.content || [];
+    sum = "찾아본 콘텐츠 " + C.length + "개 · 고름 " + C.filter(function(c){ return c.use === "pick" }).length;
+    body = C.length ? C.map(function(c){ return "<div class=\"trc-i\"><div><span class=\"tag" + (c.use === "pick" ? " i" : "") + "\">" + esc(TRACE_USE[c.use] || "봄") + "</span> " + trLink(c.title, c.url) + (c.ch ? " <span class=\"it-d\">· " + txt(c.ch) + "</span>" : "") + "</div>" +
+      (c.n ? "<div class=\"it-d\">" + txt(c.n) + "</div>" : "") + (c.why ? "<div class=\"it-d\">" + txt(c.why) + "</div>" : "") + "</div>" }).join("") : "<p class=\"it-d\">기록된 콘텐츠가 없어요.</p>";
+  } else if(stage === "cmt"){
+    var M = x.cmts || [];
+    sum = "실제 댓글 반응 " + M.length + "개";
+    body = M.length ? M.map(function(c){ return "<div class=\"trc-i\"><div>💬 " + txt(c.text) + "</div><div class=\"it-d\">" + txt(c.signal || "") + (c.url ? " · " + trLink("영상 보기", c.url) : "") + "</div></div>" }).join("") : "<p class=\"it-d\">기록된 댓글이 없어요.</p>";
+  } else {
+    var r = x.rec || {};
+    sum = "소재 → 🧭 " + txt(r.concept || x.concept || "콘셉트 없음");
+    body = trLine("반응 소재", txt(r.material)) + trLine("촬영 콘셉트", txt(r.concept || x.concept)) + trLine("만든 길", txt(x.from || "모름"));
+  }
+  return "<div class=\"it trc-r\" data-trk=\"" + esc(x.key) + "\"><div class=\"it-m\">" +
+    "<details class=\"wbox trc-d\" data-wbox=\"trc|" + esc(x.key) + "\"" + ((ui.wOpen || {})["trc|" + x.key] ? " open" : "") + "><summary><b>" + txt(x.title || x.key) + "</b><span class=\"wsum\">" + sum + "</span></summary><div class=\"wbody\">" + body + "</div></details>" +
+    "<div class=\"trc-f\"><span class=\"it-d\">" + esc(recNo(x.key)) + " · " + (x.how === "소급" ? "켜기 전 대본을 이어 적음" : "만들 때 적음") + (x.at ? " · " + esc(day(x.at)) : "") + "</span>" +
+      (hasScript ? "<button class=\"btn sm\" data-act=\"scgo\" data-to=\"script\" data-key=\"" + esc(x.key) + "\">📝 대본 보기</button>" : "<span class=\"it-d\">대본 없음 — 지웠거나 아직 안 올라왔어요</span>") +
+    "</div></div></div>";
+}
+
+/* 대본 카드 → 그 대본의 조사 기록이 있는 네 칸으로 (기록이 있는 대본만) */
+function traceBackHtml(key){
+  if(!traceOf(key)) return "";
+  return "<div class=\"trc-back\"><span class=\"it-d\">🧭 조사 기록</span>" + Object.keys(TRACE_STAGE).map(function(s){
+    return "<button class=\"btn sm\" data-act=\"trgo\" data-to=\"" + s + "\" data-key=\"" + esc(key) + "\">" + TRACE_STAGE[s] + "</button>" }).join("") + "</div>";
+}
+function traceGo(stage, key){
+  if(!TRACE_STAGE[stage] || !traceOf(key)) return;
+  ui.wOpen = Object.assign({}, ui.wOpen); ui.wOpen["trc|" + key] = true;
+  ui.set = null; tab = stage; save("ct.tab", tab); window.scrollTo(0, 0); render();
+  var el = null; document.querySelectorAll("#view [data-trk]").forEach(function(x){ if(!el && x.getAttribute("data-trk") === key) el = x });
+  if(!el){ toast("이 칸에서 그 기록을 못 찾았어요 — 아직 안 올라왔을 수 있어요."); return }
+  var hd = document.querySelector("header"), hb = hd ? Math.max(0, hd.getBoundingClientRect().bottom) : 0;
+  window.scrollBy(0, el.getBoundingClientRect().top - hb - 12);
+  el.classList.add("scjump"); setTimeout(function(){ el.classList.remove("scjump") }, 2600);
 }
 
 /* ── 추천 기준 — 조절 · 우선 (추천 칸 맨 위) ──
@@ -5649,7 +5755,7 @@ function helpAct(name, el){
 
 
 /* ── 브랜드 탭 ── 위에서 아래로 「무엇을 · 어떤 단어로 · 무엇을 파나 · 채널이 누구인가」 순서 (2026-12-18 동욱 「한눈에와 브랜드 상세를 직관적으로 정리」)
-   🧭 컨셉 → 🗺 내 축 · 기준단어(+ ✨ 켜진 컨셉으로 기준단어 추천) → 판매 상품과 상품 기준단어 → 채널 정체성 → 기본 정보 → 기준단어 후보 찾기 → 역할 · 단계 → 즐겨찾기 → 기록 → 브랜드 고르기 */
+   🧭 컨셉 → 🧭 조사 과정 기록(스위치) → 🗺 내 축 · 기준단어(+ ✨ 켜진 컨셉으로 기준단어 추천) → 판매 상품과 상품 기준단어 → 채널 정체성 → 기본 정보 → 기준단어 후보 찾기 → 역할 · 단계 → 즐겨찾기 → 기록 → 브랜드 고르기 */
 function viewBrand(){
   var b = B(), h = "";
   var nOff = brands().filter(function(x){ return isOff(x.id) }).length;
@@ -5659,7 +5765,7 @@ function viewBrand(){
   if(!b) return pick + "<p class=\"empty\">아직 브랜드 데이터가 없어요. 맥 동기화가 볼트의 「콘텐츠 기획 앱」 폴더를 올리면 여기에 떠요.</p>";
   if(isOff(cur)) h += "<section class=\"card boff\"><p class=\"lead\" style=\"margin:0\"><b>⏸ " + esc(b.name) + " — 비활성 브랜드</b><br>기본 브랜드 · 🚀 자동 진행 · 월요일 초안 · 관제 알림에서 빠져 있어요. 자료는 그대로라 여기서 보고 고칠 수 있어요.</p>" +
     "<div class=\"acts\"><button class=\"btn primary\" data-act=\"brandoff\" data-id=\"" + esc(cur) + "\" data-v=\"0\"" + (USE_BUSY[cur] ? " disabled" : "") + ">" + (USE_BUSY[cur] ? "저장 중…" : "다시 활성화") + "</button></div></section>";   /* 비활성 브랜드를 열면 맨 위에 한 줄 (2026-12-23) */
-  h += conceptHtml() + wordMapHtml();   // 🧭 컨셉 (content-profile.js) · 🗺 내 축 · 기준단어 + ✨ 추천 (content-wordmap.js)
+  h += conceptHtml() + traceSwitchHtml() + wordMapHtml();   // 🧭 컨셉 (content-profile.js) · 🧭 조사 과정 기록 스위치 (content-trace.js · 2026-12-24 — 컨셉 칸은 맨 위 그대로) · 🗺 내 축 · 기준단어 + ✨ 추천 (content-wordmap.js)
   h += "<section class=\"card\"><div class=\"card-h\"><h3><span class=\"tag p\">상품</span> 판매 상품과 상품 기준단어</h3><span class=\"n\">" + (b.products || []).length + "개</span></div>" +
     "<p class=\"lead\">상품 자체도 ✎로 고치고 ✕로 빼고 아래에서 더해요. 상품마다 상품용 기준단어(사려는 사람이 찾을 말)를 넣고 빼세요 (상품마다 " + SEED_MAX + "개까지) — 이 말로 찾은 씨앗단어 후보가 상품 파는 영상의 재료가 돼요. 사는 사람의 욕구는 기준단어가 아니라 「구매자 욕구」에 따로 적어요.</p>" +
     wordRecBarHtml() + productsHtml() + "</section>";
@@ -5722,7 +5828,7 @@ function render(){
   /* 초점 돌려주기는 앱 화면(#view) 안 칸만 — 구석 Brainy 대화창(#bc-text)에 쓰는 중에 맥 자료가 와서 다시 그리면, 그 칸의 커서를 다시 놓다가 한글 조합이 끊겨 글이 깨졌다 (2026-11-18 동욱: "대화창을 쓰면 글이 깨진다") */
   var act0 = document.activeElement, sm0 = document.getElementById("setm"); if(act0 && !document.getElementById("view").contains(act0) && !(sm0 && sm0.contains(act0))) act0 = null;   // ⚙ 설정 창 안 입력칸도
   var key = act0 && (act0.tagName === "SUMMARY" && act0.parentNode.dataset && act0.parentNode.dataset.wbox ? "[data-wbox=\"" + CSS.escape(act0.parentNode.dataset.wbox) + "\"]>summary" : act0.tagName === "SUMMARY" && act0.parentNode.dataset && act0.parentNode.dataset.why ? "[data-why=\"" + CSS.escape(act0.parentNode.dataset.why) + "\"]>summary" : act0.dataset.addseed != null ? "[data-addseed=\"" + CSS.escape(act0.dataset.addseed) + "\"]" : act0.dataset.pfin != null ? "[data-pfin=\"" + CSS.escape(act0.dataset.pfin) + "\"]" : act0.id ? "#" + act0.id : act0.tagName === "BUTTON" && act0.dataset.act ? ["act", "v", "k", "word", "id"].map(function(a){ return act0.dataset[a] != null ? "[data-" + a + "=\"" + CSS.escape(act0.dataset[a]) + "\"]" : "" }).join("") : "");   // 단추(칩)도 — 키보드로 누른 뒤 다시 그려도 초점이 그 단추에 (2026-12-11 검증: 🎬 찍는 방식 칩)
-  var v = function(){ return ({ build: 1, refpage: 1, script: 1 }[tab] && B() ? baseBarHtml() : "") + v0() + undoToastHtml() + (tab !== "newbrand" && B() && String(ui.pedit || "").indexOf("cx:") ? nextHtml() : "") };   // 대본 탭 세 칸 맨 위에 기준 키워드 · 영상 주제   // 모든 칸 화면 아래에 「다음 단계」 줄 (2026-12-10)
+  var v = function(){ return ({ build: 1, refpage: 1, script: 1 }[tab] && B() ? baseBarHtml() : "") + (TRACE_STAGE[tab] ? traceHtml(tab) : "") + v0() + undoToastHtml() + (tab !== "newbrand" && B() && String(ui.pedit || "").indexOf("cx:") ? nextHtml() : "") };   // 대본 탭 세 칸 맨 위에 기준 키워드 · 영상 주제   // 모든 칸 화면 아래에 「다음 단계」 줄 (2026-12-10)
   var selA = null, selB = null; try{ if(act0 && /^(INPUT|TEXTAREA)$/.test(act0.tagName)){ selA = act0.selectionStart; selB = act0.selectionEnd } }catch(e){}   // 커서 위치도 지킨다 (2026-11-18 검증: 다시 그리면 커서가 맨 앞으로 가서 이어 쓴 글이 앞에 붙음)
   document.getElementById("view").setAttribute("data-pxscope", "cp:" + (cur || "") + ":" + (tab || ""));   // 고른 글 범위 — 브랜드·탭마다 따로 (같은 주소에서 바뀌어도 반복문구 수정이 다른 곳에 안 끼게)
   document.getElementById("view").innerHTML = sub + helpBarHtml() + pastBarHtml() + runHtml(Object.keys(KIND)) + promptBarHtml() + v();   // ✍️ 탭마다 내 말로 끼어들기
@@ -5926,7 +6032,9 @@ function act(name, el){
     send("script", "대본 초안 — 구축 문서 " + bd.id + " " + bd.title, { ids: [bd.id], build: bd.id }); return }
   if(name === "cmtreq"){ setS({ cmtReq: { at: new Date().toISOString() } }); return }
   if(name === "likedreq"){ setS({ cmtReq: { at: new Date().toISOString(), what: "search" } }); return }   // 💬 공감 댓글 — 키워드로 찾은 영상들 댓글 받기   // 추천 근거 영상 댓글 — 좋아요 순 5개
-  if(name === "brandoff"){ setBrandOff(el.dataset.id, el.dataset.v === "1"); return }   // 브랜드 활성/비활성 (브랜드 칸 맨 아래)
+  if(name === "brandoff"){ setBrandOff(el.dataset.id, el.dataset.v === "1"); return }
+  if(name === "tracesw"){ setTrace(el.dataset.v === "1"); return }   // 🧭 조사 과정 기록 켜기/끄기 (content-trace.js)
+  if(name === "trgo"){ traceGo(el.dataset.to, el.dataset.key); return }   // 대본 카드 → 그 대본의 조사 기록 칸   // 브랜드 활성/비활성 (브랜드 칸 맨 아래)
   if(name === "autostart"){ autoStart(); return }   // 🚀 자동 진행 — 키워드 → 추천 → 구축 → 대본 → 보고
   if(name === "autoopt"){ var ao5 = autoOpt(); ao5[el.dataset.k] = el.dataset.k === "n" ? autoN(el.dataset.v) : el.dataset.v; setS({ autoOpt: ao5 }); return }
   if(name === "script"){ var ids = pickedIds(s).filter(function(id){ return !scriptOf(id) }); if(!ids.length) return;
