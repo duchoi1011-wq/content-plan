@@ -119,8 +119,8 @@ header>.brand{padding-right:min(46vw,190px)}
 <body>
 <span id="rtdot" aria-hidden="true"></span>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script>window.BRAINY_VERSION = "f60191f623"; window.BRAINY_APP = {key: "content", name: "콘텐츠 기획", icon: "ct-icon-192.png", sub: "키워드와 트렌드로 주제를 고르고 대본 초안까지", colls: ["ct.data", "ct.set", "cmd", "bchat", "px.edit"], only: {"px.edit": {app: "content"}}};</script>
-<script src="shim.js?v=f60191f623"></script>
+<script>window.BRAINY_VERSION = "0907186fb1"; window.BRAINY_APP = {key: "content", name: "콘텐츠 기획", icon: "ct-icon-192.png", sub: "키워드와 트렌드로 주제를 고르고 대본 초안까지", colls: ["ct.data", "ct.set", "cmd", "bchat", "px.edit"], only: {"px.edit": {app: "content"}}};</script>
+<script src="shim.js?v=0907186fb1"></script>
 <script>/* AI 선택: 전체 기본값과 앱별 선택을 같은 서버 문서로 공유한다. */
 (function () {
   "use strict";
@@ -1026,6 +1026,31 @@ input[type=range]{width:100%;height:30px;accent-color:var(--ink);margin:8px 0 0}
 @container (max-width:460px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.flow>.stepbox:last-child:nth-child(odd){grid-column:1/-1}}
 .stepbox b,.stepbox .it-d{word-break:keep-all;overflow-wrap:anywhere}
 /* 구축 PDF — 인쇄할 때는 가운데 문서만 */
+/* 🎬 레퍼런스 보기 (content-watch.js, 2026-12-24) — 썸네일 · 관찰 시각 칩 · 촬영법 · 자료 묶음 · 재생 창(#wt-dock, #view 밖) */
+.wt-top .wt-seg{margin-top:10px}.wt-pick{display:flex;flex-direction:column;gap:4px;margin-top:10px;font-size:13px;color:var(--muted)}.wt-pick select{min-height:44px;font:inherit;font-size:15px;color:var(--ink);padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--surface);max-width:100%}
+.wt-c{margin-top:12px}.wt-h{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:space-between}.wt-h h3{margin:0;font-size:17px;overflow-wrap:anywhere}
+.wt-tags{margin:6px 0 0;display:flex;flex-wrap:wrap;gap:4px}.wt-lesson,.wt-why{margin:8px 0 0;font-size:14px;line-height:1.55}.wt-why{color:var(--muted)}
+.tag.wt-weak{border-color:color-mix(in srgb,#d97706 55%,var(--line));color:#b45309}
+.wt-v{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:10px 12px;margin-top:10px;align-items:start}
+.wt-th{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;border-radius:12px;overflow:hidden;background:color-mix(in srgb,var(--ink) 10%,var(--surface));cursor:pointer}
+.wt-th img{width:100%;height:100%;object-fit:cover;display:block}.wt-pl{position:absolute;inset:0;margin:auto;width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.62);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px}
+.wt-lb{position:absolute;left:6px;bottom:6px;background:rgba(0,0,0,.66);color:#fff;font-size:12px;font-weight:700;padding:2px 7px;border-radius:6px}
+.wt-vm{min-width:0;display:flex;flex-direction:column;gap:6px;align-items:flex-start}.wt-ms{display:flex;flex-wrap:wrap;gap:6px}.wt-m{min-height:44px;white-space:normal;text-align:left;max-width:100%;overflow-wrap:anywhere}.wt-m b{font-variant-numeric:tabular-nums;margin-right:2px}
+.wt-orig{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:600}.wt-none{margin:0;font-size:13px;color:var(--muted)}
+.wt-how{margin:10px 0 0;display:flex;flex-direction:column;gap:8px}.wt-row{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px}.wt-row dt{font-size:13px;font-weight:700;color:var(--muted)}.wt-row dd{margin:0;font-size:14px;line-height:1.55}.wt-row dd p{margin:0 0 3px}
+.wt-rec{margin-top:8px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--accent) 7%,var(--surface))}.wt-rk{margin:0;display:flex;gap:6px;align-items:center}.wt-rec .wt-how{margin-top:6px}
+.wt-g{margin:20px 2px 0;font-size:15px}.wt-also{margin:6px 2px 0;font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.wt-strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:8px}.wt-fi{display:flex;flex-direction:column;gap:4px;min-width:0}.wt-fi b{font-size:14px}.wt-fi span{font-size:13px;color:var(--muted);line-height:1.45}.wt-fi .btn{align-self:flex-start;min-height:44px}
+.wt-mat{margin-top:12px}.wt-mat h4{margin:12px 0 4px;font-size:14px}.wt-mat ul{margin:0;padding-left:18px}.wt-mat li{font-size:14px;line-height:1.55;margin:2px 0}.wt-from{font-size:12px;font-weight:700;color:var(--muted)}
+.wt-srcs{display:flex;flex-wrap:wrap;gap:6px}.wt-src{min-height:44px;white-space:normal;text-align:left;text-decoration:none}.wt-intro,.wt-foot{margin:12px 2px 0}.wt-lack{margin-top:12px}
+.wt-dock{position:fixed;z-index:40;left:0;right:0;bottom:0;background:var(--surface);box-shadow:0 -6px 24px rgba(0,0,0,.18);border-radius:16px 16px 0 0;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px))}
+.wt-dh{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:14px}.wt-dh b{flex:1 1 140px;min-width:0;overflow-wrap:anywhere}.wt-dh .btn{min-height:44px}
+.wt-df{margin-top:6px;aspect-ratio:16/9;max-height:42vh;background:#000;border-radius:10px;overflow:hidden}.wt-df iframe{width:100%;height:100%;border:0;display:block}
+.wt-dc{margin-top:6px;max-height:104px;overflow-y:auto}.wt-dc .wt-ms{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.wt-dc .wt-m{flex:none;max-width:78vw}
+html.wt-open main{padding-bottom:calc(var(--wtd,0px) + 12px)}
+@media (min-width:900px){.wt-dock{left:auto;right:16px;bottom:16px;width:440px;border-radius:16px}.wt-df{max-height:none}}
+@media (max-width:560px){.wt-v{grid-template-columns:minmax(0,1fr)}.wt-row{grid-template-columns:minmax(0,1fr);gap:2px}.wt-strip{grid-template-columns:minmax(0,1fr)}}
+@media print{.wt-dock{display:none!important}}
 @media print{body{background:#fff;padding:0}header,.bd-bar,.bd-left,.bd-right,.run,.base-bar,.undo-toast,[data-brainy],#brainy-dock{display:none!important}.bd{display:block}.wrap{max-width:none}.card{box-shadow:none;break-inside:avoid}.orig{overflow:visible}.bd-kv dt.bd-group{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 /* 원문 칸 표 — 조사 시트 [조사] 콘텐츠 열과 같은 순서. 폰에서는 표만 옆으로 밀린다 */
 .orig{overflow-x:auto;margin-top:12px;border:1px solid var(--line);border-radius:12px}
@@ -1662,13 +1687,13 @@ var TABS = [
   { name: "브랜드", subs: [["sum", "한눈에"], ["brand", "브랜드"], ["newbrand", "＋ 새 브랜드"]] },   // 새 브랜드 질문지 (content-newbrand.js)
   { name: "키워드", subs: [["kw", "기준단어별 후보"], ["kwall", "전체 키워드"]] },
   { name: "콘텐츠", subs: [["ref", "콘텐츠"], ["cmt", "💬 댓글"], ["rec", "추천"]] },   // 콘텐츠(영상) · 댓글(공감 순 · 맥락·뜻 · 내 채널 추천, content-likes.js) 를 칸으로 나눔 (2026-11-28 동욱 "콘텐츠 내에서 / 콘텐츠와 댓글 이렇게 칸을 나눠서")
-  { name: "대본", subs: [["build", "구축"], ["refpage", "참고 페이지"], ["script", "대본"]] }
+  { name: "대본", subs: [["build", "구축"], ["refpage", "참고 페이지"], ["script", "대본"], ["watch", "🎬 레퍼런스 보기"]] }   // 🎬 찍기 전에 볼 영상 · 자료 (content-watch.js, 2026-12-24)
 ];
 function tabGroup(id){ return TABS.filter(function(g){ return g.subs.some(function(x){ return x[0] === id }) })[0] || TABS[0] }
 /* 칸마다 주소 — ?b=<브랜드>#<칸 id> (예: #script 「4 대본」의 대본 칸) 로 바로 열고, 칸을 바꾸면 주소 # 도 따라 바뀐다 (2026-12-19 앱 규칙 「만들 때」 9 · 기준 콘텐츠 관제 route()).
    칸을 누르면 기록을 하나 쌓아(pushState) 뒤로 · 앞으로가 칸 사이를 오가고, 뒤로 · 앞으로 · 주소 직접 입력은 hashchange 로 그 칸을 그린다 */
 function isTab(id){ return TABS.some(function(g){ return g.subs.some(function(x){ return x[0] === id }) }) }
-function hashTab(){ var h = ""; try{ h = decodeURIComponent((location.hash || "").slice(1)) }catch(e){} return isTab(h) ? h : "" }
+function hashTab(){ var h = ""; try{ h = decodeURIComponent((location.hash || "").slice(1)) }catch(e){} h = h.split("/")[0]; return isTab(h) ? h : "" }   /* #watch/s/<대본> 처럼 칸 뒤에 붙는 자리는 그 칸이 읽는다(content-watch.js) */
 if(hashTab()){ tab = hashTab(); save("ct.tab", tab) }
 function syncHash(){ var h = hashTab(); if(h === tab || !isTab(tab)) return;
   try{ history[h ? "pushState" : "replaceState"](null, "", location.pathname + location.search + "#" + encodeURIComponent(tab)) }catch(e){} }   /* 처음 열 때(# 없음 · 모르는 #)는 기록을 쌓지 않고 바꿔 적기만 */
@@ -1681,6 +1706,7 @@ function fromUrl(){
     else { try{ history.replaceState(null, "", location.pathname + "?b=" + encodeURIComponent(cur) + location.hash) }catch(e){} }   /* 없는 브랜드 주소면 주소를 지금 브랜드로 고쳐 적는다 */
   }
   if(h && h !== tab){ tab = h; save("ct.tab", tab); ch = true }
+  if(tab === "watch" && typeof watchFromUrl === "function" && watchFromUrl()) ch = true;   /* 🎬 채널 기본 ↔ 대본별 · 자료 보기도 뒤로 · 앞으로 */
   if(!ch && want === (ui.set || null)) return;
   ui.set = want; if(ch) window.scrollTo(0, 0); render();   /* 그 칸에서 보던 자리는 공통 이동(app-nav.js)이 되돌린다 · ⚙ 설정 창은 기록의 state.ctSet 대로 열고 닫음(content-settings.js) */
 }
@@ -2830,6 +2856,7 @@ function weeklySuggestHtml(w, s, md){
   if(qs.length) h += "<p class=\"small\" style=\"margin:10px 0 4px\"><b>💬 물어본 것</b></p><ol class=\"wk-q\">" + qs.map(function(q){ return "<li>" + txt(q) + "</li>" }).join("") + "</ol>";
   if(ans) h += "<p class=\"small\" style=\"margin:8px 0 0\"><b>받은 답</b>" + (s.answer.at ? " <span class=\"muted\">" + at(s.answer.at) + "</span>" : "") + "<br>" + txt(ans) + "</p>";
   if((w.held || []).length && w.skipped) h += "<p class=\"small\" style=\"margin:8px 0 0\">⏸ " + esc(w.skipped) + "</p>";
+  h += "<div class=\"acts\"><button class=\"btn sm\" data-act=\"watchgo\" data-mode=\"c\">🎬 답하기 전에 레퍼런스 영상 보기</button></div>";   /* 앱 안 재생 · 장면 시각 (content-watch.js) */
   return h + "</section>";
 }
 function weeklyHtml(sc){
@@ -2904,6 +2931,7 @@ function viewScript(){
       "<div class=\"acts\">" + (conf[sid(x)] ? "<span class=\"tag ok\">✅ 컨펌 " + esc(String(conf[sid(x)].at || "").slice(5, 10).replace("-", "/")) + (unlinked ? " — 촬영실 채널 연결 없음" : " — 촬영실에 떠요") + "</span><button class=\"btn sm\" data-act=\"unconfirm\" data-key=\"" + esc(sid(x)) + "\">컨펌 취소</button>"
         : "<button class=\"btn sm primary\" data-act=\"confirm\" data-key=\"" + esc(sid(x)) + "\" data-label=\"" + esc(x.title) + "\" title=\"" + (unlinked ? "이 브랜드는 촬영실 채널과 이어져 있지 않아 컨펌해도 촬영실로 자동으로 가지 않아요" : "이 대본으로 찍어요 — 편집 믹서 촬영실에 뜹니다") + "\">" + (unlinked ? "✅ 컨펌" : "✅ 컨펌 — 촬영실로") + "</button>") +
       (x.script ? "<button class=\"btn sm\" data-copy=\"sc-" + i + "\">대본 복사</button>" : "") +
+      "<button class=\"btn sm\" data-act=\"watchgo\" data-mode=\"s\" data-key=\"" + esc(sid(x)) + "\" title=\"이 대본에 맞는 레퍼런스 영상 · 장면별 자료\">🎬 레퍼런스 영상 보기</button>" +   /* 🎬 (content-watch.js) */
       (window.SCRIPT_WHY && (function(pg){ return pg.topic.length || pg.mix.length })(SCRIPT_WHY.pagesOf(x.why)) ? "<button class=\"btn sm\" data-act=\"scgo\" data-to=\"refpage\" data-key=\"" + esc(sid(x)) + "\" title=\"이 대본에 쓴 주제 레퍼런스와 내 촬영방식을 합친 장면\">📌 참고 페이지에서 보기</button>" : "") + delBtn("script", sid(x), x.title, "btn sm") + (x.card ? "<span class=\"lead\" style=\"margin:0\">카드 · " + esc(String(x.card).split("/").pop().replace(/\.md$/, "")) + "</span>" : "") + "</div></section>";
   });
   var goneSc = goneListHtml("script", sc.items, sid, function(x){ return x.title });   // 🗑 로 지운 대본 — 되돌리기
@@ -3439,6 +3467,7 @@ function viewRefPage(){
   var h = "<section class=\"card\"><div class=\"card-h\"><h3>참고 페이지</h3><span class=\"n\">넣은 곳 " + (b.channels || []).filter(function(c){ return RP_SIDES.some(function(sd0){ return sd0.group.test(c.group) }) }).length + " · 후보 " + cands.length + "</span></div>" +
     "<p class=\"lead\">대본은 이 페이지를 기반으로 써요. 정체성·상품 기준단어에 맞는 <b>소재가 많은 곳</b>과 내 채널 <b>연출에 참고할 곳</b>을 한국만이 아니라 전 세계에서 모아요 — 유튜브 · 매체 · 리서치 · 뉴스레터 · 팟캐스트 · 커뮤니티. 「대본 초안」과 「소재 찾기」는 여기 넣은 곳을 돌아요.</p>" +
     dsLine("ref") +
+    ((b.channels || []).length ? "<p class=\"note\" style=\"margin-top:8px\">넣은 곳의 영상은 <button class=\"btn sm\" data-act=\"watchgo\" data-mode=\"c\">🎬 레퍼런스 보기</button>에서 앱 안에서 장면 시각대로 볼 수 있어요.</p>" : "") +
     "<div class=\"acts\"><button class=\"btn primary\" data-act=\"chanfind\"" + (busy || !rpWords().length || !RP_SIDES.some(function(x){ return o.sides[x.id] }) ? " disabled" : "") + ">" + (busy ? "맥이 찾는 중…" : "고른 기준단어로 참고 페이지 채우기") + "</button>" +
     (cd && cd.updatedAt ? "<span class=\"lead\" style=\"margin:0\">마지막 " + esc(day(cd.updatedAt)) + "</span>" : "") + "</div>" +
     (cands.some(rpRec) ? "<div class=\"note\" style=\"margin-top:10px\">하나하나 보지 않아도 돼요 — 「Claude 추천」 표시가 붙은 곳만 한 번에 넣을 수 있어요. 넣은 곳은 기획 레퍼런스 카드에 들어가고, 나중에 카드에서 빼면 여기서도 빠져요.</div><div class=\"acts\">" + rpRecBtn(cands, "Claude 추천 전부 —") + "</div>" : "") + rpSkippedHtml(cd, pick) + "</section>";
@@ -3623,7 +3652,7 @@ function viewSum(){
     box(3, "고른 것", pins.length + " · " + picks.length, "★ 씨앗단어 · 고른 주제", "rec") +
     box(4, "레퍼런스", chs.length, "채널" + (nNew ? " · 새 영상 " + nNew : "") + " · 조사 영상 " + refs.length, "ref|refView=chans") +
     box(5, "대본", scripts.length, scripts.length ? scripts.map(function(x){ return x.status || "초안" }).filter(function(v, i, a){ return a.indexOf(v) === i }).join(" · ") : "아직", "script") +
-    "</div></section>";
+    "</div>" + (chs.length ? "<div class=\"acts\"><button class=\"btn\" data-act=\"watchgo\" data-mode=\"c\">🎬 찍기 전에 볼 레퍼런스 영상 · 자료</button></div>" : "") + "</section>";   /* content-watch.js */
   /* ① 기준단어 → 씨앗단어 후보 */
   h += "<section class=\"card\"><div class=\"card-h\"><h3>① 기준단어와 씨앗단어 후보</h3>" + goBtn("키워드 탭", "kw") + "</div>" +
     meanHtml("<b>기준단어</b>는 나를 분명히 나타내는 말이에요. 이 말로 찾은 연관 검색어가 <b>씨앗단어 후보</b>예요. 검색량과 내 채널의 결을 보고 ★로 고른 말이 <b>씨앗단어</b>예요.",
@@ -5753,6 +5782,382 @@ function helpAct(name, el){
   return true;
 }
 
+/* ── 🎬 레퍼런스 보기 — 찍기 전에 볼 영상과 자료를 한 화면에서 (2026-12-24 동욱 「내 채널에 최적화된 영상 레퍼런스를 직접 볼수 있는 앱 … 만들기 전에 보면 좋은 영상들을 너가 추천해주고 …
+   근본적으로 채널에 필요한 레퍼런스 영상과 자료들을 추천해주고 대본이 정해지면 대본에 맞는 레퍼런스 영상과 자료들을 추천 … 자료는 어려운 자료가 아니라 묶어서 보여줘야」)
+   주소: ?b=<브랜드>#watch (채널 기본) · #watch/m (채널 자료 한눈에) · #watch/s/<대본 열쇠> (대본별) · #watch/s/<열쇠>/m (대본 자료 한눈에)
+   재료 — 코드에 목록 · 채널 이름을 두지 않는다. 다른 브랜드 · 새 대본도 그대로 돈다:
+     브랜드.json channels(정본 = 기획 레퍼런스 카드 표 → 맥 content_app.py): take = 「가져올 것 · 관찰 0:10 무엇, 1:18 무엇」(편이 둘이면 「첫 편 … . 2025년 편 …」),
+       example = 촬영법 문장 → 현장 질문(?로 끝나는 문장) → 기억할 점 + 영상 링크, direction = 영상 링크. kind · group = 묶음.
+     brand concepts[].refs(name · url · what) = 촬영 콘셉트별 레퍼런스. 대본.json items = 제목 · 요약 · 촬영 · 할 일 · 대본 표(장면) · concept · why(근거 영상).
+   고르는 법(recommend): 콘셉트의 레퍼런스인가 + 대본 근거에 이미 쓴 영상인가 + 대본 글과 겹치는 말(글자 두 개씩 · 드문 말일수록 무겁게).
+     점수가 모자라면 「근거 약함」으로 보이고, 하나도 안 맞으면 「맞는 레퍼런스가 부족해요」를 쓴다 — 억지로 채우지 않는다.
+   읽기만 한다 — ct.set · cmd 에 쓰지 않는다(원고 · 컨펌 · 예약 그대로). 영상은 youtube-nocookie 로 앱 안 재생(시점 고르기) + 원본 바로가기(예비 링크).
+   썸네일은 i.ytimg.com — 유료 API 를 부르지 않는다. 재생 창(#wt-dock)은 #view 밖에 두어 자료가 새로 와 화면을 다시 그려도 영상이 끊기지 않는다. */
+var WATCH = (function(){
+  function str(v){ return v == null ? "" : String(v) }
+  function ytId(u){ var m = str(u).match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([A-Za-z0-9_-]{11})(?![A-Za-z0-9_-])/); return m ? m[1] : "" }
+  var URL_RE = /https?:\/\/[^\s<>"'`)\]]+/g;
+  function urls(t){ return (str(t).match(URL_RE) || []).map(function(u){ return u.replace(/[.,·]+$/, "") }) }
+  function secs(s){ var p = str(s).split(":").map(Number); if(p.length < 2 || p.some(isNaN)) return -1; return p.reduce(function(a, b){ return a * 60 + b }, 0) }
+  function clock(n){ n = Math.max(0, n | 0); var h = Math.floor(n / 3600), m = Math.floor(n % 3600 / 60), s = n % 60; return (h ? h + ":" + (m < 10 ? "0" : "") : "") + m + ":" + (s < 10 ? "0" : "") + s }
+  function plain(t){ return str(t).replace(/\*\*/g, "").replace(/\[\[([^\]|]+)(?:\|[^\]]+)?\]\]/g, "$1").replace(/^\s*[-*]\s*(\[[ xX]\]\s*)?/, "").replace(/⭐/g, "").trim() }
+  /* 문장 자르기 — . ? ! 뒤가 빈칸 · 끝일 때만. 따옴표 안 물음표(‘몇 마리나 돌아볼까요?’라고)는 뒤가 따옴표라 안 자른다 */
+  function sentences(t){
+    var out = [], b = "", s = str(t);
+    for(var i = 0; i < s.length; i++){ var ch = s.charAt(i); b += ch; if(/[.?!]/.test(ch) && (i + 1 >= s.length || /\s/.test(s.charAt(i + 1)))){ out.push(b); b = "" } }
+    out.push(b);
+    return out.map(function(x){ return x.replace(/(^|\s)·(?=\s|$)/g, " ").replace(/\s+/g, " ").trim() }).filter(function(x){ return /[가-힣A-Za-z]/.test(x) });
+  }
+  var TM = "\\d{1,2}:\\d{2}(?::\\d{2})?";
+  /* take → 가져올 것 한 줄 + 관찰 시각(편마다) + 시각 없는 메모 */
+  function obsOf(take){
+    var t = str(take), i = t.indexOf(" · 관찰 "), lesson = (i >= 0 ? t.slice(0, i) : t).trim(), raw = i >= 0 ? t.slice(i + 6).trim() : "";
+    var eps = [], cur = null, notes = [];
+    sentences(raw).forEach(function(sn){
+      sn = sn.replace(/[.。]$/, "").trim();
+      var lb = sn.match(new RegExp("^(\\S[^,]{0,14}?편)\\s+(?=" + TM + ")"));
+      if(lb){ cur = { label: lb[1], marks: [] }; eps.push(cur); sn = sn.slice(lb[0].length) }
+      if(!new RegExp(TM).test(sn)){ if(sn) notes.push(sn); return }
+      sn.split(/,\s+/).forEach(function(pt){
+        var mm = pt.match(new RegExp("^((?:" + TM + ")(?:\\s*·\\s*" + TM + ")*)\\s+(.+)$"));
+        if(!mm){ if(pt.trim()) notes.push(pt.trim()); return }
+        if(!cur){ cur = { label: "", marks: [] }; eps.push(cur) }
+        mm[1].split(/\s*·\s*/).forEach(function(tm){ var n = secs(tm); if(n >= 0) cur.marks.push({ t: n, at: tm, what: mm[2].trim() }) });
+      });
+    });
+    return { lesson: lesson, eps: eps, notes: notes };
+  }
+  /* example → 촬영할 것(질문 앞) · 현장 질문(?) · 기억할 점(질문 뒤). 링크는 빼고 */
+  function howOf(ex){
+    var ss = sentences(str(ex).replace(URL_RE, " ")), q = [];
+    ss.forEach(function(s, i){ if(/\?$/.test(s)) q.push(i) });
+    if(!q.length) return { shoot: ss, ask: [], mind: [] };
+    return { shoot: ss.slice(0, q[0]), ask: q.map(function(i){ return ss[i] }), mind: ss.filter(function(s, i){ return i > q[0] && !/\?$/.test(s) }) };
+  }
+  function norm(s){ return str(s).toLowerCase().replace(/[\s·・()\[\]「」'"‘’“”_\-.]/g, "") }
+  /* 브랜드 channels → 레퍼런스 목록 (영상 · 관찰 · 촬영법 · 콘셉트) */
+  function chans(b){
+    var cs = (b && b.channels) || [], concepts = (b && b.concepts) || [];
+    return cs.map(function(c, i){
+      var o = obsOf(c.take), how = howOf(c.example), seen = {}, ids = [];
+      [c.direction, c.example, c.url, c.more].forEach(function(f){ urls(f).forEach(function(u){ var id = ytId(u); if(id && !seen[id]){ seen[id] = 1; ids.push(id) } }) });
+      var eps = o.eps, notes = o.notes.slice();
+      if(eps.length > ids.length && ids.length) eps.slice(ids.length).forEach(function(e){ notes.push((e.label || "다른 편") + " 시각은 영상 링크가 없어 못 열어요") });
+      var videos = ids.map(function(id, j){ var ep = eps.length > 1 ? eps[j] : (j === 0 ? eps[0] : null);
+        return { id: id, label: (ep && ep.label) || (ids.length > 1 ? (j + 1) + "번째 영상" : ""), marks: ep ? ep.marks : [] } });
+      var inC = [];
+      concepts.forEach(function(k){ (k.refs || []).forEach(function(r){
+        if((r.name && norm(r.name) === norm(c.name)) || (ytId(r.url) && seen[ytId(r.url)])) inC.push({ title: str(k.title), on: k.on !== false, what: plain(str(r.what).replace(URL_RE, "")) }) }) });
+      var grp = str(c.group), sales = /^판매/.test(grp) || c.from === "sales";
+      return { i: i, name: str(c.name), url: /^https?:\/\//i.test(str(c.url)) ? str(c.url) : "", group: grp, kind: str(c.kind) || grp.split("·").pop().trim(), grade: str(c.grade),
+        lesson: plain(o.lesson), notes: notes, shoot: how.shoot, ask: how.ask, mind: how.mind, videos: videos, sales: sales, concepts: inC,
+        nObs: videos.reduce(function(a, v){ return a + v.marks.length }, 0), product: str(c.product), take: plain(c.take), example: plain(str(c.example).replace(URL_RE, "")) };
+    });
+  }
+  /* ── 겹치는 말 재기 — 한글은 낱말 안 글자 두 개씩, 영어는 낱말. 여러 글에 흔한 말은 가볍게(idf) ── */
+  var WSTOP = {}; "평소 녀석 이라고 것과 있으면 쓴다 가지 보이게 찍은 먹는 확인한 확인하는 필요한 직접 어디서 동안 마리 눈에 들어온 함께 여는 전에 뒤에 가지만 가지씩 고정한 문장으로 찾으면 모습으로 있나요 했다면 찍었다면 하루치만 들어오게 방해하게 동물의".split(" ").forEach(function(w){ WSTOP[w] = 1 });   /* 겹치는 말로 보이기엔 너무 흔한 말 — 점수에는 그대로 */
+  var STOP = {}; "니다 습니다 한다 하는 하고 하면 해서 있나 있는 있다 없는 없이 에서 으로 에게 까지 부터 이다 이나 거나 면서 는다 는지 준다 보여 여준 않는 않고 한다 했다 같은 그대 그날 다른 우리 내가 제가 이런 그런 이번 하나 한번 처럼 보다 위해 대한 때문 정도 지금 이제 오늘 바로 먼저 다음 아래 위에 하지 해요 어요 아요 세요 나요 까요 네요 거예 이에 예요 이요 니까 고요".split(" ").forEach(function(w){ STOP[w] = 1 });
+  function grams(t){ var g = {}; (str(t).toLowerCase().match(/[가-힣]{2,}|[a-z][a-z0-9]{2,}/g) || []).forEach(function(w){
+      if(/[a-z]/.test(w)){ g[w] = (g[w] || 0) + 1; return }
+      for(var i = 0; i + 2 <= w.length; i++){ var k = w.substr(i, 2); if(!STOP[k]) g[k] = (g[k] || 0) + 1 } }); return g }
+  function idfOf(docs){ var df = {}, n = docs.length; docs.forEach(function(g){ for(var k in g) df[k] = (df[k] || 0) + 1 }); var o = {}; for(var k in df) o[k] = Math.log((n + 1) / (df[k] + 0.5)); return o }
+  function vec(g, I){ var v = { w: {}, n: 0 }, s = 0; for(var k in g){ var x = (1 + Math.log(g[k])) * (I[k] == null ? Math.log(2) : I[k]); if(x > 0){ v.w[k] = x; s += x * x } } v.n = Math.sqrt(s) || 1; return v }
+  function cos(a, b){ var s = 0; for(var k in a.w){ if(b.w[k]) s += a.w[k] * b.w[k] } return s / a.n / b.n }
+  function sharedWords(a, b, text, n){   /* 겹친 글자 묶음을 레퍼런스 쪽 낱말로 되돌려 「겹치는 말」로 보인다 */
+    var ks = Object.keys(a.w).filter(function(k){ return b.w[k] }).sort(function(x, y){ return b.w[y] * a.w[y] - b.w[x] * a.w[x] });
+    var words = str(text).match(/[가-힣]{2,}|[A-Za-z][A-Za-z0-9]{2,}/g) || [], out = [];
+    var top = ks.length ? b.w[ks[0]] * a.w[ks[0]] : 0;
+    ks.forEach(function(k){ if(out.length >= (n || 3) || b.w[k] * a.w[k] < top * 0.35) return; var w = words.filter(function(x){ return x.toLowerCase().indexOf(k) >= 0 }).sort(function(x, y){ return x.length - y.length })[0];
+      if(w && w.length <= 6 && !WSTOP[w] && out.indexOf(w) < 0 && !out.some(function(o){ return o.indexOf(w) >= 0 || w.indexOf(o) >= 0 })) out.push(w) });
+    return out;
+  }
+  /* ── 대본 → 장면 (표 줄 → 「## 1. 제목」 → why.pages.mix → 요약 번호 줄) ── */
+  function scenesOf(x){
+    var rows = [], prev = null;
+    str(x.script).split("\n").forEach(function(l){
+      var t = l.trim(); if(!/^\|/.test(t)){ prev = null; return }
+      var cells = t.replace(/^\||\|$/g, "").split("|").map(function(c){ return plain(c) });
+      if(cells.every(function(c){ return /^:?-{2,}:?$/.test(c) || !c })){ if(prev) rows.pop(); prev = null; return }   /* 구분선 바로 위 줄은 머리 */
+      if(cells.length < 2) return; prev = cells; rows.push(cells);
+    });
+    var sc = rows.map(function(c){ var time = new RegExp("^" + TM + "\\s*[–~-]\\s*" + TM + "$").test(c[0]);
+      return { name: time ? c[0] + " · " + c[1] : c[0], text: c.join(" ") } });
+    if(sc.length >= 2) return sc;
+    var hs = [], curH = null;
+    str(x.script).split("\n").forEach(function(l){ var m = l.match(/^#{2,4}\s*(?:\d+[.)]\s*)?(.+?)\s*$/);
+      if(m){ curH = { name: plain(m[1].replace(/\s*·\s*약\s*\d+\s*초.*$/, "")), text: m[1] }; hs.push(curH); return }
+      if(curH && curH.text.length < 400) curH.text += " " + l });
+    if(hs.length >= 2) return hs;
+    var mix = (x.why && x.why.pages && Array.isArray(x.why.pages.mix) ? x.why.pages.mix : []).filter(function(m){ return m && m.scene });
+    if(mix.length >= 2) return mix.map(function(m){ return { name: plain(m.scene), text: [m.scene, m.writing, m.direction, m.shoot].map(str).join(" ") } });
+    return str(x.summary).split("\n").map(function(l){ var m = l.match(/^\s*(?:-\s*)?\d+[.)]\s*(.+)$/); return m ? { name: plain(m[1].split(/\s[—:-]\s|:\s/)[0]), text: plain(m[1]) } : null }).filter(Boolean);
+  }
+  function scriptText(x){ return [x.title, x.title, x.concept, x.summary, x.shoot, x.script, x.todo].map(str).join("\n").replace(/https?:\/\/\S+/g, " ") }
+  function whyVids(x){   /* 대본 근거(why)에 이미 쓴 영상 — 번호 → 그 근거 줄 */
+    var w = x.why || {}, o = {};
+    (Array.isArray(w.refs) ? w.refs : []).forEach(function(r){ var id = ytId(r && r.url); if(id && r.use !== "skip") o[id] = o[id] || { title: str(r.title), ch: str(r.ch), why: str(r.why), use: str(r.use) } });
+    var p = w.pages || {};
+    [].concat(Array.isArray(p.base) ? p.base : [], Array.isArray(p.topic) ? p.topic : []).forEach(function(r){ var id = ytId(r && r.url); if(id) o[id] = o[id] || { title: str(r.title), ch: "", why: str(r.direction || r.writing || ""), use: "page" } });
+    return o;
+  }
+  /* ── 모형: 채널 · 대본 · 콘셉트를 한 번에 재 둔다 ── */
+  function model(b, items){
+    var cs = chans(b), vids = cs.filter(function(c){ return !c.sales && c.videos.length });
+    var cText = function(c){ return [c.lesson, c.take, c.example, c.shoot.join(" "), c.ask.join(" "), c.mind.join(" "), c.concepts.map(function(k){ return k.what }).join(" ")].join(" ") };
+    var docs = vids.map(function(c){ return grams(cText(c)) }), sdocs = (items || []).map(function(x){ return grams(scriptText(x)) });
+    var I = idfOf(docs.concat(sdocs));
+    vids.forEach(function(c, j){ c.vec = vec(docs[j], I); c.howVec = vec(grams([c.lesson, c.shoot.join(" "), c.ask.join(" ")].join(" ")), I); c.text = cText(c) });
+    var concepts = ((b && b.concepts) || []).map(function(k){ return { title: str(k.title), on: k.on !== false, vec: vec(grams([k.title, k.dir, k.shoot, (k.refs || []).map(function(r){ return r.what }).join(" ")].join(" ")), I) } });
+    return { cs: cs, vids: vids, I: I, concepts: concepts };
+  }
+  var T = { pass: 0.32, sim: 0.06, scene: 0.03, guess: 0.05 };   /* 맞음 기준 — 실제 7편 · 꾸민 시험 자료로 맞춤(2026-12-24) */
+  function recommend(M, x){
+    var sv = vec(grams(scriptText(x)), M.I), cName = str(x.concept).trim(), guess = false;
+    var known = M.concepts.filter(function(k){ return k.title === cName })[0];
+    var wv = whyVids(x);
+    if(!known){ var best = M.concepts.map(function(k){   /* 콘셉트가 안 적힌 대본 — 글이 닮은 정도 + 대본 근거에 쓴 영상이 그 콘셉트 레퍼런스인 만큼 */
+        var hit = M.vids.filter(function(c){ return c.concepts.some(function(q){ return q.title === k.title }) && c.videos.some(function(v){ return wv[v.id] }) }).length;
+        return { k: k, s: cos(sv, k.vec) + 0.05 * hit } }).sort(function(a, b){ return b.s - a.s })[0];
+      if(best && best.s >= T.guess){ known = best.k; guess = true } }
+    var raw = scenesOf(x), scenes = raw.map(function(s){ return { name: s.name, vec: vec(grams(s.text), M.I) } });
+    var list = M.vids.map(function(c){
+      var inC = known && c.concepts.filter(function(k){ return k.title === known.title })[0], used = c.videos.filter(function(v){ return wv[v.id] })[0];
+      var sim = cos(sv, c.vec), score = (inC ? (guess ? 0.15 : 0.45) : 0) + (used ? 0.5 : 0) + 2.2 * sim + (c.nObs ? 0.04 : 0);
+      var words = sim > 0 ? sharedWords(sv, c.vec, c.text, 3) : [];
+      var bestS = null; scenes.forEach(function(s, i){ var v = cos(s.vec, c.vec) * 0.5 + cos(s.vec, c.howVec); if(!bestS || v > bestS.s) bestS = { i: i, s: v, name: s.name } });
+      var strong = (inC || used) && sim >= T.sim ? "충분" : used ? "근거" : inC && !guess ? "콘셉트만" : sim >= T.sim * 1.5 ? "내용" : "약함";
+      return { c: c, score: score, sim: sim, inC: inC || null, used: used ? wv[used.id] : null, words: words, scene: bestS && bestS.s >= T.scene && strong !== "약함" ? bestS : null, level: strong };   /* 장면 짝은 「근거 약함」이 아닐 때만 */
+    }).sort(function(a, b){ return b.score - a.score });
+    var good = list.filter(function(r){ return r.score >= T.pass }).slice(0, 5);
+    var weak = good.length ? [] : list.slice(0, 2).filter(function(r){ return r.score > 0.05 });
+    weak.forEach(function(r){ r.level = "약함" });
+    var own = Object.keys(wv).filter(function(id){ return !M.vids.some(function(c){ return c.videos.some(function(v){ return v.id === id }) }) && wv[id].use !== "page" }).slice(0, 3)
+      .map(function(id){ var r = wv[id], ms = (r.why.match(new RegExp(TM, "g")) || []).map(function(tm){ return { t: secs(tm), at: tm, what: "근거에 적힌 장면" } }).filter(function(m){ return m.t >= 0 });
+        return { id: id, title: r.title, ch: r.ch, why: r.why, use: r.use, marks: ms } });
+    return { concept: known ? known.title : "", guess: guess, list: good.length ? good : weak, weak: !good.length, own: own, scenes: raw };
+  }
+  /* 채널 기본 추천 — 켜진 콘셉트마다 그 콘셉트의 레퍼런스(관찰 시각 많은 것 먼저), 콘셉트에 없는 레퍼런스는 따로 */
+  function channelPlan(M){
+    var used = {}, groups = [];
+    M.concepts.filter(function(k){ return k.on }).forEach(function(k){   /* 두 콘셉트에 든 채널은 앞 묶음에 카드, 뒤 묶음엔 이름 칩(also)만 — 같은 카드 두 번 안 그림 */
+      var all = M.vids.filter(function(c){ return c.concepts.some(function(x){ return x.title === k.title }) }).sort(function(a, b){ return b.nObs - a.nObs });
+      var l = all.filter(function(c){ return !used[c.i] }), also = all.filter(function(c){ return used[c.i] });
+      if(!all.length) return; l.forEach(function(c){ used[c.i] = 1 }); groups.push({ title: k.title, concept: true, list: l, also: also });
+    });
+    var rest = M.vids.filter(function(c){ return !used[c.i] }).sort(function(a, b){ return b.nObs - a.nObs });
+    if(rest.length) groups.push({ title: groups.length ? "그 밖의 레퍼런스" : "레퍼런스 영상", concept: false, list: rest, also: [] });
+    var first = []; groups.forEach(function(g){ var c = g.list.concat(g.also).filter(function(x){ return x.nObs && first.indexOf(x) < 0 })[0]; if(c) first.push(c) });
+    return { groups: groups, first: first.slice(0, 3) };
+  }
+  return { ytId: ytId, secs: secs, clock: clock, sentences: sentences, obsOf: obsOf, howOf: howOf, chans: chans, scenesOf: scenesOf, model: model, recommend: recommend, channelPlan: channelPlan, T: T };
+})();
+
+/* ── 화면 ── */
+(function(){ var h = ""; try{ h = (location.hash || "").slice(1) }catch(e){} watchParse(h) })();
+function watchParse(h){   /* "watch/s/<열쇠>/m" → ui (바뀌었으면 true) */
+  var p = str0(h).split("/"); if(decodeOk(p[0]) !== "watch") return false;
+  var mode = p[1] === "s" ? "s" : "c", key = mode === "s" ? decodeOk(p[2] || "") : "", view = p[mode === "s" ? 3 : 1] === "m" ? "m" : "v";
+  var ch = ui.wMode !== mode || (mode === "s" && ui.wKey !== key) || ui.wView !== view;
+  ui.wMode = mode; if(mode === "s") ui.wKey = key; ui.wView = view; return ch;
+}
+function str0(v){ return v == null ? "" : String(v) }
+function decodeOk(s){ try{ return decodeURIComponent(s) }catch(e){ return s } }
+function watchHash(){ return "watch" + (ui.wMode === "s" && ui.wKey ? "/s/" + encodeURIComponent(ui.wKey) : "") + (ui.wView === "m" ? "/m" : "") }
+function watchFromUrl(){ var h = ""; try{ h = (location.hash || "").slice(1) }catch(e){} return watchParse(h) }
+function watchGo(o, push){   /* 화면 안에서 옮길 때 — 주소도 같이 (뒤로가 앞 보기로) */
+  Object.keys(o).forEach(function(k){ ui[k] = o[k] });
+  if(tab !== "watch"){ tab = "watch"; save("ct.tab", tab); ui.set = null }
+  try{ history[push === false ? "replaceState" : "pushState"](null, "", location.pathname + location.search + "#" + watchHash()) }catch(e){}
+  window.scrollTo(0, 0); render();
+}
+function wtScripts(){ var sc = part("script"); return ((sc && sc.items) || []).filter(function(x){ return !isGone("script", scKey(x)) }) }
+function wtThumb(id, label, t, name, extra){
+  return "<button class=\"wt-th\" data-act=\"watchplay\" data-id=\"" + esc(id) + "\" data-t=\"" + (t | 0) + "\" data-name=\"" + esc(name) + "\" aria-label=\"" + esc(name + (label ? " " + label : "") + " 앱에서 재생") + "\">" +
+    "<img loading=\"lazy\" alt=\"\" src=\"https://i.ytimg.com/vi/" + esc(id) + "/mqdefault.jpg\"><span class=\"wt-pl\" aria-hidden=\"true\">▶</span>" + (label ? "<span class=\"wt-lb\">" + esc(label) + "</span>" : "") + (extra || "") + "</button>";
+}
+function wtMarks(id, marks, name){
+  if(!marks.length) return "<p class=\"wt-none\">관찰 시각 없음 — 처음부터 보세요</p>";
+  return "<div class=\"wt-ms\" role=\"list\">" + marks.map(function(m){ var on = ui.wPlay && ui.wPlay.id === id && ui.wPlay.t === m.t;
+    return "<button role=\"listitem\" class=\"chip wt-m" + (on ? " on" : "") + "\" data-act=\"watchplay\" data-id=\"" + esc(id) + "\" data-t=\"" + m.t + "\" data-name=\"" + esc(name) + "\"" + (on ? " aria-pressed=\"true\"" : "") + "><b>" + esc(WATCH.clock(m.t)) + "</b> " + esc(m.what) + "</button>" }).join("") + "</div>";
+}
+function wtOrig(id, t){ return "<a class=\"wt-orig\" href=\"https://youtu.be/" + esc(id) + (t ? "?t=" + (t | 0) : "") + "\" target=\"_blank\" rel=\"noopener\">원본 ↗</a>" }
+function wtVideos(c){
+  if(!c.videos.length) return "<p class=\"wt-none\">영상 링크가 없어요" + (c.url ? " · <a href=\"" + esc(c.url) + "\" target=\"_blank\" rel=\"noopener\">채널 열기 ↗</a>" : "") + "</p>";
+  return c.videos.map(function(v){ var t0 = v.marks.length ? v.marks[0].t : 0;
+    return "<div class=\"wt-v\">" + wtThumb(v.id, v.label, t0, c.name) + "<div class=\"wt-vm\">" + wtMarks(v.id, v.marks, c.name) + wtOrig(v.id, t0) + "</div></div>" }).join("");
+}
+function wtList(label, arr){ return arr && arr.length ? "<div class=\"wt-row\"><dt>" + label + "</dt><dd>" + arr.map(function(s){ return "<p>" + esc(s) + "</p>" }).join("") + "</dd></div>" : "" }
+function wtChanCard(c, extra){
+  var tags = c.concepts.map(function(k){ return "<span class=\"tag i\">🧭 " + esc(k.title) + "</span>" }).join(" ") + (c.kind ? " <span class=\"tag\">" + esc(c.kind) + "</span>" : "");
+  return "<section class=\"card wt-c\" id=\"wt-c" + c.i + "\"><div class=\"wt-h\"><h3>" + esc(c.name) + "</h3>" + (c.nObs ? "<span class=\"tag ok\">관찰 " + c.nObs + "곳</span>" : "<span class=\"tag wt-weak\">관찰 시각 없음</span>") + "</div>" +
+    (tags ? "<p class=\"wt-tags\">" + tags + "</p>" : "") + (extra || "") +
+    "<p class=\"wt-lesson\"><b>무엇을 볼까</b> " + esc(c.lesson || "—") + "</p>" + wtVideos(c) +
+    "<dl class=\"wt-how\">" + wtList("📷 이렇게 찍기", c.shoot) + wtList("❓ 현장 질문", c.ask) + wtList("⚠ 기억할 점", c.mind.concat(c.notes)) + "</dl></section>";
+}
+function wtTop(sc){
+  var items = wtScripts(), mode = ui.wMode === "s" && items.length ? "s" : "c";
+  var h = "<section class=\"card wt-top\"><div class=\"card-h\"><h3>🎬 레퍼런스 보기</h3><span class=\"n\">찍기 전에 볼 영상과 자료</span></div>" +
+    "<div class=\"seg wt-seg\" role=\"tablist\" aria-label=\"추천 기준\"><button role=\"tab\" class=\"" + (mode === "c" ? "on" : "") + "\" aria-selected=\"" + (mode === "c") + "\" data-act=\"watchmode\" data-v=\"c\">채널 기본 추천</button>" +
+    "<button role=\"tab\" class=\"" + (mode === "s" ? "on" : "") + "\" aria-selected=\"" + (mode === "s") + "\" data-act=\"watchmode\" data-v=\"s\"" + (items.length ? "" : " disabled title=\"아직 대본이 없어요\"") + ">대본별 추천" + (items.length ? " · " + items.length : "") + "</button></div>";
+  if(mode === "s") h += "<label class=\"wt-pick\"><span>어느 대본?</span><select id=\"wt-sc\" aria-label=\"추천받을 대본\">" + items.map(function(x){ var k = scKey(x);
+    return "<option value=\"" + esc(k) + "\"" + (k === sc ? " selected" : "") + ">" + esc((typeof recNo === "function" ? recNo(x.rec || "") : x.rec || "") + " · " + x.title) + "</option>" }).join("") + "</select></label>";
+  h += "<div class=\"seg wt-seg\" role=\"tablist\" aria-label=\"보기\"><button role=\"tab\" class=\"" + (ui.wView !== "m" ? "on" : "") + "\" aria-selected=\"" + (ui.wView !== "m") + "\" data-act=\"watchview\" data-v=\"v\">🎬 볼 영상</button>" +
+    "<button role=\"tab\" class=\"" + (ui.wView === "m" ? "on" : "") + "\" aria-selected=\"" + (ui.wView === "m") + "\" data-act=\"watchview\" data-v=\"m\">📋 자료 한눈에</button></div></section>";
+  return { html: h, mode: mode };
+}
+function viewWatch(){
+  var b = B(); if(!b) return "<p class=\"empty\">브랜드를 먼저 고르세요.</p>";
+  var items = wtScripts(), M = WATCH.model(b, items);
+  var key = ui.wKey && items.some(function(x){ return scKey(x) === ui.wKey }) ? ui.wKey : (items[0] ? scKey(items[0]) : "");
+  var lost = ui.wMode === "s" && ui.wKey && key !== ui.wKey;
+  var top = wtTop(key), h = top.html;
+  if(!M.cs.length) return h + "<section class=\"card\"><p class=\"lead\">이 브랜드는 아직 레퍼런스 채널이 없어요. 볼트의 기획 레퍼런스 카드 표에 채널을 넣으면 몇 초 안에 여기 떠요.</p></section>";
+  if(lost) h += "<p class=\"note\">그 대본을 이 브랜드에서 못 찾았어요 — 지웠거나 열쇠가 바뀌었어요. 첫 대본으로 보여 드려요.</p>";
+  if(top.mode === "s"){ var x = items.filter(function(y){ return scKey(y) === key })[0]; return h + (ui.wView === "m" ? wtScriptMat(M, x) : wtScriptVids(M, x)) }
+  return h + (ui.wView === "m" ? wtChanMat(M) : wtChanVids(M));
+}
+function wtChanVids(M){
+  var P = WATCH.channelPlan(M), h = "";
+  if(P.first.length) h += "<section class=\"card wt-first\"><div class=\"card-h\"><h3>먼저 볼 " + P.first.length + "편</h3><span class=\"n\">콘셉트마다 관찰 시각이 가장 많은 것</span></div><div class=\"wt-strip\">" +
+    P.first.map(function(c){ var v = c.videos.filter(function(y){ return y.marks.length })[0] || c.videos[0];
+      return "<div class=\"wt-fi\">" + wtThumb(v.id, "", v.marks.length ? v.marks[0].t : 0, c.name) + "<b>" + esc(c.name) + "</b><span>" + esc(c.lesson) + "</span><button class=\"btn sm\" data-act=\"watchjump\" data-i=\"" + c.i + "\">장면 · 촬영법 보기</button></div>" }).join("") + "</div></section>";
+  P.groups.forEach(function(g){
+    h += "<h4 class=\"wt-g\">" + (g.concept ? "🧭 " : "") + esc(g.title) + " <span class=\"num muted\">" + (g.list.length + g.also.length) + "</span></h4>";
+    if(g.also.length) h += "<p class=\"wt-also\">위에서 본 곳도 이 콘셉트에 써요 · " + g.also.map(function(c){ return "<button class=\"chip wt-src\" data-act=\"watchjump\" data-i=\"" + c.i + "\">" + esc(c.name) + "</button>" }).join(" ") + "</p>";
+    g.list.forEach(function(c){ var w = g.concept && c.concepts.filter(function(k){ return k.title === g.title })[0];
+      h += wtChanCard(c, w && w.what ? "<p class=\"wt-why\"><b>왜 이 채널</b> " + esc(w.what) + "</p>" : "") });
+  });
+  var lack = M.vids.filter(function(c){ return !c.nObs }).length, sales = M.cs.filter(function(c){ return c.sales }).length, novid = M.cs.filter(function(c){ return !c.sales && !c.videos.length });
+  h += "<p class=\"lead wt-foot\">레퍼런스 " + M.vids.length + "곳 중 관찰 시각이 적힌 곳 " + (M.vids.length - lack) + " · 시각 없는 곳 " + lack + (sales ? " · 판매 자료 " + sales + "개는 「📋 자료 한눈에」에" : "") + ". 시각은 근삿값이에요. 정본은 기획 레퍼런스 카드예요.</p>";
+  if(novid.length) h += "<p class=\"note wt-novid\">영상 링크가 없는 곳 " + novid.length + " — " + novid.map(function(c){ return c.url ? "<a href=\"" + esc(c.url) + "\" target=\"_blank\" rel=\"noopener\">" + esc(c.name) + " ↗</a>" : esc(c.name) }).join(" · ") + ". 기획 레퍼런스 카드에 영상 주소를 넣으면 여기서 재생돼요.</p>";
+  return h;
+}
+function wtReason(r){
+  var a = [];
+  if(r.used) a.push("이 대본을 만들 때 근거로 본 영상이에요");
+  if(r.inC) a.push("「" + r.inC.title + "」 촬영 콘셉트의 레퍼런스예요" + (r.inC.what ? " — " + r.inC.what : ""));
+  if(r.words.length) a.push("대본과 겹치는 말: " + r.words.join(" · "));
+  if(!a.length) a.push("겹치는 말이 적어 분위기만 참고하세요");
+  return a;
+}
+var WT_LEVEL = { "충분": ["ok", "근거 충분"], "근거": ["", "대본 근거에 쓴 영상"], "콘셉트만": ["", "콘셉트만 맞음"], "내용": ["", "내용이 겹침"], "약함": ["wt-weak", "근거 약함"] };
+function wtScriptVids(M, x){
+  if(!x) return "";
+  var R = WATCH.recommend(M, x), h = "<section class=\"card wt-for\"><p class=\"lead\" style=\"margin:0\"><b>" + esc(x.title) + "</b><br>" +
+    (R.concept ? "🧭 " + esc(R.concept) + (R.guess ? " <span class=\"tag wt-weak\">콘셉트가 안 적혀 내용으로 짐작</span>" : "") : "<span class=\"tag wt-weak\">맞는 촬영 콘셉트를 못 찾았어요</span>") +
+    "</p><div class=\"acts\"><button class=\"btn sm\" data-act=\"scgo\" data-to=\"script\" data-key=\"" + esc(scKey(x)) + "\">📝 대본 보기</button></div></section>";
+  if(R.weak) h += "<p class=\"note wt-lack\">이 대본에 꼭 맞는 레퍼런스가 부족해요" + (R.list.length ? " — 그나마 가까운 " + R.list.length + "곳을 「근거 약함」으로 보여 드려요" : "") + ". 기획 레퍼런스 카드에 이 주제의 채널을 더하면 다음부터 골라져요.</p>";
+  R.list.forEach(function(r, i){
+    var lv = WT_LEVEL[r.level] || WT_LEVEL["약함"];
+    var extra = "<div class=\"wt-rec\"><p class=\"wt-rk\"><span class=\"num\">" + (i + 1) + "</span> <span class=\"tag " + lv[0] + "\">" + lv[1] + "</span></p>" +
+      "<dl class=\"wt-how\"><div class=\"wt-row\"><dt>💡 추천 이유</dt><dd>" + wtReason(r).map(function(s){ return "<p>" + esc(s) + "</p>" }).join("") + "</dd></div>" +
+      "<div class=\"wt-row wt-apply\"><dt>🎯 적용할 장면</dt><dd>" + (r.scene ? "<p><b>" + esc(r.scene.name) + "</b></p>" + (r.c.shoot[0] ? "<p>" + esc(r.c.shoot[0]) + "</p>" : "") : "<p class=\"wt-none\">어느 장면에 맞는지 근거가 부족해요 — 전체 분위기로 참고</p>") + "</dd></div></dl></div>";
+    h += wtChanCard(r.c, extra);
+  });
+  if(R.own.length) h += "<h4 class=\"wt-g\">📎 이 대본이 출발한 영상 <span class=\"num muted\">" + R.own.length + "</span></h4>" + R.own.map(function(o){
+    return "<section class=\"card wt-c\"><div class=\"wt-h\"><h3>" + esc(o.title || o.ch || "근거 영상") + "</h3><span class=\"tag\">" + (o.use === "pick" ? "고른 근거" : "비교한 영상") + "</span></div>" +
+      (o.ch ? "<p class=\"wt-tags\"><span class=\"tag\">" + esc(o.ch) + "</span></p>" : "") + (o.why ? "<p class=\"wt-lesson\"><b>왜 봤나</b> " + esc(o.why) + "</p>" : "") +
+      "<div class=\"wt-v\">" + wtThumb(o.id, "", o.marks.length ? o.marks[0].t : 0, o.title || o.ch) + "<div class=\"wt-vm\">" + wtMarks(o.id, o.marks, o.title || o.ch) + wtOrig(o.id, o.marks.length ? o.marks[0].t : 0) + "</div></div></section>" }).join("");
+  return h;
+}
+/* ── 📋 자료 한눈에 — 긴 글 대신 주제 · 장면마다 「촬영할 것 · 확인할 것 · 출처」 ── */
+function wtSrc(c){ return "<button class=\"chip wt-src\" data-act=\"watchjumpv\" data-i=\"" + c.i + "\">" + esc(c.name) + "</button>" }
+function wtMatBox(title, sub, shoot, check, srcs){
+  var li = function(arr){ return arr.map(function(s){ return "<li>" + (s.from ? "<span class=\"wt-from\">" + esc(s.from) + "</span> " : "") + esc(s.t) + "</li>" }).join("") };
+  return "<section class=\"card wt-mat\"><div class=\"card-h\"><h3>" + esc(title) + "</h3>" + (sub ? "<span class=\"n\">" + esc(sub) + "</span>" : "") + "</div>" +
+    (shoot.length ? "<h4>📷 촬영할 것</h4><ul>" + li(shoot) + "</ul>" : "") + (check.length ? "<h4>✅ 확인할 것</h4><ul>" + li(check) + "</ul>" : "") +
+    (srcs.length ? "<h4>🔗 출처</h4><div class=\"wt-srcs\">" + srcs.join("") + "</div>" : "") + "</section>";
+}
+function wtChanMat(M){
+  var groups = {}, order = [];
+  M.cs.forEach(function(c){ var g = c.sales ? c.group : c.concepts[0] ? "🧭 " + c.concepts[0].title : (c.kind || c.group || "그 밖의 레퍼런스"); if(!groups[g]){ groups[g] = []; order.push(g) } groups[g].push(c) });
+  var h = "<p class=\"lead wt-intro\">채널마다 긴 설명 대신, 주제별로 찍을 것 · 현장에서 확인할 것 · 출처만 모았어요. 출처를 누르면 그 영상이 떠요.</p>";
+  order.forEach(function(g){ var l = groups[g], shoot = [], check = [];
+    l.forEach(function(c){ var from = c.name;
+      if(c.sales){ if(c.take) check.push({ t: c.take, from: from }); if(c.example) check.push({ t: c.example, from: from }); return }
+      if(c.shoot[0]) shoot.push({ t: c.shoot[0], from: from });
+      c.ask.forEach(function(q){ check.push({ t: q, from: from }) }); c.mind.slice(0, 1).forEach(function(m){ check.push({ t: m, from: from }) });
+      if(!c.shoot.length && !c.ask.length && c.example) shoot.push({ t: c.example, from: from });
+    });
+    var srcs = l.map(function(c){ return c.videos.length ? wtSrc(c) : c.url ? "<a class=\"chip wt-src\" href=\"" + esc(c.url) + "\" target=\"_blank\" rel=\"noopener\">" + esc(c.name) + " ↗</a>" : "<span class=\"chip wt-src\">" + esc(c.name) + "</span>" });
+    h += wtMatBox(g.replace(/^🧭 /, ""), l.length + "곳" + (/^🧭/.test(g) ? " · 촬영 콘셉트" : ""), shoot, check, srcs);
+  });
+  return h;
+}
+function wtScriptMat(M, x){
+  if(!x) return "";
+  var R = WATCH.recommend(M, x), sc = R.scenes, by = sc.map(function(){ return { shoot: [], check: [], src: [] } }), all = { shoot: [], check: [], src: [] };
+  R.list.forEach(function(r){ var box = r.scene ? by[r.scene.i] : all, c = r.c;
+    if(c.shoot[0]) box.shoot.push({ t: c.shoot[0], from: c.name }); c.ask.slice(0, 1).forEach(function(q){ box.check.push({ t: q, from: c.name }) }); c.mind.slice(0, 1).forEach(function(m){ box.check.push({ t: m, from: c.name }) });
+    if(box.src.indexOf(c) < 0) box.src.push(c) });
+  /* 대본의 촬영 · 할 일 체크 줄도 가장 가까운 장면으로 (없으면 「찍기 전 전체」) */
+  var lines = function(t){ return str0(t).split("\n").filter(function(l){ return /^\s*-\s/.test(l) }).map(function(l){ return l.replace(/^\s*-\s*(\[[ xX]\]\s*)?/, "").replace(/\*\*/g, "").replace(/⭐/g, "").trim() }).filter(Boolean) };
+  var place = function(t){ var best = -1, bs = 1; sc.forEach(function(n, i){ var s = wtOverlap(n.text, t); if(s > bs){ bs = s; best = i } }); return best };   /* 겹침 2조각 이상일 때만 그 장면 */
+  lines(x.shoot).forEach(function(t){ var i = place(t); (i >= 0 ? by[i] : all).shoot.push({ t: t, from: "대본" }) });
+  lines(x.todo).forEach(function(t){ var i = place(t); (i >= 0 ? by[i] : all).check.push({ t: t, from: "대본" }) });
+  var h = "<p class=\"lead wt-intro\">「" + esc(x.title) + "」을 장면마다 묶었어요 — 대본에 적힌 체크 줄과 추천 레퍼런스의 촬영법 · 현장 질문이에요. 출처를 누르면 그 영상이 떠요.</p>";
+  if(R.weak) h += "<p class=\"note wt-lack\">맞는 레퍼런스가 부족해서 대본의 체크 줄이 대부분이에요.</p>";
+  if(all.shoot.length || all.check.length) h += wtMatBox("찍기 전 전체", "", all.shoot, all.check, all.src.map(wtSrc));
+  sc.forEach(function(n, i){ var b0 = by[i]; if(!b0.shoot.length && !b0.check.length) return; h += wtMatBox(n.name, (i + 1) + "번째 장면", b0.shoot, b0.check, b0.src.map(wtSrc)) });
+  if(!sc.length) h += "<p class=\"note\">대본에서 장면을 못 나눴어요 — 표나 「## 1. 장면」 꼴이 아니라서 전체로 묶었어요.</p>";
+  return h;
+}
+function wtOverlap(a, b){   /* 장면 이름과 체크 줄 — 두 글자 낱말 조각이 몇 개 겹치나 (짧은 글이라 단순하게) */
+  var g = function(t){ var o = {}; (str0(t).match(/[가-힣]{2,}/g) || []).forEach(function(w){ for(var i = 0; i + 2 <= w.length; i++) o[w.substr(i, 2)] = 1 }); return o };
+  var A = g(a), B0 = g(b), n = 0; for(var k in A) if(B0[k]) n++; return n;
+}
+/* ── 재생 창 — #view 밖(body)에 하나. 같은 영상 · 같은 시점이면 iframe 을 그대로 둔다 ── */
+function watchDock(){
+  var d = document.getElementById("wt-dock"), p = tab === "watch" ? ui.wPlay : null;
+  if(!p){ if(d) d.remove(); document.documentElement.classList.remove("wt-open"); return }
+  if(!d){ d = document.createElement("div"); d.id = "wt-dock"; d.className = "wt-dock"; d.setAttribute("role", "region"); d.setAttribute("aria-label", "앱 안 영상 재생");
+    d.innerHTML = "<div class=\"wt-dh\"></div><div class=\"wt-df\"></div><div class=\"wt-dc\"></div>"; document.body.appendChild(d) }
+  var src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(p.id) + "?start=" + (p.t | 0) + "&autoplay=1&playsinline=1&rel=0";
+  var f = d.querySelector(".wt-df");
+  if(f.getAttribute("data-src") !== src){ f.setAttribute("data-src", src);
+    f.innerHTML = "<iframe src=\"" + esc(src) + "\" title=\"" + esc(p.name + " 영상") + "\" allow=\"autoplay; encrypted-media; picture-in-picture; fullscreen\" allowfullscreen referrerpolicy=\"strict-origin-when-cross-origin\"></iframe>" }
+  d.querySelector(".wt-dh").innerHTML = "<b>▶ " + esc(p.name) + "</b> <span class=\"num\">" + esc(WATCH.clock(p.t)) + "부터</span>" + wtOrig(p.id, p.t) +
+    "<button class=\"btn sm wt-x\" data-act=\"watchclose\" aria-label=\"영상 닫기\">✕ 닫기</button>";
+  d.querySelector(".wt-dc").innerHTML = (p.marks || []).length > 1 ? wtMarks(p.id, p.marks, p.name) : "<p class=\"wt-none\">안 뜨면 「원본 ↗」으로 유튜브에서 보세요</p>";
+  document.documentElement.classList.add("wt-open");
+  document.documentElement.style.setProperty("--wtd", d.offsetHeight + "px");
+  document.documentElement.style.setProperty("--nbh", (d.offsetHeight + 12) + "px");   /* 알림 · 되돌리기가 재생 창 위로 */
+}
+function wtMarksOf(id){   /* 그 영상의 관찰 시각 — 재생 창 아래 칩 */
+  var b = B(); if(!b) return [];
+  var c = WATCH.chans(b).filter(function(c){ return c.videos.some(function(v){ return v.id === id }) })[0];
+  if(c) return c.videos.filter(function(v){ return v.id === id })[0].marks;
+  var items = wtScripts(), M = WATCH.model(b, items), x = items.filter(function(y){ return scKey(y) === ui.wKey })[0];
+  var o = x ? WATCH.recommend(M, x).own.filter(function(v){ return v.id === id })[0] : null;
+  return o ? o.marks : [];
+}
+function watchAfter(){
+  if(tab !== "watch"){ if(ui.wPlay) ui.wPlay = null; watchDock(); return }
+  var want = "#" + watchHash(); if(location.hash !== want){ try{ history.replaceState(history.state, "", location.pathname + location.search + want) }catch(e){} }
+  watchDock();
+}
+function watchAct(name, el){
+  if(name.indexOf("watch") !== 0) return false;
+  var d = el.dataset;
+  if(name === "watchgo"){ watchGo(d.mode === "s" ? { wMode: "s", wKey: d.key || "", wView: "v", wPlay: null } : { wMode: "c", wView: "v", wPlay: null }); return true }
+  if(name === "watchmode"){ var it = wtScripts(), k0 = ui.wKey && it.some(function(x){ return scKey(x) === ui.wKey }) ? ui.wKey : (it[0] ? scKey(it[0]) : "");   /* 주소에 대본 열쇠까지 — 뒤로 · 공유가 같은 대본으로 */
+    watchGo(d.v === "s" ? { wMode: "s", wKey: k0, wPlay: null } : { wMode: "c", wPlay: null }); return true }
+  if(name === "watchview"){ watchGo({ wView: d.v === "m" ? "m" : "v" }); return true }
+  if(name === "watchplay"){ var id = WATCH.ytId("https://youtu.be/" + d.id); if(!id){ toast("이 영상은 주소가 이상해서 못 열어요"); return true }
+    ui.wPlay = { id: id, t: Math.max(0, +d.t || 0), name: d.name || "레퍼런스", marks: wtMarksOf(id) }; render(); return true }
+  if(name === "watchclose"){ ui.wPlay = null; render(); return true }
+  if(name === "watchjump" || name === "watchjumpv"){
+    if(name === "watchjumpv" && ui.wView === "m"){ var b = B(), c = b && WATCH.chans(b)[+d.i], v = c && c.videos[0];
+      if(v){ ui.wPlay = { id: v.id, t: v.marks.length ? v.marks[0].t : 0, name: c.name, marks: v.marks }; render(); return true } }
+    var el2 = document.getElementById("wt-c" + d.i);
+    if(el2){ el2.scrollIntoView({ behavior: "smooth", block: "start" }); el2.classList.add("scjump"); setTimeout(function(){ el2.classList.remove("scjump") }, 1600) }
+    else toast("그 레퍼런스가 이 보기에 없어요");
+    return true }
+  return false;
+}
+document.addEventListener("change", function(e){ if(e.target && e.target.id === "wt-sc") watchGo({ wMode: "s", wKey: e.target.value, wPlay: null }) });
+document.addEventListener("keydown", function(e){ if(e.key === "Escape" && ui.wPlay && tab === "watch" && !ui.set){ ui.wPlay = null; render() } });
+
 
 /* ── 브랜드 탭 ── 위에서 아래로 「무엇을 · 어떤 단어로 · 무엇을 파나 · 채널이 누구인가」 순서 (2026-12-18 동욱 「한눈에와 브랜드 상세를 직관적으로 정리」)
    🧭 컨셉 → 🧭 조사 과정 기록(스위치) → 🗺 내 축 · 기준단어(+ ✨ 켜진 컨셉으로 기준단어 추천) → 판매 상품과 상품 기준단어 → 채널 정체성 → 기본 정보 → 기준단어 후보 찾기 → 역할 · 단계 → 즐겨찾기 → 기록 → 브랜드 고르기 */
@@ -5823,12 +6228,12 @@ function render(){
   document.getElementById("nav").innerHTML = TABS.map(function(g, i){ var to = last[g.name] && g.subs.some(function(x){ return x[0] === last[g.name] }) ? last[g.name] : g.subs[0][0];
     return "<button role=\"tab\" class=\"" + (g === grp ? "on" : "") + "\" data-tab=\"" + to + "\"><span>" + (i + 1) + "</span>" + g.name + "</button>" }).join("");
   var sub = grp.subs.length > 1 ? "<div class=\"subnav\" role=\"tablist\">" + grp.subs.map(function(x){ return "<button role=\"tab\" class=\"" + (tab === x[0] ? "on" : "") + "\" data-tab=\"" + x[0] + "\">" + x[1] + "</button>" }).join("") + histPickHtml() + "</div>" : histPickHtml() ? "<div class=\"subnav\">" + histPickHtml() + "</div>" : "";
-  var v0 = { sum: viewSum, brand: viewBrand, kw: viewKw, kwall: viewKw, ref: viewRef, rec: viewRec, build: viewBuild, refpage: viewRefPage, script: viewScript, newbrand: viewNewBrand, cmt: viewCmt }[tab] || viewSum;
+  var v0 = { sum: viewSum, brand: viewBrand, kw: viewKw, kwall: viewKw, ref: viewRef, rec: viewRec, build: viewBuild, refpage: viewRefPage, script: viewScript, newbrand: viewNewBrand, cmt: viewCmt, watch: viewWatch }[tab] || viewSum;
   ui.later = false;
   /* 초점 돌려주기는 앱 화면(#view) 안 칸만 — 구석 Brainy 대화창(#bc-text)에 쓰는 중에 맥 자료가 와서 다시 그리면, 그 칸의 커서를 다시 놓다가 한글 조합이 끊겨 글이 깨졌다 (2026-11-18 동욱: "대화창을 쓰면 글이 깨진다") */
   var act0 = document.activeElement, sm0 = document.getElementById("setm"); if(act0 && !document.getElementById("view").contains(act0) && !(sm0 && sm0.contains(act0))) act0 = null;   // ⚙ 설정 창 안 입력칸도
   var key = act0 && (act0.tagName === "SUMMARY" && act0.parentNode.dataset && act0.parentNode.dataset.wbox ? "[data-wbox=\"" + CSS.escape(act0.parentNode.dataset.wbox) + "\"]>summary" : act0.tagName === "SUMMARY" && act0.parentNode.dataset && act0.parentNode.dataset.why ? "[data-why=\"" + CSS.escape(act0.parentNode.dataset.why) + "\"]>summary" : act0.dataset.addseed != null ? "[data-addseed=\"" + CSS.escape(act0.dataset.addseed) + "\"]" : act0.dataset.pfin != null ? "[data-pfin=\"" + CSS.escape(act0.dataset.pfin) + "\"]" : act0.id ? "#" + act0.id : act0.tagName === "BUTTON" && act0.dataset.act ? ["act", "v", "k", "word", "id"].map(function(a){ return act0.dataset[a] != null ? "[data-" + a + "=\"" + CSS.escape(act0.dataset[a]) + "\"]" : "" }).join("") : "");   // 단추(칩)도 — 키보드로 누른 뒤 다시 그려도 초점이 그 단추에 (2026-12-11 검증: 🎬 찍는 방식 칩)
-  var v = function(){ return ({ build: 1, refpage: 1, script: 1 }[tab] && B() ? baseBarHtml() : "") + (TRACE_STAGE[tab] ? traceHtml(tab) : "") + v0() + undoToastHtml() + (tab !== "newbrand" && B() && String(ui.pedit || "").indexOf("cx:") ? nextHtml() : "") };   // 대본 탭 세 칸 맨 위에 기준 키워드 · 영상 주제   // 모든 칸 화면 아래에 「다음 단계」 줄 (2026-12-10)
+  var v = function(){ return ({ build: 1, refpage: 1, script: 1 }[tab] && B() ? baseBarHtml() : "") + (TRACE_STAGE[tab] ? traceHtml(tab) : "") + v0() + undoToastHtml() + (tab !== "newbrand" && tab !== "watch" && B() && String(ui.pedit || "").indexOf("cx:") ? nextHtml() : "") };   /* 🎬 레퍼런스 보기는 보는 칸이라 다음 단계 줄 없음 — 아래는 재생 창 자리 */   // 대본 탭 세 칸 맨 위에 기준 키워드 · 영상 주제   // 모든 칸 화면 아래에 「다음 단계」 줄 (2026-12-10)
   var selA = null, selB = null; try{ if(act0 && /^(INPUT|TEXTAREA)$/.test(act0.tagName)){ selA = act0.selectionStart; selB = act0.selectionEnd } }catch(e){}   // 커서 위치도 지킨다 (2026-11-18 검증: 다시 그리면 커서가 맨 앞으로 가서 이어 쓴 글이 앞에 붙음)
   document.getElementById("view").setAttribute("data-pxscope", "cp:" + (cur || "") + ":" + (tab || ""));   // 고른 글 범위 — 브랜드·탭마다 따로 (같은 주소에서 바뀌어도 반복문구 수정이 다른 곳에 안 끼게)
   document.getElementById("view").innerHTML = sub + helpBarHtml() + pastBarHtml() + runHtml(Object.keys(KIND)) + promptBarHtml() + v();   // ✍️ 탭마다 내 말로 끼어들기
@@ -5841,6 +6246,7 @@ function render(){
   nbarH();   // 알림·되돌리기가 다음 단계 줄을 가리지 않게
   if(key){ var back = document.querySelector(key); if(back){ back.focus({ preventScroll: true }); try{ if(selA != null && back.setSelectionRange) back.setSelectionRange(selA, selB) }catch(e){} } }   // 다시 그려도 쓰던 슬라이더·입력칸에 초점을 돌려준다 (키보드로 이어서 움직이게)
   scJump();   // 관제 「대본 읽기」로 왔으면 그 대본 카드로 한 번 (content-plan.js)
+  watchAfter();   // 🎬 레퍼런스 보기 주소 · 재생 창 (content-watch.js)
 }
 
 document.addEventListener("click", function(e){
@@ -5940,7 +6346,8 @@ function act(name, el){
     if(name === "confirm") cf[el.dataset.key] = { at: new Date().toISOString(), title: el.dataset.label || "" };
     else { if(!confirm("컨펌을 취소할까요? 촬영실 목록에서 빠져요 (찍은 것은 그대로 남아요).")) return; delete cf[el.dataset.key] }
     setS({ confirm: cf }); toast(name === "confirm" ? "컨펌했어요 — 촬영실에 떠요" : "컨펌을 취소했어요"); return }
-  if(name === "scgo"){ scGo(el.dataset.key, el.dataset.to); return }   // 참고 페이지 ↔ 대본 카드 (content-plan.js)
+  if(name === "scgo"){ scGo(el.dataset.key, el.dataset.to); return }
+  if(watchAct(name, el)) return;   // 🎬 레퍼런스 보기 (content-watch.js)   // 참고 페이지 ↔ 대본 카드 (content-plan.js)
   if(baseAct(name, el)) return;   // 기준 키워드 · 영상 주제 · 지우기/되돌리기 · 찾는 나라 (content-basekw.js)
   var s = S();
   if(name === "buildpdf"){ window.print(); return }   // 구축 문서 PDF — 인쇄 창에서 「PDF로 저장」 (인쇄할 땐 가운데 문서만 남는다)
