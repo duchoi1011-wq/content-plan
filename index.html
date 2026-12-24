@@ -140,8 +140,8 @@ li.px-new { list-style: none; margin-left: -1.3em; }
 <body>
 <span id="rtdot" aria-hidden="true"></span>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script>window.BRAINY_VERSION = "39ab6672da"; window.BRAINY_APP = {key: "content", name: "콘텐츠 기획", icon: "ct-icon-192.png", sub: "키워드와 트렌드로 주제를 고르고 대본 초안까지", colls: ["ct.data", "ct.set", "cmd", "bchat", "px.edit"], only: {"px.edit": {app: "content"}}};</script>
-<script src="shim.js?v=39ab6672da"></script>
+<script>window.BRAINY_VERSION = "8f73c60a59"; window.BRAINY_APP = {key: "content", name: "콘텐츠 기획", icon: "ct-icon-192.png", sub: "키워드와 트렌드로 주제를 고르고 대본 초안까지", colls: ["ct.data", "ct.set", "cmd", "bchat", "px.edit"], only: {"px.edit": {app: "content"}}};</script>
+<script src="shim.js?v=8f73c60a59"></script>
 <script>/* AI 선택: 전체 기본값과 앱별 선택을 같은 서버 문서로 공유한다. */
 (function () {
   "use strict";
@@ -1069,6 +1069,7 @@ p{margin:0}a{color:inherit}
 input[type=date]{font:inherit;font-size:13px;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:5px 8px}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);box-shadow:0 6px 16px color-mix(in srgb,var(--accent) 26%,transparent)}
 .btn.sm{padding:6px 11px;font-size:13px}
+.btn[data-act=watchgo]{min-height:44px}   /* 🎬 레퍼런스 영상 보기 — 터치 최소 높이 (2026-12-25 실화면 검수) */
 .btn:disabled{opacity:.5;cursor:default}
 .acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
 input[type=text],input[type=search],textarea,select{width:100%;font:inherit;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
@@ -6387,7 +6388,7 @@ function wtPicker(M, items, x){
   h += "<div class=\"wt-pk\">" + wtDetail(sel, x, M) +
     "<section class=\"card wt-lst\" aria-label=\"영상 고르기\"><div class=\"card-h\"><h3>" + (x ? "이 대본 영상" : "채널 영상") + " " + nLk.v + "편" + (nLk.l ? " · 바깥 링크 " + nLk.l + "개" : "") + "</h3><span class=\"n\">누르면 자세히 · ▶ 바로 재생</span></div>" +
     wtChips("콘셉트", "watchc", cOpts, cv) + wtChips("종류", "watchf", kOpts, kv) + (note ? "<p class=\"note wt-fnote\">" + esc(note) + "</p>" : "") +
-    "<p class=\"wt-cnt\"><b class=\"num\">" + list.length + "</b>편" + (list.length > WT_PER ? " · " + (pg * WT_PER + 1) + "–" + Math.min(list.length, (pg + 1) * WT_PER) + "번째" : "") + "</p>" +
+    "<p class=\"wt-cnt\">" + (list.some(WATCH.isLink) ? "총 " : "") + "<b class=\"num\">" + list.length + "</b>" + (list.some(WATCH.isLink) ? "개" : "편") + (list.length > WT_PER ? " · " + (pg * WT_PER + 1) + "–" + Math.min(list.length, (pg + 1) * WT_PER) + "번째" : "") + "</p>" +
     "<div class=\"wt-its\" role=\"list\">" + list.slice(pg * WT_PER, (pg + 1) * WT_PER).map(function(e){ return wtRow(e, sel) }).join("") + "</div>" + wtPager(list.length, pg, WT_PER, "watchpg") + "</section>" +
     "<section class=\"card wt-lst wt-wide\" aria-label=\"시야 넓히기\"><div class=\"card-h\"><h3>🔭 시야 넓히기 " + W.length + "편</h3><span class=\"n\">" + esc(focus.filter(Boolean).length ? "「" + focus.filter(Boolean).join(" · ") + "」 밖에서" : "콘셉트 밖에서") + "</span></div>" +
     (W.length ? "<p class=\"wt-cnt\">다른 콘셉트 · 다른 형식의 실제 영상이에요. 왜 볼지와 쓸 곳은 그 영상에 적힌 자료 그대로예요.</p><div class=\"wt-its\" role=\"list\">" + W.slice(wpg * WT_WPER, (wpg + 1) * WT_WPER).map(function(e){ return wtRow(e, sel, true) }).join("") + "</div>" + wtPager(W.length, wpg, WT_WPER, "watchwpg")
@@ -6735,7 +6736,7 @@ function dfPendTag(key){
   return "<span class=\"tag i\">⏳ 원본에 적는 중" + (age >= 3 ? " · " + age + "분째 — 맥이 켜져 있어야 적혀요" : "") + "</span>";
 }
 function dfMeta(x){
-  return "<p class=\"df-meta\">" + dfStatusTag(x) + (dfLocked(x) ? " " + dfConfTag(x) : "") + " <span class=\"tag\">" + esc(recNo(x.rec || "") || "번호 없음") + "</span>" + (x.concept ? " <span class=\"tag i\">🧭 " + esc(x.concept) + "</span>" : "") +
+  return "<p class=\"df-meta\">" + (dfLocked(x) ? dfConfTag(x) : dfStatusTag(x)) + " <span class=\"tag\">" + esc(recNo(x.rec || "") || "번호 없음") + "</span>" + (x.concept ? " <span class=\"tag i\">🧭 " + esc(x.concept) + "</span>" : "") +
     (x.updatedAt ? " <span class=\"df-d\">원본 " + esc(dfDay(x.updatedAt)) + "</span>" : "") + " " + dfPendTag(scKey(x)) + "</p>";
 }
 function dfFirst(x){ var l = dfStr(x.summary).split("\n").map(function(s){ return s.replace(/^\s*[-*]\s*/, "").replace(/\*\*/g, "").trim() }).filter(Boolean)[0]; return l ? "<p class=\"df-sn\">" + txt(l.slice(0, 140)) + "</p>" : "" }
