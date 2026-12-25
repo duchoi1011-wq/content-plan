@@ -140,8 +140,8 @@ li.px-new { list-style: none; margin-left: -1.3em; }
 <body>
 <span id="rtdot" aria-hidden="true"></span>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script>window.BRAINY_VERSION = "c90673fb48"; window.BRAINY_APP = {key: "content", name: "콘텐츠 기획", icon: "ct-icon-192.png", sub: "키워드와 트렌드로 주제를 고르고 대본 초안까지", colls: ["ct.data", "ct.set", "cmd", "bchat", "px.edit"], only: {"px.edit": {app: "content"}}};</script>
-<script src="shim.js?v=c90673fb48"></script>
+<script>window.BRAINY_VERSION = "327cdde813"; window.BRAINY_APP = {key: "content", name: "콘텐츠 기획", icon: "ct-icon-192.png", sub: "키워드와 트렌드로 주제를 고르고 대본 초안까지", colls: ["ct.data", "ct.set", "cmd", "bchat", "px.edit"], only: {"px.edit": {app: "content"}}};</script>
+<script src="shim.js?v=327cdde813"></script>
 <script>/* AI 선택: 전체 기본값과 앱별 선택을 같은 서버 문서로 공유한다. */
 (function () {
   "use strict";
@@ -1044,6 +1044,11 @@ main{display:flex;flex-direction:column;gap:16px;padding-top:14px}
 .card-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px}
 .card-h h3{font-size:18px;font-weight:750;margin:0;line-height:1.35;letter-spacing:-.02em}
 .card-h .n{font-family:var(--f-mono);font-size:12px;color:var(--muted);white-space:nowrap}
+/* 대본 카드 머리 — 긴 제목이 날짜 · 회차 · 컨펌 상태 · 🔖 옆에서 1~2글자씩 세로로 찌그러지지 않게: 머리는 줄바꿈, 제목은 한 줄 이상 폭을 먼저 받고, 정보는 글자 단위로 줄바꿈 (2026-12-25) */
+.sc-card .card-h{flex-wrap:wrap;align-items:flex-start}.sc-card .card-h h3{flex:1 1 16em;min-width:0;overflow-wrap:anywhere;word-break:keep-all}
+.sc-card .card-h .n{flex:1 1 auto;min-width:0;white-space:normal;overflow-wrap:anywhere;display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 6px}.sc-card .card-h .n .mk{min-width:44px;min-height:44px}
+.sc-card .acts .btn,.sc-card .acts .mk{min-height:44px}
+@media (max-width:560px){.sc-card .card-h h3{flex-basis:100%}}
 h4{font-size:14px;font-weight:700;margin:14px 0 4px}
 .lead{font-size:13px;color:var(--muted);margin:0 0 6px;line-height:1.55}
 p{margin:0}a{color:inherit}
@@ -3153,7 +3158,7 @@ function viewScript(){
   else if(!post && !nPre) h += "<p class=\"empty\">컨펌 전 대본이 없어요 — 모두 컨펌했어요. 「✅ 컨펌 후」 탭에서 보세요.</p>";
   sc.items.forEach(function(x, i){
     if(isGone("script", sid(x)) || isDone(x) !== post) return;
-    h += "<section class=\"card" + (SC_HOLD && SC_HOLD.key === sid(x) && Date.now() < SC_HOLD.until - 1400 ? " scjump" : "") + "\" data-sk=\"" + esc(sid(x)) + "\"><div class=\"card-h\"><h3>" + txt(x.title) + "</h3><span class=\"n\">" + esc(recNo(x.rec || "")) + " · " + esc(conf[sid(x)] ? "컨펌함" : x.status || "") + " " + impBtn("script", x.title, x.title, recNo(x.rec || "")) + "</span></div>" +
+    h += "<section class=\"card sc-card" + (SC_HOLD && SC_HOLD.key === sid(x) && Date.now() < SC_HOLD.until - 1400 ? " scjump" : "") + "\" data-sk=\"" + esc(sid(x)) + "\"><div class=\"card-h\"><h3>" + txt(x.title) + "</h3><span class=\"n\">" + esc(recNo(x.rec || "")) + " · " + esc(conf[sid(x)] ? "컨펌함" : x.status || "") + " " + impBtn("script", x.title, x.title, recNo(x.rec || "")) + "</span></div>" +
       (x.concept ? "<p class=\"lead\" style=\"margin:0 0 4px\"><span class=\"tag i\">🧭 " + esc(x.concept) + "</span></p>" : "") +   /* 월요일 초안은 어느 촬영 콘셉트로 썼는지 */
       (x.meta ? "<p class=\"lead\">" + md(x.meta) + "</p>" : "") +
       (window.SCRIPT_WHY ? SCRIPT_WHY.html(x.why, cur + "|" + sid(x)) : "") +   /* 🔎 이 대본이 나온 길 — 키워드 · 참고 콘텐츠 · 고른 이유 · 가져온 점 (script-why.js · 관제 앱과 같은 부품) */
