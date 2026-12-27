@@ -140,8 +140,8 @@ li.px-new { list-style: none; margin-left: -1.3em; }
 <body>
 <span id="rtdot" aria-hidden="true"></span>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script>window.BRAINY_VERSION = "b69a1b5520"; window.BRAINY_APP = {key: "content", name: "콘텐츠 기획", icon: "ct-icon-192.png", sub: "키워드와 트렌드로 주제를 고르고 대본 초안까지", colls: ["ct.data", "ct.set", "cmd", "bchat", "px.edit"], only: {"px.edit": {app: "content"}}};</script>
-<script src="shim.js?v=b69a1b5520"></script>
+<script>window.BRAINY_VERSION = "b03f9ff2c9"; window.BRAINY_APP = {key: "content", name: "콘텐츠 기획", icon: "ct-icon-192.png", sub: "키워드와 트렌드로 주제를 고르고 대본 초안까지", colls: ["ct.data", "ct.set", "cmd", "bchat", "px.edit"], only: {"px.edit": {app: "content"}}};</script>
+<script src="shim.js?v=b03f9ff2c9"></script>
 <script>/* AI 선택: 전체 기본값과 앱별 선택을 같은 서버 문서로 공유한다. */
 (function () {
   "use strict";
@@ -1408,6 +1408,10 @@ details.help{margin:2px 0 6px}details.help>summary{font-size:13px;font-weight:60
 #setm .setm-c{overflow:auto;padding:18px 22px 40px}#setm .setm-c h2{margin:0 0 4px;font-size:20px}
 html.setm-open,html.setm-open body{overflow:hidden}
 /* 🎯 이 대본에 맞는 템플릿 (content-tplrec.js) */
+.sc-tools{display:flex;flex-direction:column;gap:6px;margin:0 0 10px}.sc-tools>.sc-fold{margin:0}
+.sc-fold>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:700;list-style:none}.sc-fold>summary::-webkit-details-marker{display:none}
+.sc-fs{flex:none;font-size:13px;font-weight:600;color:var(--accent);padding:4px 10px;border-radius:999px;border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line))}.sc-fold:not([open]) .sc-fc,.sc-fold[open]>summary .sc-fo{display:none}
+.sc-tools>.tr-box{margin-top:0;padding-top:0;padding-bottom:4px}.sc-tools>.tr-box[open]{padding-bottom:12px}
 .tr-box{margin-top:10px;border:1px solid var(--line);border-radius:14px;padding:4px 14px 12px;background:var(--surface)}.tr-box>summary{padding:10px 0;font-weight:700}
 .tr-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
 .tr-card{display:flex;flex-direction:column;gap:4px;text-align:left;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font:inherit;color:var(--ink);min-width:0}.tr-card:hover{border-color:var(--accent)}
@@ -2687,7 +2691,8 @@ function send(kind, text, params){
   toast("맥에 보냈어요 — " + (KIND[kind] || kind) + " · 진행은 화면 맨 위 줄에 떠요");   // 화면을 맨 위로 끌어올리지 않는다 (2026-11-18 동욱 "버튼 누르면 위로 올라가는 잘못된 것")
 }
 /* 단어 상자·접는 칸을 펴고 접은 것을 기억 — 다시 그려도 그대로 */
-document.addEventListener("toggle", function(e){ var d = e.target; if(!d.dataset || !d.dataset.wbox) return; if(d.dataset.wbox === "_pull"){ ui.pullOpen = d.open; return } ui.wOpen = Object.assign({}, ui.wOpen); ui.wOpen[d.dataset.wbox] = d.open }, true);
+document.addEventListener("toggle", function(e){ var d = e.target; if(d.dataset && d.dataset.scopen){ ui.scOpen = Object.assign({}, ui.scOpen); ui.scOpen[d.dataset.scopen] = d.open; return }   // 대본 카드 첨삭 · 템플릿 줄 열림 지키기
+  if(!d.dataset || !d.dataset.wbox) return; if(d.dataset.wbox === "_pull"){ ui.pullOpen = d.open; return } ui.wOpen = Object.assign({}, ui.wOpen); ui.wOpen[d.dataset.wbox] = d.open }, true);
 /* 다음 단계 막대 — 자동 추천·결과가 나온 자리 끝에서 바로 다음 일로 (2026-11-18 동욱 "자동 추천 받은 것을 다시 다음 단계로 돌리는 버튼이 없으니 버튼을 눌러서 다음 단계로")
    btns = [[label, 속성 문자열(data-act=… 또는 data-go=…), 비활성?]] — 모든 단계가 같은 모양 */
 function nextBar(title, btns){
@@ -3813,6 +3818,16 @@ function scNavHtml(list, i, t){
     list.map(function(y, n){ var rn = recNo(y.x.rec || ""); return "<option value=\"" + esc(y.id) + "\"" + (n === i ? " selected" : "") + ">" + esc((rn ? rn + " · " : "") + (y.x.title || "(제목 없음)")) + "</option>" }).join("") + "</optgroup></select></label>" +
     "<button type=\"button\" class=\"btn sc-step\" data-act=\"scnav\" data-v=\"next\" aria-label=\"다음 대본\"" + (i >= list.length - 1 ? " aria-disabled=\"true\"" : "") + ">›</button></div>";
 }
+/* 대본 카드 맨 위 도구 두 줄 — 첨삭(✍️) · 템플릿 지정(🎯). 줄마다 펼치기 ▾ / 접기 ▴ 를 글자로 보여 주고, 카드·줄별 열림 상태는 ui.scOpen 에 지켜 다시 그려도 그대로 (쓰던 첨삭 글이 있으면 처음부터 열림) */
+function scOpenKey(x, w){ return cur + "|" + scKey(x) + "|" + w }
+function scOpenOn(x, w, dflt){ var m = ui.scOpen || {}, k = scOpenKey(x, w); return m[k] != null ? !!m[k] : !!dflt }
+function scFoldSum(label){ return "<summary><span class=\"sc-fl\">" + label + "</span><span class=\"sc-fs\"><span class=\"sc-fo\">펼치기 ▾</span><span class=\"sc-fc\">접기 ▴</span></span></summary>" }
+function scToolsHtml(x){
+  var ed = "<details class=\"prbar sc-fold\" data-scopen=\"" + esc(scOpenKey(x, "e")) + "\"" + (scOpenOn(x, "e", prDraft("script:" + x.rec)) ? " open" : "") + ">" + scFoldSum("✍️ 이 대본 고치기 · 첨삭") +
+    promptBoxHtml("script:" + x.rec, "무엇을 고칠까요?", "예: 도입 3초를 시청자에게 던지는 질문으로 바꾸고, 두 번째 소주제를 실제 사례로 바꿔 줘", "scriptedit") + "</details>";
+  var tp = typeof tplRecHtml === "function" ? tplRecHtml(x) : "";
+  return "<div class=\"sc-tools\">" + ed + tp + "</div>";
+}
 function viewScript(){
   var b = B(), sc = part("script"); if(!b) return "<p class=\"empty\">브랜드를 먼저 고르세요.</p>";
   var h = "", fold = baseBarHtml(true);   /* 기준 키워드 · 영상 주제는 접어 아래로 — 첫 화면에 컨펌 탭 · 대본 고르기가 먼저 (2026-12-25) */
@@ -3847,6 +3862,7 @@ function viewScript(){
     var top = "<div class=\"sc-do\" role=\"group\" aria-label=\"이 대본 처리\">" + (t === "arch" ? "<button class=\"btn sm primary\" data-act=\"scunarch\"" + dk + ">↩ 보관에서 꺼내기</button>"
       : (conf[k] ? "<button class=\"btn sm\" data-act=\"unconfirm\"" + dk + ">컨펌 취소</button>" : okBtn("✅ 컨펌")) + "<button class=\"btn sm\" data-act=\"scarch\"" + dk + " title=\"목록에서 빼 두기 — 「📦 보관」 탭에서 다시 보고 꺼낼 수 있어요\">📦 보관</button>") + delBtn("script", k, x.title, "btn sm") + "</div>";
     h += "<section class=\"card sc-card" + (SC_HOLD && SC_HOLD.key === sid(x) && Date.now() < SC_HOLD.until - 1400 ? " scjump" : "") + "\"" + (conf[k] ? " data-conf=\"1\"" : "") + " data-sk=\"" + esc(sid(x)) + "\">" + top + "<div class=\"card-h\"><h3>" + txt(x.title) + "</h3><span class=\"n\">" + esc(recNo(x.rec || "")) + " · " + esc(conf[sid(x)] ? "컨펌함" : x.status || "") + " " + impBtn("script", x.title, x.title, recNo(x.rec || "")) + "</span></div>" +
+      scToolsHtml(x) +   /* ✍️ 첨삭 · 🎯 템플릿 지정 — 제목 바로 밑 두 줄, 기본 접힘 (2026-12-27 동욱 「스크롤 쭉 내려서 수정해야되잖아」) */
       (x.concept ? "<p class=\"lead\" style=\"margin:0 0 4px\"><span class=\"tag i\">🧭 " + esc(x.concept) + "</span></p>" : "") +   /* 월요일 초안은 어느 촬영 콘셉트로 썼는지 */
       (x.meta ? "<p class=\"lead\">" + md(x.meta) + "</p>" : "") +
       (window.SCRIPT_WHY ? SCRIPT_WHY.html(x.why, cur + "|" + sid(x)) : "") +   /* 🔎 이 대본이 나온 길 — 키워드 · 참고 콘텐츠 · 고른 이유 · 가져온 점 (script-why.js · 관제 앱과 같은 부품) */
@@ -3855,8 +3871,6 @@ function viewScript(){
       (x.shoot ? "<details><summary>촬영 요약</summary><div style=\"margin-top:6px\">" + scriptFmt(x.shoot) + "</div></details>" : "") +
       (x.script ? "<details open><summary>대본 뼈대</summary><div id=\"sc-" + i + "\" style=\"margin-top:6px\">" + scriptFmt(x.script) + "</div></details>" : "") +
       sourceHtml(x.rec) +
-      tplRecHtml(x) +   // 🎯 이 대본에 맞는 템플릿 (content-tplrec.js)
-      "<details class=\"prbar\"" + (prDraft("script:" + x.rec) ? " open" : "") + "><summary>✍️ 이 대본 고치기 · 첨삭</summary>" + promptBoxHtml("script:" + x.rec, "무엇을 고칠까요?", "예: 도입 3초를 시청자에게 던지는 질문으로 바꾸고, 두 번째 소주제를 실제 사례로 바꿔 줘", "scriptedit") + "</details>" +
       (x.todo ? "<details><summary>아직 정해야 할 것</summary><div style=\"margin-top:6px\">" + scriptFmt(x.todo) + "</div></details>" : "") +
       "<div class=\"acts\">" + (conf[sid(x)] ? "<span class=\"tag ok\">✅ 컨펌 " + esc(String(conf[sid(x)].at || "").slice(5, 10).replace("-", "/")) + (unlinked ? " — 촬영실 채널 연결 없음" : " — 촬영실에 떠요") + "</span>" : t !== "arch" ? okBtn(unlinked ? "✅ 컨펌" : "✅ 컨펌 — 촬영실로") : "") +
       (x.script ? "<button class=\"btn sm\" data-copy=\"sc-" + i + "\">대본 복사</button>" : "") +
@@ -5544,7 +5558,8 @@ function tplRecHtml(x){
       (!(o.frames || []).length && o.script && o.script.flow ? "<small class=\"tr-flow\">" + esc(o.script.flow + (o.script.tone ? " · " + o.script.tone : "")) + "</small>" : "") + "<small>" + esc((p.why || []).join(" · ")) + "</small>" +
       tplOriginHtml(o) +
       "<span class=\"tr-acts\">" + tplBtn("tr-open", w.detail || "", on) + (ready ? tplBtn("tr-apply", a.open || "", on, "primary") : "") + "</span></div>" }).join("") : "";
-  return "<details class=\"tr-box\" open><summary>" + esc(w.planTitle || "") + "</summary>" + (ready ? tplAppliedHtml(key, x.title) : "") +
+  var scK = typeof scOpenKey === "function" ? scOpenKey(x, "t") : "", isOpen = typeof scOpenOn === "function" ? scOpenOn(x, "t", false) : false;   // 접힌 기본값 · 카드별 열림은 content-plan.js ui.scOpen
+  return "<details class=\"tr-box sc-fold\" data-scopen=\"" + esc(scK) + "\"" + (isOpen ? " open" : "") + ">" + (typeof scFoldSum === "function" ? scFoldSum("🎯 템플릿 지정") : "<summary>🎯 템플릿 지정</summary>") + (ready ? tplAppliedHtml(key, x.title) : "") +
     (has ? "<p class=\"lead\">" + esc(w.planHelp || "") + "</p><div class=\"tr-row\">" + cards + "</div>" : "<p class=\"lead\">" + esc(a.noRec || "") + "</p>") +
     tplPartsHtml(key, x.title, has ? (r.parts || []) : []) + tplCombosHtml(key, x.title, has ? (r.combos || []) : []) + "<p class=\"lead tr-note\">" + esc(w.planTake || "") + "</p></details>";
 }
