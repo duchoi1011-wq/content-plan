@@ -501,8 +501,8 @@ textarea.tbp-f { resize: vertical; line-height: 1.5; }
 <body>
 <span id="rtdot" aria-hidden="true"></span>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script>window.BRAINY_VERSION = "2784ff63bf"; window.BRAINY_APP = {key: "content", name: "콘텐츠 기획", icon: "ct-icon-192.png", sub: "키워드와 트렌드로 주제를 고르고 대본 초안까지", colls: ["ct.data", "ct.set", "cmd", "bchat", "px.edit", "tb.page", "tb.req", "tb.edit"], only: {"tb.page": {app: "pk", host: "content"}, "tb.req": {app: "pk", host: "content"}, "tb.edit": {app: "pk", host: "content"}, "px.edit": {app: "content"}}};</script>
-<script src="shim.js?v=2784ff63bf"></script>
+<script>window.BRAINY_VERSION = "67b7c9efb8"; window.BRAINY_APP = {key: "content", name: "콘텐츠 기획", icon: "ct-icon-192.png", sub: "키워드와 트렌드로 주제를 고르고 대본 초안까지", colls: ["ct.data", "ct.set", "cmd", "bchat", "px.edit", "tb.page", "tb.req", "tb.edit"], only: {"tb.page": {app: "pk", host: "content"}, "tb.req": {app: "pk", host: "content"}, "tb.edit": {app: "pk", host: "content"}, "px.edit": {app: "content"}}};</script>
+<script src="shim.js?v=67b7c9efb8"></script>
 <script>/* AI 선택: 전체 기본값과 앱별 선택을 같은 서버 문서로 공유한다. */
 (function () {
   "use strict";
@@ -1641,6 +1641,30 @@ button{font:inherit}
 .pill{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;line-height:1.4;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
 @media (pointer:coarse){.chip,.seg button{min-height:44px}}
 
+/* 앱 안 YouTube 작은 창 도구(video-float.js) — 재생기 도구 줄 안의 ▶/Ⅱ · ▣/YT ↗, 영상 칸 아래 진행 막대. 편집 믹서 app.css 에 같은 규칙 사본 */
+:is(#wpvp,#psplay,#wt-dock,#tpk-dock) :is(.vf-out,.vf-toggle){
+ display:inline-flex;box-sizing:border-box;align-items:center;justify-content:center;flex:none;
+ min-width:44px;height:44px;padding:0 5px;border:0;border-radius:50%;background:transparent;
+ font:700 16px/1 system-ui;color:inherit;cursor:pointer;text-decoration:none;white-space:nowrap
+}
+/* 숨김은 앱마다 단추 규칙(.wpvp-tools button · .pp-mb 등)보다 늘 이긴다 */
+:is(#wpvp,#psplay,#wt-dock,#tpk-dock) :is(.vf-out,.vf-toggle)[hidden]{display:none!important}
+:is(#wpvp,#psplay,#wt-dock,#tpk-dock) a.vf-out{font-size:12px;letter-spacing:-.35px}
+:is(#wpvp,#psplay,#wt-dock,#tpk-dock) button.vf-out{font-size:0}
+:is(#wpvp,#psplay,#wt-dock,#tpk-dock) button.vf-out::before{
+ content:"";width:21px;height:15px;border:2px solid currentColor;border-radius:4px;
+ background:linear-gradient(currentColor,currentColor) right 2px bottom 2px/10px 7px no-repeat
+}
+:is(#wpvp,#psplay,#wt-dock,#tpk-dock) button.vf-out[aria-pressed="true"]{background:#fff3}
+:is(#wpvp,#psplay,#wt-dock,#tpk-dock) :is(.vf-out,.vf-toggle):is(:hover,:focus-visible){background:#8884;outline:2px solid currentColor;outline-offset:-3px}
+/* 작은 창의 진행 막대는 영상 아래 3px에 따로 둔다. */
+:is(#wpvp[data-mode="mini"],#psplay.mini,#wt-dock[data-mode="mini"],#tpk-dock[data-mode="mini"]) iframe:has(~ .vf-prog){height:calc(100% - 3px)}
+:is(#wpvp,#psplay,#wt-dock,#tpk-dock) .vf-prog{display:none;position:absolute;left:0;right:0;bottom:0;height:3px;background:#fff4;pointer-events:none;z-index:1}
+:is(#wpvp[data-mode="mini"],#psplay.mini,#wt-dock[data-mode="mini"],#tpk-dock[data-mode="mini"]) .vf-prog{display:block}
+:is(#wpvp,#psplay,#wt-dock,#tpk-dock) .vf-prog i{display:block;height:100%;background:#f03;transform-origin:left;transform:scaleX(0)}
+/* 화면 속 화면으로 나가 있는 동안 영상 칸 가운데 */
+:is(#wpvp,#psplay,#wt-dock,#tpk-dock) .vf-back{position:absolute;inset:0;z-index:2;margin:auto;height:44px;width:150px;max-width:90%;border:0;border-radius:24px;color:#fff;background:#34373b;font:600 14px/1 system-ui;cursor:pointer}
+
 dialog.word-help { width:min(560px,calc(100vw - 24px)); max-height:90dvh; box-sizing:border-box; padding:20px; border:1px solid var(--g-line,#ddd); border-radius:18px; background:var(--g-card,#fff); color:var(--g-fg,#222); text-align:left; overflow:auto; overscroll-behavior:contain; font-size:16px; line-height:1.55; }
 .word-help::backdrop { background:#101f2a80; }
 .word-help header,.word-help footer,.word-help .wh-options { position:static; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding:0; background:transparent; }
@@ -2099,13 +2123,17 @@ input[type=range]{width:100%;height:30px;accent-color:var(--ink);margin:8px 0 0}
 /* 재생기 — data-mode: in(그 자리 위 · 문서 좌표) · big(크게) · full(전체 화면) · mini(작은 창 · 끌어 옮기기) */
 .wt-dock{position:fixed;z-index:40;background:var(--surface);box-shadow:0 -6px 24px rgba(0,0,0,.18);border-radius:16px;padding:8px 10px;box-sizing:border-box}
 .wt-dh{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:14px}.wt-dh b{flex:1 1 140px;min-width:0;overflow-wrap:anywhere}.wt-dh .btn{min-height:44px}
-.wt-df{margin-top:6px;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden}.wt-df iframe{width:100%;height:100%;border:0;display:block}
+.wt-df{position:relative;margin-top:6px;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden}.wt-df iframe{width:100%;height:100%;border:0;display:block}
 .wt-dc{margin-top:6px;max-height:156px;overflow-y:auto}.wt-dc .wt-ms{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-top:0}.wt-dc .wt-m{flex:none;max-width:78vw}.wt-dc .wt-none{margin-top:4px}
 .wt-dock[data-mode=in]{position:absolute;z-index:4;padding:0;border-radius:12px;box-shadow:none;background:#000}.wt-dock[data-mode=in] .wt-dh,.wt-dock[data-mode=in] .wt-dc{display:none}.wt-dock[data-mode=in] .wt-df{margin:0;height:100%;aspect-ratio:auto;border-radius:12px}
 .wt-dock[data-mode=big]{left:0;right:0;bottom:0;border-radius:16px 16px 0 0;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}.wt-dock[data-mode=big] .wt-df{max-height:46vh;margin-inline:auto}
 @media (min-width:900px){.wt-dock[data-mode=big]{left:auto;right:16px;bottom:16px;width:min(720px,calc(100vw - 48px));border-radius:16px}.wt-dock[data-mode=big] .wt-df{max-height:none}}
 .wt-dock[data-mode=full]{inset:0;z-index:60;border-radius:0;display:flex;flex-direction:column;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));background:#111;color:#fff}.wt-dock[data-mode=full] .wt-dh a{color:#9cc3ff}.wt-dock[data-mode=full] .wt-df{flex:1;aspect-ratio:auto;min-height:0;border-radius:6px}.wt-dock[data-mode=full] .wt-dc{flex:none}.wt-dock[data-mode=full] .wt-none{color:#bbb}
-.wt-dock[data-mode=mini]{width:min(300px,62vw);padding:4px 6px 6px;z-index:42}.wt-dock[data-mode=mini] .wt-dh{flex-wrap:nowrap;gap:4px}.wt-dock[data-mode=mini] .wt-df{margin-top:4px}
+.wt-dock[data-mode=mini]{width:min(300px,max(252px,62vw));padding:2px 4px 4px;z-index:42;background:#15171c;color:white;border-radius:18px}
+.wt-dock[data-mode=mini] .wt-dh .btn,.wt-dock[data-mode=mini] .wt-grip{min-width:44px;padding:0;border:none;background:transparent;color:white}
+.wt-dock[data-mode=mini] .wt-grip span{flex:none;width:44px;text-align:center}
+.wt-dock[data-mode=big]{max-height:92dvh;overflow:auto}
+.wt-dock[data-mode=mini] .wt-dh{flex-wrap:nowrap;gap:4px}.wt-dock[data-mode=mini] .wt-df{margin-top:4px}
 .wt-grip{flex:1;min-width:0;min-height:44px;display:flex;align-items:center;gap:6px;border:0;background:none;padding:0 4px;font:inherit;font-size:13px;font-weight:700;color:var(--ink);text-align:left;cursor:grab;touch-action:none;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.wt-grip span{color:var(--muted)}
 .wt-dock.drag{cursor:grabbing;opacity:.92}.wt-dock.drag iframe{pointer-events:none}
 html.wt-open main{padding-bottom:calc(var(--wtd,0px) + 12px)}
@@ -7242,6 +7270,292 @@ function helpAct(name, el){
   return true;
 }
 
+/* 앱 안 YouTube 작은 창 도우미 (2026-12-28 동욱 「앱들에서 안에서 자연스럽게 영상을 보게 해줘 … 유튜브 프리미엄처럼」)
+   Brainy 홈 · 운동 자세 · 콘텐츠 기획이 함께 쓰고, 편집 믹서는 같은 코드의 사본(app/js/video-float.js · 끝에 export 한 줄만 다름)을 쓴다.
+   - 영상 하나(지금 재생기 iframe)에만 연결한다. 앱 안에서는 iframe 을 옮기지 않아 시점이 그대로다.
+   - 작은 창: ▶/Ⅱ(재생 · 정지) · 아래 얇은 진행 막대 · 앱 밖 단추 하나.
+   - 앱 밖은 사람이 직접 눌렀을 때만. 지원(데스크톱 크롬 · 엣지) = ▣ Document Picture-in-Picture 창에 같은 영상 같은 시점, 앱 쪽은 멈춤.
+     그 창은 주소가 없는 빈 문서(about:blank)라 YouTube가 오류 153(주소 없음)으로 막는다 → 같은 출처의 빈 정적 페이지 video-host.html
+     (스크립트 없음)을 먼저 열고 그 안에 YouTube iframe 을 넣는다. 그 iframe 의 답은 말을 보낸 이 앱 창으로 온다(그래서 여기서 듣는다).
+     창이 안 열리거나 · 받침 페이지가 안 뜨거나 · 그 창 영상이 오류면 앱 재생기를 되살리고 YT ↗ 로 바꾼다.
+     미지원(아이폰 · 사파리 · 맥 앱 창) 또는 막힌 영상 = 「YT ↗」 YouTube에서 같은 시점부터, 앱 쪽은 멈춤(소리 겹침 없음).
+   - 유튜브 스크립트를 앱 문서에 불러오지 않는다. iframe 과 postMessage 만 — 받을 때는 출처와 보낸 창을 함께 확인한다.
+     시점 알림이 아직 없으면 처음 장면 시점으로 연다. 권한 · 유튜브 제한을 돌아가지 않는다. */
+var VideoFloat = (() => {
+  const HOSTS = ["https://www.youtube.com", "https://www.youtube-nocookie.com"];
+  const BLOCKED = [2, 5, 100, 101, 150, 153];   // 앱 안에서 못 트는 영상(퍼가기 막힘 · 없음 등) — YouTube에서 보기로
+  const ALLOW = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+  let main = null, pop = null, pending = null, refused = false, hostRel = "video-host.html";
+  const seen = new WeakSet();
+  const supported = () => !refused && !!globalThis.documentPictureInPicture?.requestWindow;
+  const playing = s => s.state === 1 || s.state === 3;
+  function label(b, name) {
+    b.title = name;
+    b.setAttribute("aria-label", name);
+  }
+  function watchUrl(s) {
+    const sec = Math.floor(s.time);
+    return "https://www.youtube.com/watch?v=" + s.id + (sec > 0 ? "&t=" + sec + "s" : "");
+  }
+  /* iframe 하나와 말 주고받기 — 보낼 때는 그 출처로만, 받을 때는 그 출처 + 그 iframe 창에서 온 것만 */
+  function channel(frame, url, win, update) {
+    const s = { frame, url, id: url.pathname.slice(7), time: Number(url.searchParams.get("start")) || 0, state: -1, dur: 0, heard: false, links: new Set() };
+    function send(data) {
+      try { frame.contentWindow?.postMessage(JSON.stringify({ ...data, id: 1, channel: "widget" }), url.origin); } catch { /* 닫히는 중 */ }
+    }
+    s.command = (func, ...args) => send({ event: "command", func, args });
+    let timer = 0, tries = 0;
+    function knock() {   // 재생기가 늦게 준비돼도 듣기 시작하도록 0.25초마다(최대 10초) — 답이 오면 멈춤
+      clearInterval(timer); tries = 0;
+      send({ event: "listening" });
+      timer = setInterval(() => { if (s.heard || ++tries > 40) clearInterval(timer); else send({ event: "listening" }); }, 250);
+    }
+    function receive(e) {
+      if (e.origin !== url.origin || !frame.contentWindow || e.source !== frame.contentWindow) return;
+      let msg;
+      try { msg = typeof e.data === "string" ? JSON.parse(e.data) : null; } catch { return; }
+      if (!msg || typeof msg !== "object") return;
+      if (!s.heard) {
+        s.heard = true; clearInterval(timer);
+        s.command("addEventListener", "onStateChange");
+        s.command("addEventListener", "onError");
+      }
+      if (msg.event === "onError") {
+        s.err = Number(msg.info) || -1;
+        if (BLOCKED.includes(s.err)) s.error = s.err;
+      } else if (msg.event === "onStateChange") {
+        if (Number.isInteger(msg.info)) s.state = msg.info;
+      } else if (["initialDelivery", "infoDelivery"].includes(msg.event) && msg.info && typeof msg.info === "object") {
+        const { currentTime, playerState, duration } = msg.info;
+        if (Number.isInteger(playerState)) s.state = playerState;
+        if (Number.isFinite(duration) && duration > 0) s.dur = duration;
+        if (Number.isFinite(currentTime) && currentTime >= 0 && [0, 1, 2, 3].includes(s.state)) {
+          s.time = currentTime;
+          s.ready = true;
+        }
+      } else if (msg.event !== "onReady") return;
+      update(s);
+    }
+    win.addEventListener("message", receive);
+    frame.addEventListener("load", knock);
+    s.stop = () => {
+      clearInterval(timer);
+      win.removeEventListener("message", receive);
+      frame.removeEventListener("load", knock);
+    };
+    return s;
+  }
+  function refresh(s) {
+    if (main !== s) return;
+    if (pop && playing(s)) s.command("pauseVideo");   // 다른 창에서 도는 동안 앱 쪽 소리 겹침 없게
+    const b = s.toggle;
+    if (b) {
+      b.hidden = !s.heard || !!s.error || !!pop;
+      const on = playing(s);
+      if (s.on !== on) {
+        s.on = on;
+        b.textContent = on ? "Ⅱ" : "▶";
+        label(b, on ? "영상 일시정지" : "영상 재생");
+      }
+    }
+    const o = s.out;
+    if (o?.isConnected && o.tagName === "BUTTON") {
+      if (s.error) o.replaceWith(outButton(s));   // 막힌 영상 — 다른 창도 못 트니 YouTube에서 보기로
+      else {
+        o.setAttribute("aria-pressed", String(!!pop));
+        label(o, pop ? "화면 속 화면 닫고 여기서 이어 보기" : "화면 속 화면 — 다른 앱 위에 같은 시점부터 띄우기");
+      }
+    }
+    if (s.ready) {
+      const href = watchUrl(s);
+      for (const a of s.links) {   // 한 번 화면에 붙었다가 빠진 링크는 버림(아직 안 붙은 새 링크는 미리 맞춰 둠)
+        if (a.isConnected) seen.add(a);
+        else if (seen.has(a)) { s.links.delete(a); continue; }
+        if (a.href !== href) a.href = href;
+      }
+    }
+    const box = s.frame.parentElement;
+    if (box && s.dur > 0) {
+      if (!s.prog || s.prog.parentElement !== box) {
+        s.prog = document.createElement("div");
+        s.prog.className = "vf-prog";
+        s.prog.setAttribute("aria-hidden", "true");
+        s.bar = document.createElement("i");
+        s.prog.append(s.bar);
+        box.append(s.prog);
+      }
+      s.bar.style.transform = "scaleX(" + Math.min(1, Math.max(0, s.time / s.dur)).toFixed(4) + ")";
+    }
+  }
+  function clear() {
+    if (pop) finish(false);
+    main?.stop();
+    main = pending = null;
+  }
+  /* 새 iframe 을 넣기 전에 부른다 — 신뢰하는 YouTube embed 주소만 연결(그 밖은 그대로 두고 연결 안 함) */
+  function connect(frame) {
+    clear();
+    let url;
+    try { url = new URL(frame.src); } catch { return; }
+    if (!HOSTS.includes(url.origin) || !/^\/embed\/[\w-]{11}$/.test(url.pathname)) return;
+    url.searchParams.set("enablejsapi", "1");
+    if (/^https?:/.test(globalThis.location?.origin || "")) url.searchParams.set("origin", location.origin);
+    frame.src = url.href;
+    main = channel(frame, url, globalThis, refresh);
+  }
+  function finish(restore) {
+    const p = pop;
+    if (!p) return;
+    pop = null;
+    clearTimeout(p.timer);
+    p.video?.stop();
+    p.back.remove();
+    p.owner.frame.style.visibility = "";
+    if (!p.win.closed) p.win.close();
+    if (restore && p.owner === main) {
+      const s = main, v = p.video;
+      if (v?.ready && !v.err) {
+        s.time = v.time;
+        s.command("seekTo", s.time, true);
+      }
+      s.command((v?.ready && !v.err ? playing(v) : p.was) ? "playVideo" : "pauseVideo");   // 그 창 시점을 모르면 열기 전 상태대로
+      refresh(s);
+    }
+  }
+  /* 다른 창으로는 안 됨 — 다시 묻지 않고 YT ↗(같은 시점 YouTube)로 */
+  function toLink(s, why) {
+    refused = true;
+    if (main !== s || !s.out?.isConnected) return;
+    s.out.replaceWith(outButton(s));
+    s.out.title = why;
+    s.out.focus?.();
+  }
+  async function outside(s) {
+    if (s !== main || pending) return;
+    if (pop) { finish(true); return; }
+    pending = s;
+    let win;
+    try {
+      const r = s.frame.getBoundingClientRect?.(), tall = r && r.height > r.width;
+      win = await documentPictureInPicture.requestWindow(tall ? { width: 270, height: 480 } : { width: 400, height: 225 });
+      if (main !== s || !s.frame.isConnected) { win.close(); return; }
+      const doc = win.document, host = doc.createElement("iframe"), u = new URL(s.url);
+      u.searchParams.set("start", Math.floor(s.time));
+      u.searchParams.set("autoplay", s.state === 2 || s.state === 0 ? "0" : "1");
+      doc.title = s.frame.title;
+      doc.body.style.cssText = "margin:0;background:black";
+      host.src = new URL(hostRel, location.href).href;
+      host.title = s.frame.title;
+      host.allow = ALLOW;
+      host.style.cssText = "position:fixed;inset:0;width:100vw;height:100vh;border:0";
+      const back = document.createElement("button");
+      back.type = "button";
+      back.className = "vf-back";
+      back.textContent = "여기서 이어 보기";
+      back.addEventListener("click", () => finish(true));
+      const p = { win, back, owner: s, video: null, was: playing(s) };
+      const fail = why => { if (pop === p) { finish(true); toLink(s, why); } };
+      p.timer = setTimeout(() => fail("화면 속 화면 창이 준비되지 않았어요 — YouTube에서 같은 시점부터 이어 보세요"), 8000);
+      host.addEventListener("load", () => {
+        if (pop !== p) return;   // 그사이 닫힘 · 영상이 바뀜
+        let hd = null;
+        try { hd = host.contentDocument; } catch { /* 다른 출처 */ }
+        if (!hd?.body?.hasAttribute("data-vf-host")) { fail("화면 속 화면 받침 페이지를 못 열었어요 — YouTube에서 같은 시점부터 이어 보세요"); return; }
+        const yt = hd.createElement("iframe");
+        yt.src = u.href;
+        yt.title = s.frame.title;
+        yt.allow = ALLOW;
+        yt.allowFullscreen = true;
+        yt.referrerPolicy = "strict-origin-when-cross-origin";
+        p.video = channel(yt, u, globalThis, v => {
+          clearTimeout(p.timer);
+          if (v.err) fail("다른 창에서는 이 영상을 못 틀어요 — YouTube에서 같은 시점부터 이어 보세요");
+        });
+        hd.body.append(yt);
+      });
+      pop = p;
+      win.addEventListener("pagehide", () => { if (pop === p) finish(true); }, { once: true });
+      s.command("pauseVideo");
+      s.frame.style.visibility = "hidden";
+      s.frame.parentElement?.append(back);
+      doc.body.append(host);
+      refresh(s);
+    } catch {
+      if (pop && pop.win === win) finish(true);
+      else if (win && !win.closed) win.close();
+      toLink(s, "이 브라우저에서는 화면 속 화면 창을 열 수 없어요 — YouTube에서 같은 시점부터 이어 보세요");
+    } finally { if (pending === s) pending = null; }
+  }
+  function outButton(s) {
+    const pip = supported() && !s.error;
+    const b = document.createElement(pip ? "button" : "a");
+    b.className = "vf-out";
+    if (pip) {
+      b.type = "button";
+      b.textContent = "▣";
+      b.addEventListener("click", () => outside(s));
+      b.setAttribute("aria-pressed", String(!!pop));
+      label(b, pop ? "화면 속 화면 닫고 여기서 이어 보기" : "화면 속 화면 — 다른 앱 위에 같은 시점부터 띄우기");
+    } else {
+      b.textContent = "YT ↗";
+      b.href = watchUrl(s);
+      b.target = "_blank";
+      b.rel = "noopener noreferrer";
+      b.addEventListener("click", () => s.command("pauseVideo"));   // 앱 쪽은 멈춰 소리가 겹치지 않게
+      s.links.add(b);
+      label(b, s.error ? "앱 안에서 못 트는 영상 — YouTube에서 같은 시점부터 보기"
+        : "이 화면은 화면 속 화면 미지원 — YouTube에서 같은 시점부터 이어 보기(재생 중 홈으로 나가면 기기 · 영상에 따라 YouTube 작은 창)");
+    }
+    s.out = b;
+    return b;
+  }
+  /* 작은 창(mini)이면 [▶/Ⅱ, 앱 밖 단추], 그 밖은 지원할 때만 [▣] — 미지원 크게 보기에는 원래 「YouTube에서 열기」 링크가 있다(follow 로 시점을 따라감) */
+  function controls(mini) {
+    const s = main;
+    if (!s) return [];
+    s.toggle = null;
+    const out = [];
+    if (mini) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "vf-toggle";
+      b.hidden = true;
+      b.addEventListener("click", () => {
+        const want = !playing(s);
+        s.command(want ? "playVideo" : "pauseVideo");
+        if (want) setTimeout(() => { if (main === s && s.toggle === b && !playing(s)) label(b, "재생이 안 되면 영상 화면을 한 번 직접 눌러 주세요"); }, 1500);
+      });
+      s.toggle = b; s.on = null;
+      out.push(b);
+    }
+    if (mini || (supported() && !s.error)) out.push(outButton(s));
+    refresh(s);
+    return out;
+  }
+  /* 재생기 도구 줄에 넣기 — before(그 앞에) 줄의 옛 단추는 지우고 새로 */
+  function tools(before, mini) {
+    const bar = before?.parentElement;
+    if (!bar) return;
+    for (const old of bar.querySelectorAll(".vf-out,.vf-toggle")) old.remove();
+    for (const b of controls(mini)) before.before(b);
+  }
+  /* 원래 있던 「YouTube에서 열기」 링크도 지금 시점을 따라가게 */
+  function follow(a) {
+    if (!a || !main) return;
+    const s = main;
+    if (!s.links.has(a)) a.addEventListener("click", () => {
+      if (s !== main) return;
+      if (pop) { a.href = watchUrl(pop.video?.ready ? pop.video : s); finish(false); refresh(s); }
+      s.command("pauseVideo");
+    });
+    s.links.add(a);
+    refresh(s);
+  }
+  /* video-host.html 이 이 문서에서 어디에 있나 — 기본은 같은 폴더(콘텐츠 기획 · 편집 믹서), Brainy 홈 · 운동 자세는 "../video-host.html" */
+  function host(rel) { hostRel = rel; }
+  return { connect, tools, controls, follow, clear, supported, host };
+})();
+
 /* ── 🎬 레퍼런스 보기 — 찍기 전에 볼 영상과 자료를 한 화면에서 (2026-12-24 동욱 「내 채널에 최적화된 영상 레퍼런스를 직접 볼수 있는 앱 … 만들기 전에 보면 좋은 영상들을 너가 추천해주고 …
    근본적으로 채널에 필요한 레퍼런스 영상과 자료들을 추천해주고 대본이 정해지면 대본에 맞는 레퍼런스 영상과 자료들을 추천 … 자료는 어려운 자료가 아니라 묶어서 보여줘야」)
    주소: ?b=<브랜드>#watch (채널 기본) · #watch/m (채널 자료 한눈에) · #watch/s/<대본 열쇠> (대본별) · #watch/s/<열쇠>/m (대본 자료 한눈에)
@@ -7754,13 +8068,16 @@ function wtSizeBtns(p, inDetail, mode){
 }
 function watchDock(){
   var d = document.getElementById("wt-dock"), p = ui.wPlay;
-  if(!p){ if(d){ wtExitFs(); d.remove() } var hs = document.documentElement; hs.classList.remove("wt-open"); hs.style.removeProperty("--wtd"); return }
+  if(!p){ if(d){ VideoFloat.clear(); wtExitFs(); d.remove() } var hs = document.documentElement; hs.classList.remove("wt-open"); hs.style.removeProperty("--wtd"); return }
   if(!d){ d = document.createElement("div"); d.id = "wt-dock"; d.className = "wt-dock"; d.setAttribute("role", "region");
     d.innerHTML = "<div class=\"wt-dh\"></div><div class=\"wt-df\"></div><div class=\"wt-dc\"></div>"; document.body.appendChild(d); wtDragInit(d) }
   var src = (p.host || wtHost()) + encodeURIComponent(p.id) + "?start=" + (p.t | 0) + "&autoplay=1&playsinline=1&rel=0";
   var f = d.querySelector(".wt-df");
   if(f.getAttribute("data-src") !== src){ f.setAttribute("data-src", src);
-    f.innerHTML = "<iframe src=\"" + esc(src) + "\" title=\"" + esc(p.name + " 영상") + "\" allow=\"autoplay; encrypted-media; picture-in-picture; fullscreen\" allowfullscreen referrerpolicy=\"strict-origin-when-cross-origin\"></iframe>" }
+    var frame = document.createElement("iframe");
+    frame.src = src; frame.title = p.name + " 영상"; frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    frame.allowFullscreen = true; frame.referrerPolicy = "strict-origin-when-cross-origin";
+    VideoFloat.connect(frame); f.replaceChildren(frame) }
   wtPlace(true);
 }
 function wtAvoid(){   /* Brainy 대화창(#bc)이 열려 있으면 비켜 설 만큼 {right, bottom} — 넓은 화면은 옆으로, 폰(아래에서 올라온 창)은 위로 */
@@ -7785,8 +8102,10 @@ function wtPlace(force){
     d.querySelector(".wt-dh").innerHTML = mode === "in" ? "" : mode === "mini"
       ? "<button class=\"wt-grip\" aria-label=\"작은 창 옮기기 — 끌거나 화살표 키\" title=\"끌어서 옮기기\"><span aria-hidden=\"true\">⠿</span> " + esc(p.name) + "</button>" + wtSizeBtns(p, false, mode)
       : "<b>▶ " + esc(p.name) + "</b> <span class=\"num\">" + esc(WATCH.clock(p.t)) + "부터</span>" + wtOrig(p.id, p.t, "YouTube에서 열기 ↗") + wtSizeBtns(p, false, mode);
+    VideoFloat.tools(d.querySelector(".wt-dh [data-act=watchsize]"), mode === "mini");   /* 작은 창 = ▶/Ⅱ · ▣ 또는 YT ↗ · 그 밖 = 지원할 때 ▣ */
+    VideoFloat.follow(d.querySelector(".wt-dh a:not(.vf-out)"));   /* 「YouTube에서 열기」도 지금 시점으로 */
     d.querySelector(".wt-dc").innerHTML = mode === "in" || mode === "mini" ? "" : ((p.marks || []).length > 1 ? wtMarks(p.id, p.marks, p.name) : "") + wtAcct(p.id, p.t, true) +
-      "<p class=\"wt-none\">칸을 옮겨도 작은 창으로 계속 나와요 · 다른 앱 위에 띄우려면 영상에서 브라우저의 「화면 속 화면」을 고르세요(크롬은 영상을 오른쪽 클릭 두 번). 메뉴가 안 보이면 「YouTube에서 열기」를 쓰세요 — 기기 · 브라우저 · 계정에 따라 달라요</p>";
+      "<p class=\"wt-none\">다른 칸에서도 계속 재생돼요. " + (VideoFloat.supported() ? "▣ 로 다른 앱 위에 같은 시점부터 띄울 수 있어요." : "앱 밖에서는 작은 창의 YT ↗ 로 YouTube에서 같은 시점부터 이어 보세요 — 기기 · 영상에 따라 YouTube가 작은 창을 줘요.") + "</p>";
   }
   var s = d.style, nb = document.querySelector("#view .nbar"), nbh = nb && tab !== "watch" ? nb.offsetHeight + 12 : 0;
   s.left = s.top = s.right = s.bottom = s.width = s.height = "";
@@ -7875,7 +8194,8 @@ function watchAct(name, el){
       return true }
     if(p.size === "full") wtExitFs();
     p.fs = false; p.size = v === "in" || v === "big" || v === "mini" ? v : "in"; render();
-    if(p.size === "in" && slot){ var r = slot.getBoundingClientRect(); if(r.top < 60 || r.bottom > window.innerHeight - 20) slot.scrollIntoView({ block: "center" }); wtPlace(false) }
+    slot = wtSlot(p);   /* render()가 이전 칸을 바꾸므로 새 칸으로 돌아간다 */
+    if(p.size === "in" && slot){ slot.scrollIntoView({ block: "center", behavior: "instant" }); wtPlace(false) }
     return true }
   if(name === "watchclose"){ wtExitFs(); ui.wPlay = null; render(); return true }
   if(name === "watchsrc"){ var b = B(), c = b && WATCH.chans(b)[+d.i], v0 = c && c.videos[0];   /* 📋 자료 한눈에 출처 → 크게 */
