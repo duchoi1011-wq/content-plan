@@ -501,8 +501,8 @@ textarea.tbp-f { resize: vertical; line-height: 1.5; }
 <body>
 <span id="rtdot" aria-hidden="true"></span>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script>window.BRAINY_VERSION = "0daae2dc5e"; window.BRAINY_APP = {key: "content", name: "콘텐츠 기획", icon: "ct-icon-192.png", sub: "키워드와 트렌드로 주제를 고르고 대본 초안까지", colls: ["ct.data", "ct.set", "cmd", "bchat", "px.edit", "tb.page", "tb.req", "tb.edit"], only: {"tb.page": {app: "pk", host: "content"}, "tb.req": {app: "pk", host: "content"}, "tb.edit": {app: "pk", host: "content"}, "px.edit": {app: "content"}}};</script>
-<script src="shim.js?v=0daae2dc5e"></script>
+<script>window.BRAINY_VERSION = "e077b357c2"; window.BRAINY_APP = {key: "content", name: "콘텐츠 기획", icon: "ct-icon-192.png", sub: "키워드와 트렌드로 주제를 고르고 대본 초안까지", colls: ["ct.data", "ct.set", "cmd", "bchat", "px.edit", "tb.page", "tb.req", "tb.edit"], only: {"tb.page": {app: "pk", host: "content"}, "tb.req": {app: "pk", host: "content"}, "tb.edit": {app: "pk", host: "content"}, "px.edit": {app: "content"}}};</script>
+<script src="shim.js?v=e077b357c2"></script>
 <script>/* AI 선택: 전체 기본값과 앱별 선택을 같은 서버 문서로 공유한다. */
 (function () {
   "use strict";
@@ -2101,6 +2101,29 @@ input[type=range]{width:100%;height:30px;accent-color:var(--ink);margin:8px 0 0}
   .nbar.open .nbar-t{flex-wrap:wrap}.nbar.open .nbar-t b{white-space:normal}.nbar.open .nbar-d{display:block}
 }
 .shoot-only{margin-top:12px}
+.subnav:has([data-tab="shoot"]) button[role="tab"],.sh-board button,.sh-board summary,.sh-board a{min-height:44px}
+.sh-board{overflow-wrap:anywhere;word-break:keep-all}
+.sh-board .card{min-width:0}
+.sh-board h3{line-height:1.4}
+.sh-board p{margin:10px 0 0;line-height:1.65;max-width:68ch}
+.sh-board summary,.sh-board a{display:flex;align-items:center;gap:7px;cursor:pointer;font-size:14px;font-weight:650}
+.sh-board summary:before{display:none}
+.sh-board summary::-webkit-details-marker{display:none}
+.sh-columns{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;align-items:start}
+.sh-filters,.sh-actions,.sh-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.sh-filters button{border:1px solid var(--line);border-radius:12px;padding:8px 13px;background:var(--surface);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.sh-filters button[aria-pressed=true]{background:var(--ink);color:var(--surface);font-weight:700}
+.sh-item{border-top:1px solid var(--line);padding:16px 0 10px}
+.sh-item:last-child{padding-bottom:0}
+.sh-meta,.sh-note{color:var(--muted);font-size:14px}
+.sh-item>h4{line-height:1.4;font-size:18px;margin:7px 0 10px}
+.sh-state{font-size:13px;border-radius:6px;color:#75450a;background:#fff2cf;padding:4px 8px;font-weight:700}
+.sh-state.done{color:#096140;background:#ddf7eb}
+.sh-copy h5{font-size:16px;margin:16px 0 8px}
+.sh-copy{line-height:1.7}
+.sh-board button:focus-visible,.sh-board summary:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media(max-width:820px){.sh-columns{grid-template-columns:minmax(0,1fr)}.sh-filters button{padding:7px 10px}.sh-board .card-h{flex-wrap:wrap}.sh-board .btn{white-space:normal}}
+
 /* 🧭 컨셉 여러 개 (content-profile.js conceptHtml) */
 .cx{border-top:1px solid var(--line);padding:12px 0;overflow-wrap:anywhere}.cx:first-of-type{border-top:0}
 .cx.off .concept-v,.cx.off .cx-refs,.cx.off .it-d{opacity:.5}
@@ -2335,6 +2358,62 @@ body:has(.undo-toast) #toast{bottom:calc(var(--nbh,0px) + 96px + env(safe-area-i
 function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
 function lsGet(k, d) { try { var v = JSON.parse(localStorage.getItem(k) || "null"); return v == null ? d : v; } catch (e) { return d; } }
 function lsPut(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+
+/* 대화창 안에서만 이동한다. 이전 글을 읽을 때는 답이 없어도 단추를 보이고, 끝에서만 새 답을 따라간다. */
+window.brainyChatEnd = function (list, button) {
+  if (!button) {
+    const layer = document.createElement("div");
+    layer.style.cssText = "position:relative;height:0;min-height:0;flex:none;z-index:2";
+    button = document.createElement("button");
+    button.type = "button";
+    button.id = list.id + "-down";
+    button.style.cssText = "position:absolute;bottom:6px;left:50%;transform:translateX(-50%);min-height:44px;padding:0 15px;border-radius:24px;white-space:nowrap;cursor:pointer;font-size:14px;font-weight:650;box-shadow:0 3px 14px #0002;background:var(--bc-card,var(--surface,Canvas));color:var(--bc-fg,var(--ink,CanvasText));border:1px solid var(--bc-line,var(--line,#aaa))";
+    layer.append(button);
+    list.after(layer);
+  }
+  button.hidden = true;
+  button.setAttribute("aria-controls",list.id);
+  let unread = false;
+  function update(incoming) {
+    if (incoming) unread = true;
+    if (!list.clientHeight) { button.hidden = true; return; }
+    const end = list.scrollHeight - list.clientHeight - list.scrollTop <= 4;
+    button.hidden = end;
+    if (end) unread = false;
+    const label = unread ? "↓ 새 답" : "↓ 맨 아래로";
+    if (button.textContent !== label) {
+      button.textContent = label;
+      button.setAttribute("aria-label",unread ? "새 답 보기 · 대화 맨 아래로" : "대화 맨 아래로");
+    }
+  }
+  function jump() {
+    list.scrollTop = list.scrollHeight;
+    list._pin = true;
+    unread = false;
+    update();
+  }
+  function follow(force, incoming) {
+    if (force || list._pin !== false) jump();
+    else update(incoming);
+  }
+  list.addEventListener("scroll",()=>{
+    if (!list.clientHeight) return;
+    list._pin = list.scrollHeight-list.clientHeight-list.scrollTop <= 4;
+    update();
+  },{passive:true});
+  button.addEventListener("click",jump);
+  button.addEventListener("mousedown",e=>e.preventDefault());
+  function reset() {
+    unread = false;
+    list._pin = list.scrollHeight-list.clientHeight-list.scrollTop <= 4;
+    update();
+  }
+  function resize() { if (list.clientHeight) follow(false); }
+  if (window.ResizeObserver) new ResizeObserver(resize).observe(list);
+  list.addEventListener("load",resize,true);
+  update();
+  return {jump,follow,update,reset};
+};
 
 /* 저장 전 초안. 설명 요청은 현재 카드만 보내며, 적용과 저장은 별개다. */
 window.WordHelp = (() => {
@@ -2889,7 +2968,7 @@ var ui = { kwKind: "all", kwMore: 60, refRole: "all", refSort: "mix", refBuyer: 
 /* 탭은 넷 — 한 탭 안을 칸(subs)으로 나눈다 (2026-11-17 동욱: "한눈에·브랜드는 한 탭 안에 나누고, 키워드는 따로, 콘텐츠·추천 한 탭, 구축·대본 한 탭").
    tab 변수는 칸 id(sum·brand·kw·ref·rec·build·refpage·script) 그대로 — 위 탭을 누르면 그 탭에서 마지막으로 본 칸이 열린다 */
 var TABS = [
-  { name: "브랜드", subs: [["sum", "한눈에"], ["brand", "브랜드"], ["newbrand", "＋ 새 브랜드"]] },   // 새 브랜드 질문지 (content-newbrand.js)
+  { name: "브랜드", subs: [["sum", "한눈에"], ["brand", "브랜드"], ["shoot", "촬영 컨셉"], ["newbrand", "＋ 새 브랜드"]] },   // 새 브랜드 질문지 (content-newbrand.js)
   { name: "키워드", subs: [["kw", "기준단어별 후보"], ["kwall", "전체 키워드"]] },
   { name: "콘텐츠", subs: [["ref", "콘텐츠"], ["cmt", "💬 댓글"], ["rec", "추천"]] },   // 콘텐츠(영상) · 댓글(공감 순 · 맥락·뜻 · 내 채널 추천, content-likes.js) 를 칸으로 나눔 (2026-11-28 동욱 "콘텐츠 내에서 / 콘텐츠와 댓글 이렇게 칸을 나눠서")
   { name: "대본", subs: [["build", "구축"], ["refpage", "참고 페이지"], ["script", "대본"], ["watch", "🎬 레퍼런스 보기"]] }   // 🎬 찍기 전에 볼 영상 · 자료 (content-watch.js, 2026-12-24)
@@ -2911,6 +2990,7 @@ function fromUrl(){
     else { try{ history.replaceState(null, "", location.pathname + "?b=" + encodeURIComponent(cur) + location.hash) }catch(e){} }   /* 없는 브랜드 주소면 주소를 지금 브랜드로 고쳐 적는다 */
   }
   if(h && h !== tab){ tab = h; save("ct.tab", tab); ch = true }
+  if(tab === "shoot" && ui.shootSel !== shootSelected()) ch = true;
   if(tab === "watch" && typeof watchFromUrl === "function" && watchFromUrl()) ch = true;   /* 🎬 채널 기본 ↔ 대본별 · 자료 보기도 뒤로 · 앞으로 */
   if(!ch && want === (ui.set || null)) return;
   ui.set = want; if(ch) window.scrollTo(0, 0); render();   /* 그 칸에서 보던 자리는 공통 이동(app-nav.js)이 되돌린다 · ⚙ 설정 창은 기록의 state.ctSet 대로 열고 닫음(content-settings.js) */
@@ -2976,7 +3056,7 @@ function pickBrand(id){
   AUTO_B = false; scDrop();
   cur = id; WANT = id; save("ct.brand", cur);
   ui.refView = "";   // 콘텐츠 첫 칸은 브랜드마다 다시 고른다 (레퍼런스가 있으면 레퍼런스 영상, 없으면 공감 댓글)
-  try{ history[moved ? "pushState" : "replaceState"](null, "", location.pathname + "?b=" + encodeURIComponent(cur) + location.hash) }catch(e){}   /* 브랜드 바꾸기도 기록에 남겨 뒤로가 그 브랜드로 (12-19 검수) */
+  try{ history[moved ? "pushState" : "replaceState"](null, "", location.pathname + "?b=" + encodeURIComponent(cur) + (moved && tab === "shoot" ? "#shoot" : location.hash)) }catch(e){}   /* 브랜드 바꾸기도 기록에 남겨 뒤로가 그 브랜드로 (12-19 검수) */
   render();
 }
 /* 브랜드 키트(브랜드.json kit) → 화면 강조색. 색을 바꾸려면 볼트의 그 브랜드 파일을 고친다 */
@@ -4235,7 +4315,7 @@ function scArchSet(b, key, on, label, at){   /* 서버 최신 ct.set 을 읽고 
     renderSoft(); if(on) scDoAlign(); return true;
   }, function(err){ free(); render(); toast(dfErr(err, on ? "보관하지 못했어요" : "꺼내지 못했어요")); return false });
 }
-function scConfirm(b, key, on, label){   /* ✅ 컨펌 · 취소 — 서버 최신 ct.set 의 confirm 한 칸만 → 맥이 설정.json 으로 → 편집 믹서 촬영실이 이것만 보여 줌. 저장된 뒤에만 됐다고 말한다 */
+function scConfirm(b, key, on, label, fromShoot){   /* ✅ 컨펌 · 취소 — 서버 최신 ct.set 의 confirm 한 칸만 → 맥이 설정.json 으로 → 편집 믹서 촬영실이 이것만 보여 줌. 저장된 뒤에만 됐다고 말한다 */
   var free = scLock(b, key); if(!free) return;
   dfPatch(function(d){
     var c = Object.assign({}, d.confirm || {});
@@ -4243,6 +4323,7 @@ function scConfirm(b, key, on, label){   /* ✅ 컨펌 · 취소 — 서버 최�
     d.confirm = c;
   }, b).then(function(){
     free(); if(b !== cur) return; SC_DO_AT = Date.now(); renderSoft();
+    if(fromShoot){ toast(on ? "대본을 컨펌했어요" : "대본 컨펌을 취소했어요"); return }
     toast(on ? "컨펌했어요 — 촬영실에 떠요 · 「✅ 컨펌 후」 탭으로 옮겼어요" : "컨펌을 취소했어요 — 「⏳ 컨펌 전」 탭으로 옮겼어요"); scDoAlign();
   }, function(err){ free(); render(); toast(dfErr(err, on ? "컨펌하지 못했어요" : "컨펌을 취소하지 못했어요")) });
 }
@@ -4382,6 +4463,111 @@ function viewScript(){
 function cmtBtnHtml(){
   var r = (SETS[cur] || {}).cmtReq, d = part("cmts"), busy = !!(r && (!d || Date.parse(d.updatedAt) < Date.parse(r.at) - 5000));
   return "<button class=\"btn\" data-act=\"cmtreq\"" + (busy ? " disabled" : "") + ">" + (busy ? "맥이 댓글 받는 중…" : "레퍼런스 댓글 다시 받기 (좋아요 순 5개)") + "</button>";
+}
+
+/* 촬영 컨셉은 기존 결과만 모은다. 브랜드 설정, 추천 생성, 대본 컨펌은 각 원래 경로가 맡는다. */
+function shootGroups(brand, rounds, scripts){
+  var all = { id: "", name: "전체", scripts: [], recs: [] }, groups = [all];
+  var names = new Map(), ids = new Map(), old = new Map();
+  conceptsOf(brand).forEach(function(c,i){
+    if(!conceptHas(c)) return;
+    var name = conceptName(c,i), id = String(c.id || "index-" + i);
+    var g = { id: id, name: name, info: c, scripts: [], recs: [] };
+    groups.push(g); ids.set(id,g);
+    names.set(name,names.has(name) ? null : g);
+  });
+  function group(x){
+    var title = String(x.concept || "").trim(), bank = String(x.bank || "").trim();
+    if(x.conceptId && ids.has(x.conceptId)) return ids.get(x.conceptId);
+    if(!title && names.has(bank)) title = bank;
+    if(names.get(title)) return names.get(title);
+    if(names.has(title) || /^임시안 · 촬영 콘셉트 미정|^켜진 컨셉 없음/.test(title)) title = "";
+    if(!old.has(title)) old.set(title,{ id: "past:" + title, name: title || "미분류", old: !!title, scripts: [], recs: [] });
+    return old.get(title);
+  }
+  function add(kind,x){
+    var g = group(x), item = { data:x, name:g.name };
+    all[kind].push(item); g[kind].push(item);
+  }
+  scripts.forEach(function(x){
+    if(!isGone("script",scKey(x)) && !isArch(scKey(x))) add("scripts",x);
+  });
+  // 추천 번호는 과거 회차에서 반복된다. 같은 제목까지 일치할 때만 최신 한 건을 보인다.
+  var seen = new Set();
+  rounds.slice().reverse().forEach(function(r){
+    (r.items || []).forEach(function(x){
+      var k = JSON.stringify([x.id,x.title]);
+      if(!isLongRec(x) || isGone("rec",x.id) || seen.has(k)) return;
+      seen.add(k); add("recs",x);
+    });
+  });
+  return groups.concat(Array.from(old.values()));
+}
+function shootFilter(id){
+  var hash = "#shoot" + (id ? "/" + encodeURIComponent(id) : "");
+  if(location.hash !== hash) history.pushState(null,"",hash);
+  render();
+}
+function shootSelected(){
+  try { return decodeURIComponent(location.hash.slice("#shoot/".length)) } catch(e){ return "" }
+}
+function shootScriptRow(item, showName){
+  var x = item.data, k = scKey(x), yes = dfLocked(x), undo = !!dfConf()[k];
+  var attr = ' data-id="' + esc(JSON.stringify([cur,k])) + '" data-key="' + esc(k) + '" data-label="' + esc(x.title) + '"';
+  var why = !SETS_LIVE ? "컨펌 기록을 읽고 있어요" : pastOn() ? "지난 기록에서는 읽기만 가능해요" :
+    !k || dfFind(k).length !== 1 ? "대본을 하나로 구분할 수 없어요" : dfPend(k) && !dfResult(k,dfPend(k)) ? "수정 반영 후 컨펌할 수 있어요" :
+    !yes && !String(x.script || "").trim() ? "본문을 기다리고 있어요" : "";
+  var hint = tplLinked(cur) === false ? "촬영실과 연결되지 않아 컨펌만 저장해요" : "이 대본으로 촬영을 준비해요";
+  var action = why ? '<span class="sh-note">' + why + '</span>' : yes && !undo ? "" :
+    '<button class="btn' + (undo ? '' : ' primary') + '" data-act="' + (undo ? 'unconfirm' : 'confirm') + '"' + attr + ' title="' + (undo ? '컨펌 취소' : hint) + '">' + (undo ? '컨펌 취소' : '대본 컨펌') + '</button>';
+  var body = [["요약",x.summary],["촬영",x.shoot],["대본",x.script],["정할 것",x.todo]].map(function(field){
+    return field[1] ? '<h5>' + field[0] + '</h5>' + scriptFmt(field[1]) : "";
+  }).join("");
+  var mark = '<span class="sh-state' + (yes ? ' done' : '') + '">' + (!SETS_LIVE ? '확인 중' : yes ? '컨펌 완료' : '컨펌 전') + '</span>';
+  var box = JSON.stringify(["shoot",cur,k]);
+  return '<article class="sh-item"><div class="sh-meta">' + mark + (showName ? esc(item.name) : "") +
+    '</div><h4>' + txt(x.title || "제목 미정") + '</h4><div class="sh-actions">' + action +
+    '<button class="btn" data-act="scgo" data-to="script"' + attr + '>대본 칸으로 →</button></div>' +
+    (body ? '<details data-wbox="' + esc(box) + '"' + ((ui.wOpen || {})[box] ? ' open' : '') +
+      '><summary>대본 펼쳐보기</summary><div class="sh-copy">' + body + '</div></details>' : "") + '</article>';
+}
+function shootRecRow(item, showName){
+  var x = item.data;
+  var box = JSON.stringify(["rec",cur,x.id,x.title]);
+  var link = /^https:\/\//i.test(x.officialUrl || "") ? '<a href="' + esc(x.officialUrl) + '" target="_blank" rel="noopener noreferrer">공식 안내 ↗</a>' : "";
+  return '<article class="sh-item"><div class="sh-meta">' + [showName ? item.name : "",x.eventWhen || x.format,x.eventPlace].filter(Boolean).map(esc).join(" · ") +
+    '</div><h4>' + txt(x.title || x.topic || "제목 미정") + '</h4>' +
+    (x.structure ? '<p>' + txt(x.structure) + '</p>' : "") +
+    (x.scene || x.basis || x.next ? '<details data-wbox="' + esc(box) + '"' + ((ui.wOpen || {})[box] ? ' open' : '') + '><summary>첫 장면과 추천 이유</summary>' +
+      [["첫 장면",x.scene],["추천 이유",x.basis],["다음 단계",x.next]].map(function(f){
+        return f[1] ? '<p><b>' + f[0] + '</b> ' + txt(f[1]) + '</p>' : "";
+      }).join("") + '</details>' : "") + link + '</article>';
+}
+function viewShoot(){
+  if(!B()) return '<p class="empty">브랜드를 먼저 골라 주세요.</p>';
+  var groups = shootGroups(B(),(part("rec") || {}).rounds || [],dfAll());
+  ui.shootSel = shootSelected();
+  var current = groups.find(function(g){ return g.id === ui.shootSel }) || groups[0];
+  var all = current === groups[0], info = current.info;
+  var filters = groups.map(function(g){
+    return '<button data-act="shootFilter" data-v="' + esc(g.id) + '" aria-pressed="' + (current === g) + '">' +
+      esc(g.name) + (g.old ? ' · 이전 컨셉' : g.info && g.info.on === false ? ' · 꺼짐' : '') + '</button>';
+  }).join("");
+  var desc = info ? (info.dir || info.shoot || "") : all ? "브랜드에서 정한 컨셉별로 대본과 추천을 모았어요." :
+    current.old ? "예전에 쓰던 컨셉으로 만든 결과예요." : "컨셉이 명확하게 기록되지 않은 결과예요.";
+  function section(title,items,row){
+    var key = JSON.stringify(["more",cur,current.id,title]);
+    function rows(list){ return list.map(function(o){ return row(o,all) }).join("") }
+    var more = items.length > 5 ? '<details data-wbox="' + esc(key) + '"' + ((ui.wOpen || {})[key] ? " open" : "") + '><summary>나머지 ' + (items.length - 5) + '개 보기</summary>' + rows(items.slice(5)) + '</details>' : "";
+    return '<section class="card sh-list"><div class="card-h"><h3>' + title + '</h3><span class="n">' + items.length + '개</span></div>' +
+      (items.length ? rows(items.slice(0,5)) + more :
+      '<p class="sh-note">아직 이 컨셉으로 나온 ' + title + (title === '대본' ? '이' : '가') + ' 없어요.</p>') + '</section>';
+  }
+  var scripts = section('대본',current.scripts,shootScriptRow), recs = section('추천 콘텐츠',current.recs,shootRecRow);
+  return '<div class="sh-board"><section class="card"><div class="card-h"><h3>촬영 컨셉</h3><button class="btn" data-tab="brand">컨셉 관리</button></div>' +
+    '<div class="sh-filters" role="group" aria-label="컨셉별로 보기">' + filters + '</div>' + tplUnlinkedHtml() + (desc ? '<p>' + txt(desc) + '</p>' : '') +
+    (info && info.shoot && info.dir ? '<details><summary>촬영 방식</summary><p>' + txt(info.shoot) + '</p></details>' : '') +
+    '</section><div class="sh-columns">' + (current.scripts.length ? scripts + recs : recs + scripts) + '</div></div>';
 }
 
 /* 🧭 조사 과정 기록 — 브랜드 스위치 (2026-12-24 동욱 「브랜드 스위치가 있어서 기록 남기게도 하고 안 남기게도 하는 방식」).
@@ -9522,12 +9708,12 @@ function render(){
   document.getElementById("nav").innerHTML = TABS.map(function(g, i){ var to = last[g.name] && g.subs.some(function(x){ return x[0] === last[g.name] }) ? last[g.name] : g.subs[0][0];
     return "<button role=\"tab\" class=\"" + (g === grp ? "on" : "") + "\" data-tab=\"" + to + "\"><span>" + (i + 1) + "</span>" + g.name + "</button>" }).join("");
   var sub = grp.subs.length > 1 ? "<div class=\"subnav\" role=\"tablist\">" + grp.subs.map(function(x){ return "<button role=\"tab\" class=\"" + (tab === x[0] ? "on" : "") + "\" data-tab=\"" + x[0] + "\">" + x[1] + "</button>" }).join("") + histPickHtml() + "</div>" : histPickHtml() ? "<div class=\"subnav\">" + histPickHtml() + "</div>" : "";
-  var v0 = { sum: viewSum, brand: viewBrand, kw: viewKw, kwall: viewKw, ref: viewRef, rec: viewRec, build: viewBuild, refpage: viewRefPage, script: viewScript, newbrand: viewNewBrand, cmt: viewCmt, watch: viewWatch }[tab] || viewSum;
+  var v0 = { sum: viewSum, brand: viewBrand, shoot: viewShoot, kw: viewKw, kwall: viewKw, ref: viewRef, rec: viewRec, build: viewBuild, refpage: viewRefPage, script: viewScript, newbrand: viewNewBrand, cmt: viewCmt, watch: viewWatch }[tab] || viewSum;
   ui.later = false;
   /* 초점 돌려주기는 앱 화면(#view) 안 칸만 — 구석 Brainy 대화창(#bc-text)에 쓰는 중에 맥 자료가 와서 다시 그리면, 그 칸의 커서를 다시 놓다가 한글 조합이 끊겨 글이 깨졌다 (2026-11-18 동욱: "대화창을 쓰면 글이 깨진다") */
   var act0 = document.activeElement, sm0 = document.getElementById("setm"); if(act0 && !document.getElementById("view").contains(act0) && !(sm0 && sm0.contains(act0))) act0 = null;   // ⚙ 설정 창 안 입력칸도
   var key = act0 && (act0.tagName === "SUMMARY" && act0.parentNode.dataset && act0.parentNode.dataset.wbox ? "[data-wbox=\"" + CSS.escape(act0.parentNode.dataset.wbox) + "\"]>summary" : act0.tagName === "SUMMARY" && act0.parentNode.dataset && act0.parentNode.dataset.why ? "[data-why=\"" + CSS.escape(act0.parentNode.dataset.why) + "\"]>summary" : act0.dataset.addseed != null ? "[data-addseed=\"" + CSS.escape(act0.dataset.addseed) + "\"]" : act0.dataset.pfin != null ? "[data-pfin=\"" + CSS.escape(act0.dataset.pfin) + "\"]" : act0.id ? "#" + act0.id : act0.tagName === "BUTTON" && act0.dataset.act ? ["act", "v", "k", "word", "id"].map(function(a){ return act0.dataset[a] != null ? "[data-" + a + "=\"" + CSS.escape(act0.dataset[a]) + "\"]" : "" }).join("") : "");   // 단추(칩)도 — 키보드로 누른 뒤 다시 그려도 초점이 그 단추에 (2026-12-11 검증: 🎬 찍는 방식 칩)
-  var v = function(){ return ({ build: 1, refpage: 1 }[tab] && B() ? baseBarHtml() : "") + (TRACE_STAGE[tab] ? traceHtml(tab) : "") + v0() + undoToastHtml() + (tab !== "newbrand" && tab !== "watch" && B() && String(ui.pedit || "").indexOf("cx:") ? nextHtml() : "") };   /* 🎬 레퍼런스 보기는 보는 칸이라 다음 단계 줄 없음 — 아래는 재생 창 자리 */   // 대본 탭 세 칸 맨 위에 기준 키워드 · 영상 주제   // 모든 칸 화면 아래에 「다음 단계」 줄 (2026-12-10)
+  var v = function(){ return ({ build: 1, refpage: 1 }[tab] && B() ? baseBarHtml() : "") + (TRACE_STAGE[tab] ? traceHtml(tab) : "") + v0() + undoToastHtml() + (tab !== "newbrand" && tab !== "shoot" && tab !== "watch" && B() && String(ui.pedit || "").indexOf("cx:") ? nextHtml() : "") };   /* 🎬 레퍼런스 보기는 보는 칸이라 다음 단계 줄 없음 — 아래는 재생 창 자리 */   // 대본 탭 세 칸 맨 위에 기준 키워드 · 영상 주제   // 모든 칸 화면 아래에 「다음 단계」 줄 (2026-12-10)
   var selA = null, selB = null; try{ if(act0 && /^(INPUT|TEXTAREA)$/.test(act0.tagName)){ selA = act0.selectionStart; selB = act0.selectionEnd } }catch(e){}   // 커서 위치도 지킨다 (2026-11-18 검증: 다시 그리면 커서가 맨 앞으로 가서 이어 쓴 글이 앞에 붙음)
   document.getElementById("view").setAttribute("data-pxscope", "cp:" + (cur || "") + ":" + (tab || ""));   // 고른 글 범위 — 브랜드·탭마다 따로 (같은 주소에서 바뀌어도 반복문구 수정이 다른 곳에 안 끼게)
   document.getElementById("view").innerHTML = sub + helpBarHtml() + pastBarHtml() + runHtml(Object.keys(KIND)) + promptBarHtml() + v();   // ✍️ 탭마다 내 말로 끼어들기
@@ -9625,6 +9811,7 @@ document.addEventListener("change", function(e){
   }
 });
 function act(name, el){
+  if(name === "shootFilter"){ shootFilter(el.dataset.v); return }
   if(claudeAct(name, el)) return;   // ⚙ Claude 모드 (content-claude.js)
   if(tplAct(name, el)) return;   // 🎯 이 대본에 맞는 템플릿 — 자세히 보기 (content-tplrec.js)
   if(designAct(name, el)) return;   // 설계 · 템플릿 (content-design.js)
@@ -9635,10 +9822,10 @@ function act(name, el){
   if(profAct(name, el)) return;   // 브랜드 탭 그 자리 고치기 (content-profile.js)
   if(wrAct(name, el)) return;   // ✨ 켜진 컨셉으로 단어 추천 · 정체성 단어 · 구매자 욕구 넣기 (content-wordmap.js)
   if(helpAct(name, el)) return;   // 💡 설명 모드 (content-help.js)
-  if(el && el.closest && el.closest(".sc-do")){ if(!scDoOk()) return }   // 대본 카드 위 단추 — 빠른 두 번 누르기가 다음 편까지 처리하지 않게
+  if(el && el.closest && el.closest(".sc-do,.sh-actions")){ if(!scDoOk()) return }   // 대본 카드 위 단추 — 빠른 두 번 누르기가 다음 편까지 처리하지 않게
   if(name === "confirm" || name === "unconfirm"){   // ✅ 대본 컨펌 — ct.set confirm {열쇠: {at, title}} → 맥이 설정.json 으로 → 편집 믹서 촬영실이 이것만 보여 줌
     if(name === "unconfirm" && !confirm("컨펌을 취소할까요? 촬영실 목록에서 빠져요 (찍은 것은 그대로 남아요).")) return;
-    scConfirm(cur, el.dataset.key, name === "confirm", el.dataset.label); return }   // content-plan.js
+    scConfirm(cur, el.dataset.key, name === "confirm", el.dataset.label, tab === "shoot"); return }   // content-plan.js
   if(name === "sctab"){ scDrop(); ui.scT = SC_TABS[el.dataset.v] ? el.dataset.v : "pre"; ui.scTAuto = false; render(); return }   // 대본 칸 ⏳ 컨펌 전 · ✅ 컨펌 후 · 📦 보관 (content-plan.js viewScript)
   if(name === "scarch" || name === "scunarch"){ scArchSet(cur, el.dataset.key, name === "scarch", el.dataset.label); return }   // 📦 보관 · 꺼내기 (content-plan.js)
   if(name === "scgo"){ scGo(el.dataset.key, el.dataset.to); return }
@@ -12294,6 +12481,8 @@ var TBP = window.TBP && window.TBP.open ? window.TBP : (function () {
   if (window.IntersectionObserver) new IntersectionObserver(function (es) { fabOff = !es[es.length - 1].isIntersecting; syncTwin(); }).observe(fab);
   document.body.appendChild(fab); document.body.appendChild(twin); document.body.appendChild(box);
   var msgs = box.querySelector("#bc-msgs"), text = box.querySelector("#bc-text"), send = box.querySelector("#bc-send");
+  // 독립 실행하는 로컬 창은 공통 웹 부품이 없을 수 있다.
+  var endButton = window.brainyChatEnd && window.brainyChatEnd(msgs);
   /* 🎙 녹음 받아쓰기 열쇠 — 이 칸은 주소가 바뀌어도 그대로라, 대화가 바뀌면(새 대화 · 지난 대화 이어 하기 · 다른 기기 대화로 바뀜) 늦게 온 받아쓴 글을 넣지 않게 대화 번호를 알려 준다 */
   if (!LOCAL && window.BRAINY_DICT) { BRAINY_DICT.scope("bc-text", function () { return "bc#" + bcConv; }); BRAINY_DICT.refresh(); }
   /* 사진 보내기 (클라우드 Brainy 만 — 받침의 sample 이 images 를 받아 JPEG 로 줄여 보낸다, 한 번에 PIC_MAX 장).
@@ -12326,7 +12515,8 @@ var TBP = window.TBP && window.TBP.open ? window.TBP : (function () {
     return { key: (APP.key || "") + "|" + location.hash + "|" + turns.length, text: window.BRAINY_GHOST.suggest({ turns: turns, busy: busy, screen: CHIPS, first: GH_FIRST }) };
   } }) : null;
   function ghost() { if (GH) GH.refresh(); }
-  function render() {
+  function render(stay) {
+    var reading = stay && msgs._pin === false, previous = msgs.scrollTop;
     var h = "";
     if (showHist) {   // 지난 대화 목록 · 한 대화 보기
       var pv = past[viewPast];
@@ -12337,7 +12527,7 @@ var TBP = window.TBP && window.TBP.open ? window.TBP : (function () {
         h += '<div class="bc-hello"><b>지난 대화 ' + past.length + '개</b><p>' + (past.length ? "누르면 그 대화를 보고, 이어갈 수 있어요." : "아직 없어요. ↺ 새 대화를 누르면 지금 대화가 여기로 와요.") + '</p><div class="bc-chips"><button type="button" class="bc-chip" data-bc="hist">지금 대화로</button></div></div>';
         past.forEach(function (p, i) { if (sig(p.turns) === sig(turns)) return; h += '<button type="button" class="bc-more" data-bc-past="' + i + '">' + esc(day(p.at)) + " · " + esc(p.title) + " (" + p.turns.length + ")</button>"; });
       }
-      msgs.innerHTML = h; msgs.scrollTop = 0; paintFab(); ghost(); return;
+      msgs.innerHTML = h; msgs.scrollTop = 0; if (endButton) endButton.reset(); paintFab(); ghost(); return;
     }
     if (!turns.length) {
       /* 첫 안내 — 글은 공통 부품(노트 쓰기 도구 · 앱 고치기 · 사진). 대화가 비었을 때 한 번만 */
@@ -12356,7 +12546,10 @@ var TBP = window.TBP && window.TBP.open ? window.TBP : (function () {
       else h += '<div class="bc-b bc-ai"' + (last ? ' id="bc-last"' : "") + ">" + (t.content ? esc(t.content) : '<span class="bc-typing" aria-label="생각하는 중"><i></i><i></i><i></i></span>') + "</div>";
     });
     if (busy) h += '<div class="bc-steps"><span id="bc-time">' + waitText() + "</span></div>";
-    msgs.innerHTML = h; msgs.scrollTop = msgs.scrollHeight;
+    msgs.innerHTML = h;
+    if (reading) { msgs.scrollTop = previous; if (endButton) endButton.update(true); }
+    else if (endButton) endButton.jump();
+    else msgs.scrollTop = msgs.scrollHeight;
     send.textContent = busy ? "■" : "↑"; send.classList.toggle("stop", busy); send.setAttribute("aria-label", busy ? "멈추기" : "보내기");
     paintFab(); ghost();
   }
@@ -12424,22 +12617,22 @@ var TBP = window.TBP && window.TBP.open ? window.TBP : (function () {
     function live(u) {
       ai.content = u; var el = document.getElementById("bc-last");
       if (el) { el.textContent = u; } if (box.hidden) { unread = true; paintFab(); }
-      msgs.scrollTop = msgs.scrollHeight;
+      if (endButton) endButton.follow(false,true); else msgs.scrollTop = msgs.scrollHeight;
     }
     var run = LOCAL
-      ? localSend({ q: q, ctx: (function () { var c = ctxText(), sid = ""; try { sid = localStorage.getItem(SID) || ""; } catch (e) {} var s0 = turns[0] && String(turns[0].content || ""); return !sid && s0 && s0.indexOf(SUMHEAD) === 0 ? "[앞 대화 요약]\n" + s0.slice(SUMHEAD.length).trim() + (c ? "\n\n" + c : "") : c; })() }, { signal: ctl.signal, onText: live, onStep: function (s) { ai.steps.push(s); render(); } })
+      ? localSend({ q: q, ctx: (function () { var c = ctxText(), sid = ""; try { sid = localStorage.getItem(SID) || ""; } catch (e) {} var s0 = turns[0] && String(turns[0].content || ""); return !sid && s0 && s0.indexOf(SUMHEAD) === 0 ? "[앞 대화 요약]\n" + s0.slice(SUMHEAD.length).trim() + (c ? "\n\n" + c : "") : c; })() }, { signal: ctl.signal, onText: live, onStep: function (s) { ai.steps.push(s); render(true); } })
       : sample([{ role: "user", content: rules() }].concat(hist).concat([{ role: "user", content: q }]), Object.assign({
           signal: ctl.signal, cache: false, tools: HOOK.tools || [], images: shot.map(function (p) { return p.blob; }), onText: function (u) { live(u.text); },
           onProgress: function (g) {   // 지금 하는 일 · 맡긴 에이전트 — 스킬·팀 맡기기도 한 줄씩 (맥 ai_runner steps · agents)
             var st = (g.steps || []).filter(function (x) { return x.k !== "에이전트"; }).slice(-4).map(function (x) { return x.k + (x.w ? " · " + x.w : ""); });
             var ag = (g.agents || []).slice(-6), sg = JSON.stringify([st, ag]);
-            if (sg === ai.sg) return; ai.sg = sg; ai.steps = st; ai.agents = ag; render();
+            if (sg === ai.sg) return; ai.sg = sg; ai.steps = st; ai.agents = ag; render(true);
           }
         }, mode()));
     run.then(function (r) { ai.content = (r && r.text) || ai.content; }, function (e) {
       ai.content = (e && e.text) || ai.content || ""; ai.err = 1;
       ai.content += (ai.content ? "\n\n" : "") + (e && (e.code === "cancelled" || e.name === "AbortError") ? "멈췄어요." : "⚠ " + ((e && e.message) || "답을 받지 못했어요"));
-    }).then(function () { busy = false; ctl = null; if (box.hidden) unread = true; keep(); render(); });
+    }).then(function () { busy = false; ctl = null; if (box.hidden) unread = true; keep(); render(true); });
   }
   /* /compact — 지금 대화를 요약 한 덩이로 바꾼다. 원래 대화는 🕘 지난 대화에 그대로 (지우지 않는다) */
   var SUMHEAD = "📌 앞 대화 요약 (/compact · 원래 대화는 🕘 지난 대화에)";
@@ -12463,7 +12656,7 @@ var TBP = window.TBP && window.TBP.open ? window.TBP : (function () {
       try { localStorage.removeItem(SID); } catch (e) {}   // 로컬 앱은 새 세션으로 — 다음 말에 요약을 같이 보낸다
     }).catch(function (e) {
       turns = before.concat([{ role: "user", content: ask }, { role: "assistant", err: 1, content: (e && (e.code === "cancelled" || e.name === "AbortError") ? "멈췄어요." : "⚠ 대화를 줄이지 못했어요 — 대화는 그대로예요.") }]);
-    }).then(function () { busy = false; ctl = null; keep(); render(); });
+    }).then(function () { busy = false; ctl = null; keep(); render(true); });
   }
   /* 아래 막대(탭 막대 등)를 가리지 않게 단추·창을 그만큼 올린다 · 폰 키보드가 올라오면 창을 키보드 위로. 값이 바뀔 때만 쓴다 */
   var liftV = "", liftBar = null;
@@ -12558,7 +12751,7 @@ var TBP = window.TBP && window.TBP.open ? window.TBP : (function () {
     } else local();
     var unsent = stamp > based && (!rc || sig(rc.turns) !== sig(turns));   // 이 창 쪽이 더 새것 = 지난번에 못 보낸 것
     if ((JSON.stringify([past, gone]) !== before || unsent) && !busy) keep();
-    if (!box.hidden && !busy && (changed || JSON.stringify([past, gone]) !== before)) render();
+    if (!box.hidden && !busy && (changed || JSON.stringify([past, gone]) !== before)) render(true);
   }
   if (LOCAL) {
     /* 로컬 앱 — 그 맥 서버(app_chat.history)가 한 곳. 브라우저 · 바탕화면 앱 창이 같은 서버를 보니 같은 기록. 보이는 동안 4초마다 받는다 */
